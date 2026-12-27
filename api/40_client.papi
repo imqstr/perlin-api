@@ -212,6 +212,10 @@ struct DiscordPresenceData @since(15) {
     largeText: string @doc("Tooltip text for the large image");
     smallImage: string @doc("Small corner image asset key");
     smallText: string @doc("Tooltip text for the small image");
+    button1Label: string @doc("Label for the first Discord RPC button (max 32 chars)");
+    button1Url: string @doc("URL for the first Discord RPC button (http:// or https://)");
+    button2Label: string @doc("Label for the second Discord RPC button (max 32 chars)");
+    button2Url: string @doc("URL for the second Discord RPC button (http:// or https://)");
     ticks: i32 = 2 @doc("Ticks before the override expires; refresh each frame to hold it");
 }
 op DiscordPresenceSet = 0x10BA @since(15) @hosts(client) @category(ui) DiscordPresenceData @doc("Custom Discord Rich Presence override via the host IPC client. Clears when disabled or expired.");

@@ -2387,6 +2387,10 @@ namespace perlin::abi {
         std::string largeText;
         std::string smallImage;
         std::string smallText;
+        std::string button1Label;
+        std::string button1Url;
+        std::string button2Label;
+        std::string button2Url;
         int32_t ticks = 2;
     };
 

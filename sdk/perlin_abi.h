@@ -3329,6 +3329,10 @@ struct PerlinDiscordPresenceData {
     perlin_str largeText;
     perlin_str smallImage;
     perlin_str smallText;
+    perlin_str button1Label;
+    perlin_str button1Url;
+    perlin_str button2Label;
+    perlin_str button2Url;
     int32_t ticks;
 };
 struct PerlinApiInfoResponse {
@@ -10151,6 +10155,10 @@ static inline void perlin_write_DiscordPresenceData(perlin_writer* w, const Perl
     perlin_w_str(w, v->largeText);
     perlin_w_str(w, v->smallImage);
     perlin_w_str(w, v->smallText);
+    perlin_w_str(w, v->button1Label);
+    perlin_w_str(w, v->button1Url);
+    perlin_w_str(w, v->button2Label);
+    perlin_w_str(w, v->button2Url);
     perlin_w_i32(w, (int32_t)(v->ticks));
 }
 static inline void perlin_read_DiscordPresenceData(perlin_reader* r, PerlinDiscordPresenceData* v, perlin_arena* a) {
@@ -10165,6 +10173,10 @@ static inline void perlin_read_DiscordPresenceData(perlin_reader* r, PerlinDisco
     v->largeText = perlin_r_str(r);
     v->smallImage = perlin_r_str(r);
     v->smallText = perlin_r_str(r);
+    v->button1Label = perlin_r_str(r);
+    v->button1Url = perlin_r_str(r);
+    v->button2Label = perlin_r_str(r);
+    v->button2Url = perlin_r_str(r);
     v->ticks = (int32_t)perlin_r_i32(r);
 }
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v) {
