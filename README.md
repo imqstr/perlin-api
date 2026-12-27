@@ -38,3 +38,5 @@ For revision 10, see [Content, dependencies, background work and rendering](docs
 For revision 8, see [GPU, jobs, world tools, content and peer capabilities](docs/REVISION8.md).
 
 For revision 7, see [Lighting and authoritative server actors](docs/REVISION7.md).
+
+[Revision 16 packet observation, capture and editing](docs/PACKETS.md)

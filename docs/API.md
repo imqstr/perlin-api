@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v15)
+# Perlin mod API reference (schema v16)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -151,6 +151,9 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x0F50 | PacketDrop | `perlin_packet_drop` | [PacketDropRequest](#packetdroprequest) | - | client | Packets, Control | `@category(network)` |
 | 0x0F51 | PacketCounters | `perlin_packet_counters` | - | [PacketCountersResponse](#packetcountersresponse) | client | - | `@category(network)` |
 | 0x0F52 | PacketInject | `perlin_packet_inject` | [PacketInjectRequest](#packetinjectrequest) | - | client | Packets, Control | `@category(network)` |
+| 0x0F53 | PacketCapture | `perlin_packet_capture` | [PacketCaptureRequest](#packetcapturerequest) | - | client | Packets, Control | Lease exclusive capture of listed play packets for 1 to 200 ticks. Zero clears this plugin's queue and rules. `@since(16)` `@category(network)` |
+| 0x0F54 | PacketPeek | `perlin_packet_peek` | - | [HeldPacket](#heldpacket) | client | Packets, Control | Inspect the oldest captured packet without removing it. Token zero means empty. `@since(16)` `@category(network)` |
+| 0x0F55 | PacketResolve | `perlin_packet_resolve` | [PacketResolveRequest](#packetresolverequest) | - | client | Packets, Control | Consume the head token once. Action 0 discards, 1 releases unchanged, 2 replaces ID and body. Direction is preserved. `@since(16)` `@category(network)` |
 | 0x1000 | HudElementSet | `perlin_hud_element_set` | [HudElementState](#hudelementstate) | - | client | - | `@category(ui)` |
 | 0x1001 | DebugLines | `perlin_debug_lines` | [DebugLinesData](#debuglinesdata) | - | client | - | `@category(ui)` |
 | 0x1002 | FogSet | `perlin_fog_set` | [FogOverride](#fogoverride) | - | client | - | `@category(render)` |
@@ -3063,6 +3066,33 @@ Full-screen colour adjustments applied after the world and before the hud
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | address | `string` |  |  |
+
+### HeldPacket
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` | 0 |  |
+| ageUs | `u64` | 0 |  |
+| pending | `u32` | 0 |  |
+| overflow | `u64` | 0 |  |
+| packet | [EventPacket](#eventpacket) |  |  |
+
+### PacketCaptureRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| incoming | list&lt;`u32`&gt; |  |  |
+| outgoing | list&lt;`u32`&gt; |  |  |
+| ticks | `i32` |  |  |
+
+### PacketResolveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| action | `u32` |  |  |
+| id | `u32` |  |  |
+| body | `bytes` |  |  |
 
 ### GpuInfoData
 

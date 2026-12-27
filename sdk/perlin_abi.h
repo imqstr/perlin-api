@@ -174,9 +174,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 15
+#define PERLIN_SCHEMA_VERSION 16
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (15u)
+#define PERLIN_API_REVISION (16u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -975,6 +975,9 @@ enum PerlinOpId {
     PERLIN_OP_PACKET_DROP = 0x0F50,
     PERLIN_OP_PACKET_COUNTERS = 0x0F51,
     PERLIN_OP_PACKET_INJECT = 0x0F52,
+    PERLIN_OP_PACKET_CAPTURE = 0x0F53,
+    PERLIN_OP_PACKET_PEEK = 0x0F54,
+    PERLIN_OP_PACKET_RESOLVE = 0x0F55,
     PERLIN_OP_HUD_ELEMENT_SET = 0x1000,
     PERLIN_OP_DEBUG_LINES = 0x1001,
     PERLIN_OP_FOG_SET = 0x1002,
@@ -1565,6 +1568,9 @@ typedef struct PerlinAudioStreamCloseRequest PerlinAudioStreamCloseRequest;
 typedef struct PerlinSoundStopRequest PerlinSoundStopRequest;
 typedef struct PerlinMicListResponse PerlinMicListResponse;
 typedef struct PerlinServerConnectRequest PerlinServerConnectRequest;
+typedef struct PerlinHeldPacket PerlinHeldPacket;
+typedef struct PerlinPacketCaptureRequest PerlinPacketCaptureRequest;
+typedef struct PerlinPacketResolveRequest PerlinPacketResolveRequest;
 typedef struct PerlinGpuInfoData PerlinGpuInfoData;
 typedef struct PerlinGpuUniformMember PerlinGpuUniformMember;
 typedef struct PerlinGpuProgramInfo PerlinGpuProgramInfo;
@@ -3361,6 +3367,24 @@ struct PerlinMicListResponse {
 };
 struct PerlinServerConnectRequest {
     perlin_str address;
+};
+struct PerlinHeldPacket {
+    uint64_t token;
+    uint64_t ageUs;
+    uint32_t pending;
+    uint64_t overflow;
+    PerlinEventPacket packet;
+};
+struct PerlinPacketCaptureRequest {
+    PerlinList_U32 incoming;
+    PerlinList_U32 outgoing;
+    int32_t ticks;
+};
+struct PerlinPacketResolveRequest {
+    uint64_t token;
+    uint32_t action;
+    uint32_t id;
+    perlin_bytes body;
 };
 struct PerlinGpuInfoData {
     uint8_t available;
@@ -5442,6 +5466,12 @@ static inline void perlin_write_MicListResponse(perlin_writer* w, const PerlinMi
 static inline void perlin_read_MicListResponse(perlin_reader* r, PerlinMicListResponse* v, perlin_arena* a);
 static inline void perlin_write_ServerConnectRequest(perlin_writer* w, const PerlinServerConnectRequest* v);
 static inline void perlin_read_ServerConnectRequest(perlin_reader* r, PerlinServerConnectRequest* v, perlin_arena* a);
+static inline void perlin_write_HeldPacket(perlin_writer* w, const PerlinHeldPacket* v);
+static inline void perlin_read_HeldPacket(perlin_reader* r, PerlinHeldPacket* v, perlin_arena* a);
+static inline void perlin_write_PacketCaptureRequest(perlin_writer* w, const PerlinPacketCaptureRequest* v);
+static inline void perlin_read_PacketCaptureRequest(perlin_reader* r, PerlinPacketCaptureRequest* v, perlin_arena* a);
+static inline void perlin_write_PacketResolveRequest(perlin_writer* w, const PerlinPacketResolveRequest* v);
+static inline void perlin_read_PacketResolveRequest(perlin_reader* r, PerlinPacketResolveRequest* v, perlin_arena* a);
 static inline void perlin_write_GpuInfoData(perlin_writer* w, const PerlinGpuInfoData* v);
 static inline void perlin_read_GpuInfoData(perlin_reader* r, PerlinGpuInfoData* v, perlin_arena* a);
 static inline void perlin_write_GpuUniformMember(perlin_writer* w, const PerlinGpuUniformMember* v);
@@ -10272,6 +10302,57 @@ static inline void perlin_read_ServerConnectRequest(perlin_reader* r, PerlinServ
     (void)a;
     PERLIN_ABI_MEMSET(v, 0, sizeof *v);
     v->address = perlin_r_str(r);
+}
+static inline void perlin_write_HeldPacket(perlin_writer* w, const PerlinHeldPacket* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->token));
+    perlin_w_u64(w, (uint64_t)(v->ageUs));
+    perlin_w_u32(w, (uint32_t)(v->pending));
+    perlin_w_u64(w, (uint64_t)(v->overflow));
+    perlin_write_EventPacket(w, &v->packet);
+}
+static inline void perlin_read_HeldPacket(perlin_reader* r, PerlinHeldPacket* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->token = (uint64_t)perlin_r_u64(r);
+    v->ageUs = (uint64_t)perlin_r_u64(r);
+    v->pending = (uint32_t)perlin_r_u32(r);
+    v->overflow = (uint64_t)perlin_r_u64(r);
+    perlin_read_EventPacket(r, &v->packet, a);
+}
+static inline void perlin_write_PacketCaptureRequest(perlin_writer* w, const PerlinPacketCaptureRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_U32(w, &v->incoming);
+    perlin_write_List_U32(w, &v->outgoing);
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_PacketCaptureRequest(perlin_reader* r, PerlinPacketCaptureRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_U32(r, &v->incoming, a);
+    perlin_read_List_U32(r, &v->outgoing, a);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_PacketResolveRequest(perlin_writer* w, const PerlinPacketResolveRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->token));
+    perlin_w_u32(w, (uint32_t)(v->action));
+    perlin_w_u32(w, (uint32_t)(v->id));
+    perlin_w_bytes(w, v->body);
+}
+static inline void perlin_read_PacketResolveRequest(perlin_reader* r, PerlinPacketResolveRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->token = (uint64_t)perlin_r_u64(r);
+    v->action = (uint32_t)perlin_r_u32(r);
+    v->id = (uint32_t)perlin_r_u32(r);
+    v->body = perlin_r_bytes(r);
 }
 static inline void perlin_write_GpuInfoData(perlin_writer* w, const PerlinGpuInfoData* v) {
     (void)w;
@@ -17544,6 +17625,40 @@ static inline int32_t perlin_packet_inject(const PerlinPacketInjectRequest* in, 
     a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
     perlin_reader rb_;
     int32_t rc_ = perlin_invoke(PERLIN_OP_PACKET_INJECT, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_packet_capture(const PerlinPacketCaptureRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_PacketCaptureRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_PACKET_CAPTURE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_packet_peek(PerlinHeldPacket* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_PACKET_PEEK, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_HeldPacket(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_packet_resolve(const PerlinPacketResolveRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_PacketResolveRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_PACKET_RESOLVE, &wb_, &rb_, a);
     if (rc_ < 0) return rc_;
     return 0;
 }

@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 15
+#define PERLIN_ABI_VERSION 16
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -129,6 +129,9 @@
     X(PacketDrop, 0x0F50, PacketDropRequest, Nothing, Packets | Control, Client) \
     X(PacketCounters, 0x0F51, Nothing, PacketCountersResponse, None, Client) \
     X(PacketInject, 0x0F52, PacketInjectRequest, Nothing, Packets | Control, Client) \
+    X(PacketCapture, 0x0F53, PacketCaptureRequest, Nothing, Packets | Control, Client) \
+    X(PacketPeek, 0x0F54, Nothing, HeldPacket, Packets | Control, Client) \
+    X(PacketResolve, 0x0F55, PacketResolveRequest, Nothing, Packets | Control, Client) \
     X(HudElementSet, 0x1000, HudElementState, Nothing, None, Client) \
     X(DebugLines, 0x1001, DebugLinesData, Nothing, None, Client) \
     X(FogSet, 0x1002, FogOverride, Nothing, None, Client) \

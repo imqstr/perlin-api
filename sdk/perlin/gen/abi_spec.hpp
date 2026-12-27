@@ -132,6 +132,9 @@ namespace perlin::abi {
         PacketDrop = 0x0F50,
         PacketCounters = 0x0F51,
         PacketInject = 0x0F52,
+        PacketCapture = 0x0F53,
+        PacketPeek = 0x0F54,
+        PacketResolve = 0x0F55,
         HudElementSet = 0x1000,
         DebugLines = 0x1001,
         FogSet = 0x1002,
@@ -1732,6 +1735,36 @@ namespace perlin::abi {
         static constexpr uint32_t kSince = 1;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "PacketInject";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketCapture> {
+        using Request = PacketCaptureRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 16;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketCapture";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketPeek> {
+        using Request = Nothing;
+        using Response = HeldPacket;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 16;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketPeek";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketResolve> {
+        using Request = PacketResolveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 16;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketResolve";
         static constexpr std::string_view kCategory = "network";
     };
     template <> struct OpSpec<Op::HudElementSet> {
@@ -5171,6 +5204,9 @@ namespace perlin::abi {
         case Op::PacketDrop: return OpSpec<Op::PacketDrop>::kPermission;
         case Op::PacketCounters: return OpSpec<Op::PacketCounters>::kPermission;
         case Op::PacketInject: return OpSpec<Op::PacketInject>::kPermission;
+        case Op::PacketCapture: return OpSpec<Op::PacketCapture>::kPermission;
+        case Op::PacketPeek: return OpSpec<Op::PacketPeek>::kPermission;
+        case Op::PacketResolve: return OpSpec<Op::PacketResolve>::kPermission;
         case Op::HudElementSet: return OpSpec<Op::HudElementSet>::kPermission;
         case Op::DebugLines: return OpSpec<Op::DebugLines>::kPermission;
         case Op::FogSet: return OpSpec<Op::FogSet>::kPermission;
@@ -5556,6 +5592,9 @@ namespace perlin::abi {
         case Op::PacketDrop: return Hosts::Client;
         case Op::PacketCounters: return Hosts::Client;
         case Op::PacketInject: return Hosts::Client;
+        case Op::PacketCapture: return Hosts::Client;
+        case Op::PacketPeek: return Hosts::Client;
+        case Op::PacketResolve: return Hosts::Client;
         case Op::HudElementSet: return Hosts::Client;
         case Op::DebugLines: return Hosts::Client;
         case Op::FogSet: return Hosts::Client;
@@ -6032,6 +6071,9 @@ namespace perlin::abi {
         case Op::PacketDrop: return "PacketDrop";
         case Op::PacketCounters: return "PacketCounters";
         case Op::PacketInject: return "PacketInject";
+        case Op::PacketCapture: return "PacketCapture";
+        case Op::PacketPeek: return "PacketPeek";
+        case Op::PacketResolve: return "PacketResolve";
         case Op::HudElementSet: return "HudElementSet";
         case Op::DebugLines: return "DebugLines";
         case Op::FogSet: return "FogSet";
@@ -6599,6 +6641,9 @@ namespace perlin::abi {
         case Op::PacketDrop: return "packet_drop";
         case Op::PacketCounters: return "packet_counters";
         case Op::PacketInject: return "packet_inject";
+        case Op::PacketCapture: return "packet_capture";
+        case Op::PacketPeek: return "packet_peek";
+        case Op::PacketResolve: return "packet_resolve";
         case Op::HudElementSet: return "hud_element_set";
         case Op::DebugLines: return "debug_lines";
         case Op::FogSet: return "fog_set";
@@ -6948,7 +6993,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 379> kAllOps = {
+    inline constexpr std::array<Op, 382> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -7074,6 +7119,9 @@ namespace perlin::abi {
         Op::PacketDrop,
         Op::PacketCounters,
         Op::PacketInject,
+        Op::PacketCapture,
+        Op::PacketPeek,
+        Op::PacketResolve,
         Op::HudElementSet,
         Op::DebugLines,
         Op::FogSet,

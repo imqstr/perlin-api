@@ -53,7 +53,10 @@ template<Op O, uint32_t Id> void CheckOperation() {
 }
 
 int main() {
-    static_assert(abi::kApiRevision == 10);
+    static_assert(abi::kApiRevision >= 16);
+    CheckOperation<Op::PacketCapture, 0x0F53>();
+    CheckOperation<Op::PacketPeek, 0x0F54>();
+    CheckOperation<Op::PacketResolve, 0x0F55>();
     CheckOperation<Op::TimerSet, 0x8600>();
     CheckOperation<Op::TimerList, 0x8601>();
     CheckOperation<Op::TimerAcknowledge, 0x8602>();

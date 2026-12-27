@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 15,
+ "version": 16,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 15,
-    "text": "15"
+    "value": 16,
+    "text": "16"
    },
    "tags": [
     {
@@ -14797,6 +14797,132 @@
     {
      "name": "address",
      "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "HeldPacket",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      16
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "ageUs",
+     "type": "u64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "pending",
+     "type": "u32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "overflow",
+     "type": "u64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "packet",
+     "type": "EventPacket",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "PacketCaptureRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "incoming",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "outgoing",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "PacketResolveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "action",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "id",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "body",
+     "type": "bytes",
      "default": null,
      "tags": []
     }
@@ -30077,6 +30203,144 @@
      "name": "category",
      "args": [
       "network"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PacketCapture",
+   "id": 3923,
+   "request": "PacketCaptureRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Packets",
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      16
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Packets",
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Lease exclusive capture of listed play packets for 1 to 200 ticks. Zero clears this plugin's queue and rules."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PacketPeek",
+   "id": 3924,
+   "request": null,
+   "response": "HeldPacket",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Packets",
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      16
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Packets",
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Inspect the oldest captured packet without removing it. Token zero means empty."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PacketResolve",
+   "id": 3925,
+   "request": "PacketResolveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Packets",
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      16
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Packets",
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Consume the head token once. Action 0 discards, 1 releases unchanged, 2 replaces ID and body. Direction is preserved."
      ]
     }
    ]

@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 15;
+    inline constexpr uint32_t kSchemaVersion = 16;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 15;
+    inline constexpr uint32_t kApiRevision = 16;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -2427,6 +2427,27 @@ namespace perlin::abi {
 
     struct ServerConnectRequest {
         std::string address;
+    };
+
+    struct HeldPacket {
+        uint64_t token = 0;
+        uint64_t ageUs = 0;
+        uint32_t pending = 0;
+        uint64_t overflow = 0;
+        EventPacket packet;
+    };
+
+    struct PacketCaptureRequest {
+        std::vector<uint32_t> incoming;
+        std::vector<uint32_t> outgoing;
+        int32_t ticks{};
+    };
+
+    struct PacketResolveRequest {
+        uint64_t token{};
+        uint32_t action{};
+        uint32_t id{};
+        std::vector<uint8_t> body;
     };
 
     struct GpuInfoData {

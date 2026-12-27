@@ -377,6 +377,15 @@ namespace perlin::api {
     inline ::perlin::Result<void> packet_inject(uint32_t id, std::vector<uint8_t> body) {
         return ::perlin::call<::perlin::abi::Op::PacketInject>(::perlin::abi::PacketInjectRequest{id, std::move(body)});
     }
+    inline ::perlin::Result<void> packet_capture(std::vector<uint32_t> incoming, std::vector<uint32_t> outgoing, int32_t ticks) {
+        return ::perlin::call<::perlin::abi::Op::PacketCapture>(::perlin::abi::PacketCaptureRequest{std::move(incoming), std::move(outgoing), ticks});
+    }
+    inline ::perlin::Result<::perlin::abi::HeldPacket> packet_peek() {
+        return ::perlin::call<::perlin::abi::Op::PacketPeek>();
+    }
+    inline ::perlin::Result<void> packet_resolve(uint64_t token, uint32_t action, uint32_t id, std::vector<uint8_t> body) {
+        return ::perlin::call<::perlin::abi::Op::PacketResolve>(::perlin::abi::PacketResolveRequest{token, action, id, std::move(body)});
+    }
     inline ::perlin::Result<void> hud_element_set(const ::perlin::abi::HudElementState& request) {
         return ::perlin::call<::perlin::abi::Op::HudElementSet>(request);
     }

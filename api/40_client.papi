@@ -243,3 +243,14 @@ op PostEffect = 0x1400 @hosts(client) @category(render) PostEffectData;
 op ClipboardRead = 0x0D10 @hosts(client) @permission(Clipboard) @category(ui) -> rest_text;
 op WindowControl = 0x0D20 @hosts(client) @permission(Window) @category(ui) WindowControlData;
 op ServerConnect = 0x0D30 @hosts(client) @permission(Control) @category(network) (address: string);
+
+struct HeldPacket @since(16) {
+    token: u64 = 0;
+    ageUs: u64 = 0;
+    pending: u32 = 0;
+    overflow: u64 = 0;
+    packet: EventPacket;
+}
+op PacketCapture = 0x0F53 @since(16) @hosts(client) @permission(Packets, Control) @category(network) (incoming: list<u32>, outgoing: list<u32>, ticks: i32) @doc("Lease exclusive capture of listed play packets for 1 to 200 ticks. Zero clears this plugin's queue and rules.");
+op PacketPeek = 0x0F54 @since(16) @hosts(client) @permission(Packets, Control) @category(network) -> HeldPacket @doc("Inspect the oldest captured packet without removing it. Token zero means empty.");
+op PacketResolve = 0x0F55 @since(16) @hosts(client) @permission(Packets, Control) @category(network) (token: u64, action: u32, id: u32, body: bytes) @doc("Consume the head token once. Action 0 discards, 1 releases unchanged, 2 replaces ID and body. Direction is preserved.");

@@ -131,6 +131,9 @@ namespace perlin::abi::host {
         virtual Result<void> OpPacketDrop(Ctx&, const PacketDropRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<PacketCountersResponse> OpPacketCounters(Ctx&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpPacketInject(Ctx&, const PacketInjectRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpPacketCapture(Ctx&, const PacketCaptureRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<HeldPacket> OpPacketPeek(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpPacketResolve(Ctx&, const PacketResolveRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpHudElementSet(Ctx&, const HudElementState&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpDebugLines(Ctx&, const DebugLinesData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpFogSet(Ctx&, const FogOverride&) { return std::unexpected(Status::Unavailable); }
@@ -415,6 +418,9 @@ namespace perlin::abi::host {
             table.template Handle<Op::PacketDrop>([this](Ctx& c, const PacketDropRequest& r) { return OpPacketDrop(c, r); });
             table.template Handle<Op::PacketCounters>([this](Ctx& c) { return OpPacketCounters(c); });
             table.template Handle<Op::PacketInject>([this](Ctx& c, const PacketInjectRequest& r) { return OpPacketInject(c, r); });
+            table.template Handle<Op::PacketCapture>([this](Ctx& c, const PacketCaptureRequest& r) { return OpPacketCapture(c, r); });
+            table.template Handle<Op::PacketPeek>([this](Ctx& c) { return OpPacketPeek(c); });
+            table.template Handle<Op::PacketResolve>([this](Ctx& c, const PacketResolveRequest& r) { return OpPacketResolve(c, r); });
             table.template Handle<Op::HudElementSet>([this](Ctx& c, const HudElementState& r) { return OpHudElementSet(c, r); });
             table.template Handle<Op::DebugLines>([this](Ctx& c, const DebugLinesData& r) { return OpDebugLines(c, r); });
             table.template Handle<Op::FogSet>([this](Ctx& c, const FogOverride& r) { return OpFogSet(c, r); });

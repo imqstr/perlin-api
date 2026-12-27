@@ -106,3 +106,30 @@ namespace perlin::game {
         return detail::call_void(Op::PacketInject, w);
     }
 }
+
+namespace perlin::game {
+    inline Result<void> capture_packets(const std::vector<uint32_t>& incoming,
+                                        const std::vector<uint32_t>& outgoing, int ticks = 20) {
+        abi::Writer w;
+        w.write(abi::PacketCaptureRequest{incoming, outgoing, ticks});
+        return detail::call_void(Op::PacketCapture, w);
+    }
+    inline Result<abi::HeldPacket> peek_packet() {
+        return detail::call_as<abi::HeldPacket>(Op::PacketPeek);
+    }
+    inline Result<void> resolve_packet(uint64_t token, uint32_t action, uint32_t id = 0,
+                                       std::span<const uint8_t> body = {}) {
+        abi::Writer w;
+        w.put(token).put(action).put(id).bytes(body.data(), body.size());
+        return detail::call_void(Op::PacketResolve, w);
+    }
+    inline Result<void> release_packet(uint64_t token) {
+        return resolve_packet(token, 1);
+    }
+    inline Result<void> discard_packet(uint64_t token) {
+        return resolve_packet(token, 0);
+    }
+    inline Result<void> replace_packet(uint64_t token, uint32_t id, std::span<const uint8_t> body) {
+        return resolve_packet(token, 2, id, body);
+    }
+}
