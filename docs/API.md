@@ -3007,6 +3007,10 @@ Full-screen colour adjustments applied after the world and before the hud
 | largeText | `string` |  | Tooltip text for the large image |
 | smallImage | `string` |  | Small corner image asset key |
 | smallText | `string` |  | Tooltip text for the small image |
+| button1Label | `string` |  | Label for the first Discord RPC button (max 32 chars) |
+| button1Url | `string` |  | URL for the first Discord RPC button (http:// or https://) |
+| button2Label | `string` |  | Label for the second Discord RPC button (max 32 chars) |
+| button2Url | `string` |  | URL for the second Discord RPC button (http:// or https://) |
 | ticks | `i32` | 2 | Ticks before the override expires; refresh each frame to hold it |
 
 ### ApiInfoResponse

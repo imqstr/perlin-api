@@ -14593,6 +14593,58 @@
      ]
     },
     {
+     "name": "button1Label",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Label for the first Discord RPC button (max 32 chars)"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "button1Url",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "URL for the first Discord RPC button (http:// or https://)"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "button2Label",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Label for the second Discord RPC button (max 32 chars)"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "button2Url",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "URL for the second Discord RPC button (http:// or https://)"
+       ]
+      }
+     ]
+    },
+    {
      "name": "ticks",
      "type": "i32",
      "default": {
