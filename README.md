@@ -40,3 +40,13 @@ For revision 8, see [GPU, jobs, world tools, content and peer capabilities](docs
 For revision 7, see [Lighting and authoritative server actors](docs/REVISION7.md).
 
 [Revision 16 packet observation, capture and editing](docs/PACKETS.md)
+
+[Revision 17 client access and examples](docs/REVISION17.md) · [Client coverage and remaining gaps](docs/CLIENT-COVERAGE.md)
+
+[Revision 18 client operations](docs/REVISION18.md)
+
+[Revision 19 game state, performance and GPU controls](docs/REVISION19.md)
+
+[Revision 20 shared bindings, runtime assets and client operations](docs/REVISION20.md)
+
+[Revision 21 client operations](docs/REVISION21.md)

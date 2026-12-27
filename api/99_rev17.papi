@@ -1,0 +1,73 @@
+struct ClientSessionInfo @since(17) {
+    java: bool; protocol: i32; version: string; brand: string; inGame: bool; replay: bool;
+    watchedActor: u64; hiddenHud: u32; offhand: bool; authoritativeBreaking: bool;
+    borderActive: bool; minX: f64; minZ: f64; maxX: f64; maxZ: f64;
+    packsTotal: u64; packsDone: u64; bytesDone: u64; bytesTotal: u64;
+}
+struct ClientWaypoint @since(17) {
+    id: bytes; visible: bool; hasPosition: bool; x: f64; y: f64; z: f64; dimension: i32;
+    hasColor: bool; color: i32; hasActor: bool; actorId: i64;
+}
+struct ClientContainer @since(17) {
+    open: bool; workbench: bool; chest: bool; horse: bool; virtualContainer: bool;
+    busy: bool; needsStandstill: bool; title: string; customName: string;
+    furnaceKind: i32; cook: f32; burn: f32; horseEntity: i64;
+    craft: list<Item>; output: Item; work: list<Item>; horseItems: list<Item>; chestItems: list<Item>;
+}
+struct ClientRecipe @since(17) { index: i32; craftable: bool; output: Item; }
+struct ClientCreativeEntry @since(17) { entryId: u32; group: i32; item: Item; }
+struct ClientBinding @since(17) { action: string; primary: string; gamepad: string; down: bool; }
+struct ClientEmote @since(17) { key: string; name: string; ticks: u32; }
+struct ClientSubpack @since(17) { folder: string; name: string; memoryTier: f32; }
+struct ClientPackField @since(17) {
+    key: string; label: string; kind: u32; low: f32; high: f32; step: f32;
+    names: list<string>; labels: list<string>; number: f32; enabled: bool; selected: list<string>;
+}
+struct ClientPackOptions @since(17) { id: string; chosen: i32; variants: list<ClientSubpack>; fields: list<ClientPackField>; }
+op ClientSessionGet = 0x9400 @since(17) @hosts(client) @category(world) -> ClientSessionInfo @doc("Active protocol, server, gameplay, world border and pack download status");
+op ClientWaypoints = 0x9401 @since(17) @hosts(client) @category(world) -> (entries: list<ClientWaypoint>);
+op ClientCommandResult = 0x9402 @since(17) @hosts(client) @category(world) -> (received: u64, success: i32, output: string);
+op ClientMapRead = 0x9403 @since(17) @hosts(client) @category(world) (id: i64) -> (width: i32, height: i32, locked: bool, revision: u64, pixels: list<u32>) @doc("Map item pixels in client storage order");
+op ClientMapRequest = 0x9404 @since(17) @hosts(client) @permission(Control) @category(world) (id: i64) @doc("Request missing Bedrock map data");
+op ClientChunkStatus = 0x9405 @since(17) @hosts(client) @category(world) (x: i32, z: i32) -> (settled: bool, idle: bool) @doc("Chunk coordinates and global chunk work status");
+op ClientHeldState = 0x9406 @since(17) @hosts(client) @category(player) (enchantment: i32) -> (cooldown: bool, charged: bool, level: i32, usingOffhand: bool, attackingOffhand: bool);
+op ClientContainerGet = 0x9407 @since(17) @hosts(client) @category(inventory) -> ClientContainer @doc("Craft slots start at 41, output 45, workbench 47, horse 56, chest 73");
+op ClientRecipes = 0x9408 @since(17) @hosts(client) @category(inventory) (side: i32) -> (entries: list<ClientRecipe>) @doc("Crafting side 2 or 3");
+op ClientCreativeList = 0x9409 @since(17) @hosts(client) @category(inventory) (offset: u32, limit: u32) -> (version: u32, total: u32, entries: list<ClientCreativeEntry>) @doc("Page size 1 to 256");
+op ClientFillRecipe = 0x940A @since(17) @hosts(client) @permission(Control) @category(inventory) (index: i32);
+op ClientHotbarKey = 0x940B @since(17) @hosts(client) @permission(Control) @category(inventory) (slot: i32, hotbar: i32);
+op ClientSwapOffhand = 0x940C @since(17) @hosts(client) @permission(Control) @category(inventory) (slot: i32) @doc("Uses native inventory actions. Slot -1 on SwapOffhand means the selected item");
+op ClientSpread = 0x940D @since(17) @hosts(client) @permission(Control) @category(inventory) (slots: list<i32>, right: bool);
+op ClientDropSlot = 0x940E @since(17) @hosts(client) @permission(Control) @category(inventory) (slot: i32, whole: bool);
+op ClientDropCursor = 0x940F @since(17) @hosts(client) @permission(Control) @category(inventory) (whole: bool);
+op ClientOpenMount = 0x9410 @since(17) @hosts(client) @permission(Control) @category(inventory);
+op ClientCreativeClone = 0x9411 @since(17) @hosts(client) @permission(Control) @category(inventory) (slot: i32);
+op ClientCreativeTake = 0x9412 @since(17) @hosts(client) @permission(Control) @category(inventory) (entryId: u32, mode: i32);
+op ClientReleaseItem = 0x9413 @since(17) @hosts(client) @permission(Control) @category(action);
+op ClientLeaveVehicle = 0x9414 @since(17) @hosts(client) @permission(Control) @category(action);
+op ClientStopSleeping = 0x9415 @since(17) @hosts(client) @permission(Control) @category(action);
+op ClientPickBlock = 0x9416 @since(17) @hosts(client) @permission(Control) @category(action) (x: i32, y: i32, z: i32);
+op ClientPickEntity = 0x9417 @since(17) @hosts(client) @permission(Control) @category(action) (actor: u64);
+op ClientOpenHeldBook = 0x9418 @since(17) @hosts(client) @permission(Control) @category(action);
+op ClientSignWrite = 0x9419 @since(17) @hosts(client) @permission(Control) @category(action) (x: i32, y: i32, z: i32, front: bool, text: string);
+op ClientBindings = 0x941A @since(17) @hosts(client) @category(input) -> (entries: list<ClientBinding>);
+op ClientBind = 0x941B @since(17) @hosts(client) @permission(Control) @category(input) (action: string, gamepad: bool, binding: string) @doc("Persist a native binding. Empty clears the selected device slot");
+op ClientEmotes = 0x941C @since(17) @hosts(client) @category(player) -> (available: bool, entries: list<ClientEmote>, slots: list<string>);
+op ClientEmotePlay = 0x941D @since(17) @hosts(client) @permission(Control) @category(player) (key: string) @doc("Start a catalog emote when supported");
+op ClientEmoteAssign = 0x941E @since(17) @hosts(client) @permission(Control) @category(player) (page: u32, slot: u32, key: string) @doc("Zero based wheel and slot. Empty clears the slot");
+op ClientAnimationGet = 0x941F @since(17) @hosts(client) @category(render) -> (bedrockDefault: bool, javaFirst: bool, javaThird: bool);
+op ClientPackOptionsGet = 0x9420 @since(17) @hosts(client) @category(options) -> (packs: list<ClientPackOptions>) @doc("Active pack manifest options and selected subpacks");
+op ClientSubpackSet = 0x9421 @since(17) @hosts(client) @permission(Control) @category(options) (pack: string, folder: string) @doc("Select a declared subpack by folder");
+op ClientPackFieldSet = 0x9422 @since(17) @hosts(client) @permission(Control) @category(options) (pack: string, key: string, number: f32, enabled: bool, selected: list<string>) @doc("Write the field matching the manifest kind");
+op ClientPackReset = 0x9423 @since(17) @hosts(client) @permission(Control) @category(options) (pack: string) @doc("Restore the selected pack defaults");
+
+struct ClientFormRow @since(17) { text: string; selectable: bool; }
+struct ClientFormElement @since(17) { kind: u32; label: string; visible: bool; disabled: bool; options: list<string>; }
+struct ClientFormState @since(17) {
+    token: u64; id: u32; kind: u32; ddui: bool; title: string; content: string; canClose: bool;
+    rows: list<ClientFormRow>; elements: list<ClientFormElement>;
+}
+struct ClientBookState @since(17) { token: u64; title: string; author: string; page: u32; pages: list<string>; }
+op ClientFormGet = 0x9424 @since(17) @hosts(client) @permission(Control) @category(ui) -> ClientFormState @doc("Inspect the active server form without reading typed input. Kind 0 simple, 1 modal, 2 custom.");
+op ClientFormChoose = 0x9425 @since(17) @hosts(client) @permission(Control) @category(ui) (token: u64, row: i32) @doc("Queue a selectable simple or modal row. Minus one closes a dismissible form. DDUI is read only.");
+op ClientBookGet = 0x9426 @since(17) @hosts(client) @permission(Control) @category(ui) -> ClientBookState @doc("Read the displayed published book. Editable drafts are unavailable.");

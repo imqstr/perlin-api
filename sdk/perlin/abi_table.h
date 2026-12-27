@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 16
+#define PERLIN_ABI_VERSION 21
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -385,7 +385,114 @@
     X(MachineRead, 0x9300, MachinePosition, MachineState, World, Server) \
     X(MachineWrite, 0x9301, MachineWriteRequest, Nothing, World, Server) \
     X(ChunkFeatureRegister, 0x9302, ChunkFeature, Nothing, World, Server) \
-    X(ContentDimensionRegister, 0x9303, ContentDimension, Dimension, World, Server)
+    X(ContentDimensionRegister, 0x9303, ContentDimension, Dimension, World, Server) \
+    X(ClientSessionGet, 0x9400, Nothing, ClientSessionInfo, None, Client) \
+    X(ClientWaypoints, 0x9401, Nothing, ClientWaypointsResponse, None, Client) \
+    X(ClientCommandResult, 0x9402, Nothing, ClientCommandResultResponse, None, Client) \
+    X(ClientMapRead, 0x9403, ClientMapReadRequest, ClientMapReadResponse, None, Client) \
+    X(ClientMapRequest, 0x9404, ClientMapRequestRequest, Nothing, Control, Client) \
+    X(ClientChunkStatus, 0x9405, ClientChunkStatusRequest, ClientChunkStatusResponse, None, Client) \
+    X(ClientHeldState, 0x9406, ClientHeldStateRequest, ClientHeldStateResponse, None, Client) \
+    X(ClientContainerGet, 0x9407, Nothing, ClientContainer, None, Client) \
+    X(ClientRecipes, 0x9408, ClientRecipesRequest, ClientRecipesResponse, None, Client) \
+    X(ClientCreativeList, 0x9409, ClientCreativeListRequest, ClientCreativeListResponse, None, Client) \
+    X(ClientFillRecipe, 0x940A, ClientFillRecipeRequest, Nothing, Control, Client) \
+    X(ClientHotbarKey, 0x940B, ClientHotbarKeyRequest, Nothing, Control, Client) \
+    X(ClientSwapOffhand, 0x940C, ClientSwapOffhandRequest, Nothing, Control, Client) \
+    X(ClientSpread, 0x940D, ClientSpreadRequest, Nothing, Control, Client) \
+    X(ClientDropSlot, 0x940E, ClientDropSlotRequest, Nothing, Control, Client) \
+    X(ClientDropCursor, 0x940F, ClientDropCursorRequest, Nothing, Control, Client) \
+    X(ClientOpenMount, 0x9410, Nothing, Nothing, Control, Client) \
+    X(ClientCreativeClone, 0x9411, ClientCreativeCloneRequest, Nothing, Control, Client) \
+    X(ClientCreativeTake, 0x9412, ClientCreativeTakeRequest, Nothing, Control, Client) \
+    X(ClientReleaseItem, 0x9413, Nothing, Nothing, Control, Client) \
+    X(ClientLeaveVehicle, 0x9414, Nothing, Nothing, Control, Client) \
+    X(ClientStopSleeping, 0x9415, Nothing, Nothing, Control, Client) \
+    X(ClientPickBlock, 0x9416, ClientPickBlockRequest, Nothing, Control, Client) \
+    X(ClientPickEntity, 0x9417, ClientPickEntityRequest, Nothing, Control, Client) \
+    X(ClientOpenHeldBook, 0x9418, Nothing, Nothing, Control, Client) \
+    X(ClientSignWrite, 0x9419, ClientSignWriteRequest, Nothing, Control, Client) \
+    X(ClientBindings, 0x941A, Nothing, ClientBindingsResponse, None, Client) \
+    X(ClientBind, 0x941B, ClientBindRequest, Nothing, Control, Client) \
+    X(ClientEmotes, 0x941C, Nothing, ClientEmotesResponse, None, Client) \
+    X(ClientEmotePlay, 0x941D, ClientEmotePlayRequest, Nothing, Control, Client) \
+    X(ClientEmoteAssign, 0x941E, ClientEmoteAssignRequest, Nothing, Control, Client) \
+    X(ClientAnimationGet, 0x941F, Nothing, ClientAnimationGetResponse, None, Client) \
+    X(ClientPackOptionsGet, 0x9420, Nothing, ClientPackOptionsGetResponse, None, Client) \
+    X(ClientSubpackSet, 0x9421, ClientSubpackSetRequest, Nothing, Control, Client) \
+    X(ClientPackFieldSet, 0x9422, ClientPackFieldSetRequest, Nothing, Control, Client) \
+    X(ClientPackReset, 0x9423, ClientPackResetRequest, Nothing, Control, Client) \
+    X(ClientFormGet, 0x9424, Nothing, ClientFormState, Control, Client) \
+    X(ClientFormChoose, 0x9425, ClientFormChooseRequest, Nothing, Control, Client) \
+    X(ClientBookGet, 0x9426, Nothing, ClientBookState, Control, Client) \
+    X(TouchLayoutGet, 0x9500, Nothing, TouchLayoutGetResponse, None, Client) \
+    X(TouchLayoutSet, 0x9501, TouchLayoutSetRequest, Nothing, Control, Client) \
+    X(InventoryReceipts, 0x9502, InventoryReceiptsRequest, InventoryReceiptsResponse, None, Client) \
+    X(RecipeInspect, 0x9503, RecipeInspectRequest, RecipeDetail, None, Client) \
+    X(FormValues, 0x9504, FormValuesRequest, FormValuesResponse, Control, Client) \
+    X(FormEditField, 0x9505, FormEditFieldRequest, Nothing, Control, Client) \
+    X(FormSubmit, 0x9506, FormSubmitRequest, Nothing, Control, Client) \
+    X(FormPress, 0x9507, FormPressRequest, Nothing, Control, Client) \
+    X(BookEditState, 0x9508, Nothing, BookEditStateResponse, Control, Client) \
+    X(BookPageSet, 0x9509, BookPageSetRequest, Nothing, Control, Client) \
+    X(BookSave, 0x950A, BookSaveRequest, Nothing, Control, Client) \
+    X(BookStep, 0x950B, BookStepRequest, Nothing, Control, Client) \
+    X(FrameTraceRead, 0x950C, FrameTraceReadRequest, ClientTrace, None, Client) \
+    X(BenchmarkStart, 0x950D, BenchmarkStartRequest, Nothing, Control, Client) \
+    X(BenchmarkGet, 0x950E, Nothing, BenchmarkState, None, Client) \
+    X(LocalWorldStatus, 0x950F, Nothing, LocalWorldInfo, None, Client) \
+    X(LocalWorldPause, 0x9510, LocalWorldPauseRequest, Nothing, Control, Client) \
+    X(LocalWorldCommand, 0x9511, LocalWorldCommandRequest, Nothing, Control, Client) \
+    X(InstalledPacks, 0x9512, Nothing, InstalledPacksResponse, Files, Client) \
+    X(PackStackSet, 0x9513, PackStackSetRequest, Nothing, Files | Control, Client) \
+    X(ActorClips, 0x9514, ActorClipsRequest, ActorClipsResponse, None, Client) \
+    X(ActorClipPlay, 0x9515, ActorClipPlayRequest, Nothing, Control, Client) \
+    X(AudioDeviceGet, 0x9516, Nothing, AudioDeviceGetResponse, None, Client) \
+    X(AudioPlaying, 0x9517, AudioPlayingRequest, AudioPlayingResponse, None, Client) \
+    X(AudioVoiceFade, 0x9518, AudioVoiceFadeRequest, Nothing, None, Client) \
+    X(AudioVoicePause, 0x9519, AudioVoicePauseRequest, Nothing, None, Client) \
+    X(WidgetTreeGet, 0x951A, WidgetTreeGetRequest, WidgetTreeGetResponse, Control, Client) \
+    X(MolangEvaluate, 0x951B, MolangEvaluateRequest, MolangEvaluateResponse, Control, Client) \
+    X(GpuLayerOrder, 0x951C, GpuLayerOrderRequest, Nothing, Gpu, Client) \
+    X(GameRuntimeGet, 0x9600, Nothing, GameRuntimeGetResponse, None, Client) \
+    X(FramePolicyGet, 0x9601, Nothing, FramePolicyGetResponse, None, Client) \
+    X(BenchmarkPresets, 0x9602, Nothing, BenchmarkPresetsResponse, None, Client) \
+    X(GpuLayerVisibility, 0x9603, GpuLayerVisibilityRequest, Nothing, Gpu, Client) \
+    X(GpuHiddenLayers, 0x9604, Nothing, GpuHiddenLayersResponse, Gpu, Client) \
+    X(GpuLayerMove, 0x9605, GpuLayerMoveRequest, Nothing, Gpu, Client) \
+    X(PackStackGet, 0x9606, Nothing, PackStackGetResponse, Files, Client) \
+    X(ClientBindMany, 0x9700, ClientBindManyRequest, Nothing, Control, Client) \
+    X(ClientBoundActions, 0x9701, ClientBoundActionsRequest, ClientBoundActionsResponse, Control, Client) \
+    X(WidgetStylesSet, 0x9702, WidgetStylesSetRequest, Nothing, Control, Client) \
+    X(WidgetThemeGet, 0x9703, WidgetThemeGetRequest, WidgetThemeGetResponse, Control, Client) \
+    X(BookDraftRead, 0x9704, BookDraftReadRequest, BookDraftReadResponse, Control, Client) \
+    X(BookSign, 0x9705, BookSignRequest, Nothing, Control, Client) \
+    X(FormFieldOptions, 0x9706, FormFieldOptionsRequest, FormFieldOptionsResponse, Control, Client) \
+    X(ActorVariablesSet, 0x9707, ActorVariablesSetRequest, Nothing, Control, Client) \
+    X(ActorVariablesGet, 0x9708, ActorVariablesGetRequest, ActorVariablesGetResponse, Control, Client) \
+    X(ActorClipStop, 0x9709, ActorClipStopRequest, ActorClipStopResponse, Control, Client) \
+    X(AudioVoiceInspect, 0x970A, AudioVoiceInspectRequest, AudioVoiceInspectResponse, None, Client) \
+    X(AudioListenerGet, 0x970B, Nothing, AudioListenerGetResponse, None, Client) \
+    X(RecipeInventoryMatch, 0x970C, RecipeInventoryMatchRequest, RecipeInventoryMatchResponse, None, Client) \
+    X(UpdateStatusGet, 0x970D, Nothing, UpdateStatusGetResponse, None, Client) \
+    X(UpdateChoicesGet, 0x970E, Nothing, UpdateChoicesGetResponse, None, Client) \
+    X(GpuFrameTrace, 0x970F, GpuFrameTraceRequest, GpuFrameTraceResponse, None, Client) \
+    X(SceneStateGet, 0x9710, Nothing, SceneStateGetResponse, None, Client) \
+    X(RuntimeAssetsPatch, 0x9711, RuntimeAssetsPatchRequest, Nothing, Files, Client) \
+    X(RuntimeAssetRead, 0x9712, RuntimeAssetReadRequest, RuntimeAssetReadResponse, Files, Client) \
+    X(WorldClockGet, 0x9713, Nothing, WorldClockGetResponse, None, Client) \
+    X(ClientAlternatesGet, 0x9800, ClientAlternatesGetRequest, ClientAlternatesGetResponse, Control, Client) \
+    X(ClientAlternatesSet, 0x9801, ClientAlternatesSetRequest, Nothing, Control, Client) \
+    X(ClientMapList, 0x9802, Nothing, ClientMapListResponse, None, Client) \
+    X(ClientMapRegion, 0x9803, ClientMapRegionRequest, ClientMapRegionResponse, None, Client) \
+    X(ActorWatchSet, 0x9804, ActorWatchSetRequest, Nothing, Control, Client) \
+    X(ActorWatchGet, 0x9805, Nothing, ActorWatchGetResponse, Control, Client) \
+    X(MixerMonitorRead, 0x9806, MixerMonitorReadRequest, MixerMonitorReadResponse, Control, Client) \
+    X(ClientEventTrace, 0x9807, ClientEventTraceRequest, ClientEventTraceResponse, Control, Client) \
+    X(FormFocus, 0x9808, FormFocusRequest, Nothing, Control, Client) \
+    X(FormFieldText, 0x9809, FormFieldTextRequest, FormFieldTextResponse, Control, Client) \
+    X(BookDraftReplace, 0x980A, BookDraftReplaceRequest, Nothing, Control, Client) \
+    X(ClientPackExport, 0x980B, ClientPackExportRequest, ClientPackExportResponse, Files, Client)
 
 #define PERLIN_ABI_EVENTS(X) \
     X(Load, 1, EventNothing, Both, Internal) \

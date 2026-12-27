@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v16)
+# Perlin mod API reference (schema v21)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -408,6 +408,113 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9301 | MachineWrite | `perlin_machine_write` | [MachineWriteRequest](#machinewriterequest) | - | server | World | Store up to 4096 bytes of text and optionally replace one slot. Use slot -1 for data only. Empty stack clears the slot `@since(10)` `@category(content)` |
 | 0x9302 | ChunkFeatureRegister | `perlin_chunk_feature_register` | [ChunkFeature](#chunkfeature) | - | server | World | Place deterministic structures or veins in newly generated chunks. Up to 64 attempts and 256 blocks per feature. Empty replace matches any block `@since(10)` `@category(world)` |
 | 0x9303 | ContentDimensionRegister | `perlin_content_dimension_register` | [ContentDimension](#contentdimension) | [Dimension](#dimension) | server | World | Register the fourth world during startup. Layers stack from Y -64, up to 384 blocks, followed by air. One namespaced dimension per save `@since(10)` `@category(world)` |
+| 0x9400 | ClientSessionGet | `perlin_client_session_get` | - | [ClientSessionInfo](#clientsessioninfo) | client | - | Active protocol, server, gameplay, world border and pack download status `@since(17)` `@category(world)` |
+| 0x9401 | ClientWaypoints | `perlin_client_waypoints` | - | [ClientWaypointsResponse](#clientwaypointsresponse) | client | - | `@since(17)` `@category(world)` |
+| 0x9402 | ClientCommandResult | `perlin_client_command_result` | - | [ClientCommandResultResponse](#clientcommandresultresponse) | client | - | `@since(17)` `@category(world)` |
+| 0x9403 | ClientMapRead | `perlin_client_map_read` | [ClientMapReadRequest](#clientmapreadrequest) | [ClientMapReadResponse](#clientmapreadresponse) | client | - | Map item pixels in client storage order `@since(17)` `@category(world)` |
+| 0x9404 | ClientMapRequest | `perlin_client_map_request` | [ClientMapRequestRequest](#clientmaprequestrequest) | - | client | Control | Request missing Bedrock map data `@since(17)` `@category(world)` |
+| 0x9405 | ClientChunkStatus | `perlin_client_chunk_status` | [ClientChunkStatusRequest](#clientchunkstatusrequest) | [ClientChunkStatusResponse](#clientchunkstatusresponse) | client | - | Chunk coordinates and global chunk work status `@since(17)` `@category(world)` |
+| 0x9406 | ClientHeldState | `perlin_client_held_state` | [ClientHeldStateRequest](#clientheldstaterequest) | [ClientHeldStateResponse](#clientheldstateresponse) | client | - | `@since(17)` `@category(player)` |
+| 0x9407 | ClientContainerGet | `perlin_client_container_get` | - | [ClientContainer](#clientcontainer) | client | - | Craft slots start at 41, output 45, workbench 47, horse 56, chest 73 `@since(17)` `@category(inventory)` |
+| 0x9408 | ClientRecipes | `perlin_client_recipes` | [ClientRecipesRequest](#clientrecipesrequest) | [ClientRecipesResponse](#clientrecipesresponse) | client | - | Crafting side 2 or 3 `@since(17)` `@category(inventory)` |
+| 0x9409 | ClientCreativeList | `perlin_client_creative_list` | [ClientCreativeListRequest](#clientcreativelistrequest) | [ClientCreativeListResponse](#clientcreativelistresponse) | client | - | Page size 1 to 256 `@since(17)` `@category(inventory)` |
+| 0x940A | ClientFillRecipe | `perlin_client_fill_recipe` | [ClientFillRecipeRequest](#clientfillreciperequest) | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x940B | ClientHotbarKey | `perlin_client_hotbar_key` | [ClientHotbarKeyRequest](#clienthotbarkeyrequest) | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x940C | ClientSwapOffhand | `perlin_client_swap_offhand` | [ClientSwapOffhandRequest](#clientswapoffhandrequest) | - | client | Control | Uses native inventory actions. Slot -1 on SwapOffhand means the selected item `@since(17)` `@category(inventory)` |
+| 0x940D | ClientSpread | `perlin_client_spread` | [ClientSpreadRequest](#clientspreadrequest) | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x940E | ClientDropSlot | `perlin_client_drop_slot` | [ClientDropSlotRequest](#clientdropslotrequest) | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x940F | ClientDropCursor | `perlin_client_drop_cursor` | [ClientDropCursorRequest](#clientdropcursorrequest) | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x9410 | ClientOpenMount | `perlin_client_open_mount` | - | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x9411 | ClientCreativeClone | `perlin_client_creative_clone` | [ClientCreativeCloneRequest](#clientcreativeclonerequest) | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x9412 | ClientCreativeTake | `perlin_client_creative_take` | [ClientCreativeTakeRequest](#clientcreativetakerequest) | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x9413 | ClientReleaseItem | `perlin_client_release_item` | - | - | client | Control | `@since(17)` `@category(action)` |
+| 0x9414 | ClientLeaveVehicle | `perlin_client_leave_vehicle` | - | - | client | Control | `@since(17)` `@category(action)` |
+| 0x9415 | ClientStopSleeping | `perlin_client_stop_sleeping` | - | - | client | Control | `@since(17)` `@category(action)` |
+| 0x9416 | ClientPickBlock | `perlin_client_pick_block` | [ClientPickBlockRequest](#clientpickblockrequest) | - | client | Control | `@since(17)` `@category(action)` |
+| 0x9417 | ClientPickEntity | `perlin_client_pick_entity` | [ClientPickEntityRequest](#clientpickentityrequest) | - | client | Control | `@since(17)` `@category(action)` |
+| 0x9418 | ClientOpenHeldBook | `perlin_client_open_held_book` | - | - | client | Control | `@since(17)` `@category(action)` |
+| 0x9419 | ClientSignWrite | `perlin_client_sign_write` | [ClientSignWriteRequest](#clientsignwriterequest) | - | client | Control | `@since(17)` `@category(action)` |
+| 0x941A | ClientBindings | `perlin_client_bindings` | - | [ClientBindingsResponse](#clientbindingsresponse) | client | - | `@since(17)` `@category(input)` |
+| 0x941B | ClientBind | `perlin_client_bind` | [ClientBindRequest](#clientbindrequest) | - | client | Control | Persist a native binding. Empty clears the selected device slot `@since(17)` `@category(input)` |
+| 0x941C | ClientEmotes | `perlin_client_emotes` | - | [ClientEmotesResponse](#clientemotesresponse) | client | - | `@since(17)` `@category(player)` |
+| 0x941D | ClientEmotePlay | `perlin_client_emote_play` | [ClientEmotePlayRequest](#clientemoteplayrequest) | - | client | Control | Start a catalog emote when supported `@since(17)` `@category(player)` |
+| 0x941E | ClientEmoteAssign | `perlin_client_emote_assign` | [ClientEmoteAssignRequest](#clientemoteassignrequest) | - | client | Control | Zero based wheel and slot. Empty clears the slot `@since(17)` `@category(player)` |
+| 0x941F | ClientAnimationGet | `perlin_client_animation_get` | - | [ClientAnimationGetResponse](#clientanimationgetresponse) | client | - | `@since(17)` `@category(render)` |
+| 0x9420 | ClientPackOptionsGet | `perlin_client_pack_options_get` | - | [ClientPackOptionsGetResponse](#clientpackoptionsgetresponse) | client | - | Active pack manifest options and selected subpacks `@since(17)` `@category(options)` |
+| 0x9421 | ClientSubpackSet | `perlin_client_subpack_set` | [ClientSubpackSetRequest](#clientsubpacksetrequest) | - | client | Control | Select a declared subpack by folder `@since(17)` `@category(options)` |
+| 0x9422 | ClientPackFieldSet | `perlin_client_pack_field_set` | [ClientPackFieldSetRequest](#clientpackfieldsetrequest) | - | client | Control | Write the field matching the manifest kind `@since(17)` `@category(options)` |
+| 0x9423 | ClientPackReset | `perlin_client_pack_reset` | [ClientPackResetRequest](#clientpackresetrequest) | - | client | Control | Restore the selected pack defaults `@since(17)` `@category(options)` |
+| 0x9424 | ClientFormGet | `perlin_client_form_get` | - | [ClientFormState](#clientformstate) | client | Control | Inspect the active server form without reading typed input. Kind 0 simple, 1 modal, 2 custom. `@since(17)` `@category(ui)` |
+| 0x9425 | ClientFormChoose | `perlin_client_form_choose` | [ClientFormChooseRequest](#clientformchooserequest) | - | client | Control | Queue a selectable simple or modal row. Minus one closes a dismissible form. DDUI is read only. `@since(17)` `@category(ui)` |
+| 0x9426 | ClientBookGet | `perlin_client_book_get` | - | [ClientBookState](#clientbookstate) | client | Control | Read the displayed published book. Editable drafts are unavailable. `@since(17)` `@category(ui)` |
+| 0x9500 | TouchLayoutGet | `perlin_touch_layout_get` | - | [TouchLayoutGetResponse](#touchlayoutgetresponse) | client | - | `@since(18)` `@category(input)` |
+| 0x9501 | TouchLayoutSet | `perlin_touch_layout_set` | [TouchLayoutSetRequest](#touchlayoutsetrequest) | - | client | Control | Replace layout atomically. Empty restores defaults `@since(18)` `@category(input)` |
+| 0x9502 | InventoryReceipts | `perlin_inventory_receipts` | [InventoryReceiptsRequest](#inventoryreceiptsrequest) | [InventoryReceiptsResponse](#inventoryreceiptsresponse) | client | - | Up to 128 recent wire acknowledgements in this session `@since(18)` `@category(inventory)` |
+| 0x9503 | RecipeInspect | `perlin_recipe_inspect` | [RecipeInspectRequest](#recipeinspectrequest) | [RecipeDetail](#recipedetail) | client | - | Native recipe index from ClientRecipes `@since(18)` `@category(inventory)` |
+| 0x9504 | FormValues | `perlin_form_values` | [FormValuesRequest](#formvaluesrequest) | [FormValuesResponse](#formvaluesresponse) | client | Control | `@since(18)` `@category(ui)` |
+| 0x9505 | FormEditField | `perlin_form_edit_field` | [FormEditFieldRequest](#formeditfieldrequest) | - | client | Control | `@since(18)` `@category(ui)` |
+| 0x9506 | FormSubmit | `perlin_form_submit` | [FormSubmitRequest](#formsubmitrequest) | - | client | Control | `@since(18)` `@category(ui)` |
+| 0x9507 | FormPress | `perlin_form_press` | [FormPressRequest](#formpressrequest) | - | client | Control | `@since(18)` `@category(ui)` |
+| 0x9508 | BookEditState | `perlin_book_edit_state` | - | [BookEditStateResponse](#bookeditstateresponse) | client | Control | `@since(18)` `@category(ui)` |
+| 0x9509 | BookPageSet | `perlin_book_page_set` | [BookPageSetRequest](#bookpagesetrequest) | - | client | Control | Set or append one page in the visible editor. Saving is separate `@since(18)` `@category(ui)` |
+| 0x950A | BookSave | `perlin_book_save` | [BookSaveRequest](#booksaverequest) | - | client | Control | `@since(18)` `@category(ui)` |
+| 0x950B | BookStep | `perlin_book_step` | [BookStepRequest](#booksteprequest) | - | client | Control | `@since(18)` `@category(ui)` |
+| 0x950C | FrameTraceRead | `perlin_frame_trace_read` | [FrameTraceReadRequest](#frametracereadrequest) | [ClientTrace](#clienttrace) | client | - | Last 256 completed frames with exclusive stage timings when available `@since(18)` `@category(core)` |
+| 0x950D | BenchmarkStart | `perlin_benchmark_start` | [BenchmarkStartRequest](#benchmarkstartrequest) | - | client | Control | `@since(18)` `@category(core)` |
+| 0x950E | BenchmarkGet | `perlin_benchmark_get` | - | [BenchmarkState](#benchmarkstate) | client | - | `@since(18)` `@category(core)` |
+| 0x950F | LocalWorldStatus | `perlin_local_world_status` | - | [LocalWorldInfo](#localworldinfo) | client | - | `@since(18)` `@category(world)` |
+| 0x9510 | LocalWorldPause | `perlin_local_world_pause` | [LocalWorldPauseRequest](#localworldpauserequest) | - | client | Control | Lease a pause for up to 200 ticks. Zero releases the lease `@since(18)` `@category(world)` |
+| 0x9511 | LocalWorldCommand | `perlin_local_world_command` | [LocalWorldCommandRequest](#localworldcommandrequest) | - | client | Control | Run through the connected local player with normal server permissions `@since(18)` `@category(world)` |
+| 0x9512 | InstalledPacks | `perlin_installed_packs` | - | [InstalledPacksResponse](#installedpacksresponse) | client | Files | `@since(18)` `@category(resources)` |
+| 0x9513 | PackStackSet | `perlin_pack_stack_set` | [PackStackSetRequest](#packstacksetrequest) | - | client | Files, Control | `@since(18)` `@category(resources)` |
+| 0x9514 | ActorClips | `perlin_actor_clips` | [ActorClipsRequest](#actorclipsrequest) | [ActorClipsResponse](#actorclipsresponse) | client | - | `@since(18)` `@category(actors)` |
+| 0x9515 | ActorClipPlay | `perlin_actor_clip_play` | [ActorClipPlayRequest](#actorclipplayrequest) | - | client | Control | `@since(18)` `@category(actors)` |
+| 0x9516 | AudioDeviceGet | `perlin_audio_device_get` | - | [AudioDeviceGetResponse](#audiodevicegetresponse) | client | - | `@since(18)` `@category(audio)` |
+| 0x9517 | AudioPlaying | `perlin_audio_playing` | [AudioPlayingRequest](#audioplayingrequest) | [AudioPlayingResponse](#audioplayingresponse) | client | - | `@since(18)` `@category(audio)` |
+| 0x9518 | AudioVoiceFade | `perlin_audio_voice_fade` | [AudioVoiceFadeRequest](#audiovoicefaderequest) | - | client | - | Fade one voice owned by the calling plugin `@since(18)` `@category(audio)` |
+| 0x9519 | AudioVoicePause | `perlin_audio_voice_pause` | [AudioVoicePauseRequest](#audiovoicepauserequest) | - | client | - | Pause or resume one voice owned by the calling plugin `@since(18)` `@category(audio)` |
+| 0x951A | WidgetTreeGet | `perlin_widget_tree_get` | [WidgetTreeGetRequest](#widgettreegetrequest) | [WidgetTreeGetResponse](#widgettreegetresponse) | client | Control | Page the rendered scene hierarchy without reading text inputs. Parent is an absolute index or -1. `@since(18)` `@category(ui)` |
+| 0x951B | MolangEvaluate | `perlin_molang_evaluate` | [MolangEvaluateRequest](#molangevaluaterequest) | [MolangEvaluateResponse](#molangevaluateresponse) | client | Control | Evaluate a numeric expression in a fresh scope and return named variable values. `@since(18)` `@category(actors)` |
+| 0x951C | GpuLayerOrder | `perlin_gpu_layer_order` | [GpuLayerOrderRequest](#gpulayerorderrequest) | - | client | Gpu | Atomically reorder up to 16 of the caller's layers in a single render stage. `@since(18)` `@category(gpu)` |
+| 0x9600 | GameRuntimeGet | `perlin_game_runtime_get` | - | [GameRuntimeGetResponse](#gameruntimegetresponse) | client | - | `@since(19)` `@category(core)` |
+| 0x9601 | FramePolicyGet | `perlin_frame_policy_get` | - | [FramePolicyGetResponse](#framepolicygetresponse) | client | - | `@since(19)` `@category(render)` |
+| 0x9602 | BenchmarkPresets | `perlin_benchmark_presets` | - | [BenchmarkPresetsResponse](#benchmarkpresetsresponse) | client | - | `@since(19)` `@category(core)` |
+| 0x9603 | GpuLayerVisibility | `perlin_gpu_layer_visibility` | [GpuLayerVisibilityRequest](#gpulayervisibilityrequest) | - | client | Gpu | `@since(19)` `@category(gpu)` |
+| 0x9604 | GpuHiddenLayers | `perlin_gpu_hidden_layers` | - | [GpuHiddenLayersResponse](#gpuhiddenlayersresponse) | client | Gpu | `@since(19)` `@category(gpu)` |
+| 0x9605 | GpuLayerMove | `perlin_gpu_layer_move` | [GpuLayerMoveRequest](#gpulayermoverequest) | - | client | Gpu | `@since(19)` `@category(gpu)` |
+| 0x9606 | PackStackGet | `perlin_pack_stack_get` | - | [PackStackGetResponse](#packstackgetresponse) | client | Files | `@since(19)` `@category(resources)` |
+| 0x9700 | ClientBindMany | `perlin_client_bind_many` | [ClientBindManyRequest](#clientbindmanyrequest) | - | client | Control | `@since(20)` `@category(input)` |
+| 0x9701 | ClientBoundActions | `perlin_client_bound_actions` | [ClientBoundActionsRequest](#clientboundactionsrequest) | [ClientBoundActionsResponse](#clientboundactionsresponse) | client | Control | `@since(20)` `@category(input)` |
+| 0x9702 | WidgetStylesSet | `perlin_widget_styles_set` | [WidgetStylesSetRequest](#widgetstylessetrequest) | - | client | Control | `@since(20)` `@category(ui)` |
+| 0x9703 | WidgetThemeGet | `perlin_widget_theme_get` | [WidgetThemeGetRequest](#widgetthemegetrequest) | [WidgetThemeGetResponse](#widgetthemegetresponse) | client | Control | `@since(20)` `@category(ui)` |
+| 0x9704 | BookDraftRead | `perlin_book_draft_read` | [BookDraftReadRequest](#bookdraftreadrequest) | [BookDraftReadResponse](#bookdraftreadresponse) | client | Control | `@since(20)` `@category(ui)` |
+| 0x9705 | BookSign | `perlin_book_sign` | [BookSignRequest](#booksignrequest) | - | client | Control | `@since(20)` `@category(ui)` |
+| 0x9706 | FormFieldOptions | `perlin_form_field_options` | [FormFieldOptionsRequest](#formfieldoptionsrequest) | [FormFieldOptionsResponse](#formfieldoptionsresponse) | client | Control | `@since(20)` `@category(ui)` |
+| 0x9707 | ActorVariablesSet | `perlin_actor_variables_set` | [ActorVariablesSetRequest](#actorvariablessetrequest) | - | client | Control | `@since(20)` `@category(actors)` |
+| 0x9708 | ActorVariablesGet | `perlin_actor_variables_get` | [ActorVariablesGetRequest](#actorvariablesgetrequest) | [ActorVariablesGetResponse](#actorvariablesgetresponse) | client | Control | `@since(20)` `@category(actors)` |
+| 0x9709 | ActorClipStop | `perlin_actor_clip_stop` | [ActorClipStopRequest](#actorclipstoprequest) | [ActorClipStopResponse](#actorclipstopresponse) | client | Control | `@since(20)` `@category(actors)` |
+| 0x970A | AudioVoiceInspect | `perlin_audio_voice_inspect` | [AudioVoiceInspectRequest](#audiovoiceinspectrequest) | [AudioVoiceInspectResponse](#audiovoiceinspectresponse) | client | - | `@since(20)` `@category(audio)` |
+| 0x970B | AudioListenerGet | `perlin_audio_listener_get` | - | [AudioListenerGetResponse](#audiolistenergetresponse) | client | - | `@since(20)` `@category(audio)` |
+| 0x970C | RecipeInventoryMatch | `perlin_recipe_inventory_match` | [RecipeInventoryMatchRequest](#recipeinventorymatchrequest) | [RecipeInventoryMatchResponse](#recipeinventorymatchresponse) | client | - | `@since(20)` `@category(inventory)` |
+| 0x970D | UpdateStatusGet | `perlin_update_status_get` | - | [UpdateStatusGetResponse](#updatestatusgetresponse) | client | - | `@since(20)` `@category(core)` |
+| 0x970E | UpdateChoicesGet | `perlin_update_choices_get` | - | [UpdateChoicesGetResponse](#updatechoicesgetresponse) | client | - | `@since(20)` `@category(core)` |
+| 0x970F | GpuFrameTrace | `perlin_gpu_frame_trace` | [GpuFrameTraceRequest](#gpuframetracerequest) | [GpuFrameTraceResponse](#gpuframetraceresponse) | client | - | `@since(20)` `@category(render)` |
+| 0x9710 | SceneStateGet | `perlin_scene_state_get` | - | [SceneStateGetResponse](#scenestategetresponse) | client | - | `@since(20)` `@category(world)` |
+| 0x9711 | RuntimeAssetsPatch | `perlin_runtime_assets_patch` | [RuntimeAssetsPatchRequest](#runtimeassetspatchrequest) | - | client | Files | `@since(20)` `@category(resources)` |
+| 0x9712 | RuntimeAssetRead | `perlin_runtime_asset_read` | [RuntimeAssetReadRequest](#runtimeassetreadrequest) | [RuntimeAssetReadResponse](#runtimeassetreadresponse) | client | Files | `@since(20)` `@category(resources)` |
+| 0x9713 | WorldClockGet | `perlin_world_clock_get` | - | [WorldClockGetResponse](#worldclockgetresponse) | client | - | `@since(20)` `@category(world)` |
+| 0x9800 | ClientAlternatesGet | `perlin_client_alternates_get` | [ClientAlternatesGetRequest](#clientalternatesgetrequest) | [ClientAlternatesGetResponse](#clientalternatesgetresponse) | client | Control | `@since(21)` `@category(input)` |
+| 0x9801 | ClientAlternatesSet | `perlin_client_alternates_set` | [ClientAlternatesSetRequest](#clientalternatessetrequest) | - | client | Control | `@since(21)` `@category(input)` |
+| 0x9802 | ClientMapList | `perlin_client_map_list` | - | [ClientMapListResponse](#clientmaplistresponse) | client | - | `@since(21)` `@category(world)` |
+| 0x9803 | ClientMapRegion | `perlin_client_map_region` | [ClientMapRegionRequest](#clientmapregionrequest) | [ClientMapRegionResponse](#clientmapregionresponse) | client | - | `@since(21)` `@category(world)` |
+| 0x9804 | ActorWatchSet | `perlin_actor_watch_set` | [ActorWatchSetRequest](#actorwatchsetrequest) | - | client | Control | `@since(21)` `@category(actors)` |
+| 0x9805 | ActorWatchGet | `perlin_actor_watch_get` | - | [ActorWatchGetResponse](#actorwatchgetresponse) | client | Control | `@since(21)` `@category(actors)` |
+| 0x9806 | MixerMonitorRead | `perlin_mixer_monitor_read` | [MixerMonitorReadRequest](#mixermonitorreadrequest) | [MixerMonitorReadResponse](#mixermonitorreadresponse) | client | Control | `@since(21)` `@category(audio)` |
+| 0x9807 | ClientEventTrace | `perlin_client_event_trace` | [ClientEventTraceRequest](#clienteventtracerequest) | [ClientEventTraceResponse](#clienteventtraceresponse) | client | Control | `@since(21)` `@category(core)` |
+| 0x9808 | FormFocus | `perlin_form_focus` | [FormFocusRequest](#formfocusrequest) | - | client | Control | `@since(21)` `@category(ui)` |
+| 0x9809 | FormFieldText | `perlin_form_field_text` | [FormFieldTextRequest](#formfieldtextrequest) | [FormFieldTextResponse](#formfieldtextresponse) | client | Control | `@since(21)` `@category(ui)` |
+| 0x980A | BookDraftReplace | `perlin_book_draft_replace` | [BookDraftReplaceRequest](#bookdraftreplacerequest) | - | client | Control | `@since(21)` `@category(ui)` |
+| 0x980B | ClientPackExport | `perlin_client_pack_export` | [ClientPackExportRequest](#clientpackexportrequest) | [ClientPackExportResponse](#clientpackexportresponse) | client | Files | `@since(21)` `@category(resources)` |
 
 ## Events
 
@@ -5342,6 +5449,1265 @@ A render-only entity in the current client session, not a server entity. Update 
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | player | `u64` |  |  |
+
+### ClientSessionInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| java | `bool` |  |  |
+| protocol | `i32` |  |  |
+| version | `string` |  |  |
+| brand | `string` |  |  |
+| inGame | `bool` |  |  |
+| replay | `bool` |  |  |
+| watchedActor | `u64` |  |  |
+| hiddenHud | `u32` |  |  |
+| offhand | `bool` |  |  |
+| authoritativeBreaking | `bool` |  |  |
+| borderActive | `bool` |  |  |
+| minX | `f64` |  |  |
+| minZ | `f64` |  |  |
+| maxX | `f64` |  |  |
+| maxZ | `f64` |  |  |
+| packsTotal | `u64` |  |  |
+| packsDone | `u64` |  |  |
+| bytesDone | `u64` |  |  |
+| bytesTotal | `u64` |  |  |
+
+### ClientWaypoint
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `bytes` |  |  |
+| visible | `bool` |  |  |
+| hasPosition | `bool` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| dimension | `i32` |  |  |
+| hasColor | `bool` |  |  |
+| color | `i32` |  |  |
+| hasActor | `bool` |  |  |
+| actorId | `i64` |  |  |
+
+### ClientContainer
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| open | `bool` |  |  |
+| workbench | `bool` |  |  |
+| chest | `bool` |  |  |
+| horse | `bool` |  |  |
+| virtualContainer | `bool` |  |  |
+| busy | `bool` |  |  |
+| needsStandstill | `bool` |  |  |
+| title | `string` |  |  |
+| customName | `string` |  |  |
+| furnaceKind | `i32` |  |  |
+| cook | `f32` |  |  |
+| burn | `f32` |  |  |
+| horseEntity | `i64` |  |  |
+| craft | list&lt;[Item](#item)&gt; |  |  |
+| output | [Item](#item) |  |  |
+| work | list&lt;[Item](#item)&gt; |  |  |
+| horseItems | list&lt;[Item](#item)&gt; |  |  |
+| chestItems | list&lt;[Item](#item)&gt; |  |  |
+
+### ClientRecipe
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| index | `i32` |  |  |
+| craftable | `bool` |  |  |
+| output | [Item](#item) |  |  |
+
+### ClientCreativeEntry
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entryId | `u32` |  |  |
+| group | `i32` |  |  |
+| item | [Item](#item) |  |  |
+
+### ClientBinding
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| action | `string` |  |  |
+| primary | `string` |  |  |
+| gamepad | `string` |  |  |
+| down | `bool` |  |  |
+
+### ClientEmote
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| key | `string` |  |  |
+| name | `string` |  |  |
+| ticks | `u32` |  |  |
+
+### ClientSubpack
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| folder | `string` |  |  |
+| name | `string` |  |  |
+| memoryTier | `f32` |  |  |
+
+### ClientPackField
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| key | `string` |  |  |
+| label | `string` |  |  |
+| kind | `u32` |  |  |
+| low | `f32` |  |  |
+| high | `f32` |  |  |
+| step | `f32` |  |  |
+| names | list&lt;`string`&gt; |  |  |
+| labels | list&lt;`string`&gt; |  |  |
+| number | `f32` |  |  |
+| enabled | `bool` |  |  |
+| selected | list&lt;`string`&gt; |  |  |
+
+### ClientPackOptions
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| chosen | `i32` |  |  |
+| variants | list&lt;[ClientSubpack](#clientsubpack)&gt; |  |  |
+| fields | list&lt;[ClientPackField](#clientpackfield)&gt; |  |  |
+
+### ClientWaypointsResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[ClientWaypoint](#clientwaypoint)&gt; |  |  |
+
+### ClientCommandResultResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| received | `u64` |  |  |
+| success | `i32` |  |  |
+| output | `string` |  |  |
+
+### ClientMapReadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `i64` |  |  |
+
+### ClientMapReadResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| width | `i32` |  |  |
+| height | `i32` |  |  |
+| locked | `bool` |  |  |
+| revision | `u64` |  |  |
+| pixels | list&lt;`u32`&gt; |  |  |
+
+### ClientMapRequestRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `i64` |  |  |
+
+### ClientChunkStatusRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `i32` |  |  |
+| z | `i32` |  |  |
+
+### ClientChunkStatusResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| settled | `bool` |  |  |
+| idle | `bool` |  |  |
+
+### ClientHeldStateRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| enchantment | `i32` |  |  |
+
+### ClientHeldStateResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| cooldown | `bool` |  |  |
+| charged | `bool` |  |  |
+| level | `i32` |  |  |
+| usingOffhand | `bool` |  |  |
+| attackingOffhand | `bool` |  |  |
+
+### ClientRecipesRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| side | `i32` |  |  |
+
+### ClientRecipesResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[ClientRecipe](#clientrecipe)&gt; |  |  |
+
+### ClientCreativeListRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| offset | `u32` |  |  |
+| limit | `u32` |  |  |
+
+### ClientCreativeListResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| version | `u32` |  |  |
+| total | `u32` |  |  |
+| entries | list&lt;[ClientCreativeEntry](#clientcreativeentry)&gt; |  |  |
+
+### ClientFillRecipeRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| index | `i32` |  |  |
+
+### ClientHotbarKeyRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  |  |
+| hotbar | `i32` |  |  |
+
+### ClientSwapOffhandRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  |  |
+
+### ClientSpreadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slots | list&lt;`i32`&gt; |  |  |
+| right | `bool` |  |  |
+
+### ClientDropSlotRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  |  |
+| whole | `bool` |  |  |
+
+### ClientDropCursorRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| whole | `bool` |  |  |
+
+### ClientCreativeCloneRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  |  |
+
+### ClientCreativeTakeRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entryId | `u32` |  |  |
+| mode | `i32` |  |  |
+
+### ClientPickBlockRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `i32` |  |  |
+| y | `i32` |  |  |
+| z | `i32` |  |  |
+
+### ClientPickEntityRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+
+### ClientSignWriteRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `i32` |  |  |
+| y | `i32` |  |  |
+| z | `i32` |  |  |
+| front | `bool` |  |  |
+| text | `string` |  |  |
+
+### ClientBindingsResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[ClientBinding](#clientbinding)&gt; |  |  |
+
+### ClientBindRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| action | `string` |  |  |
+| gamepad | `bool` |  |  |
+| binding | `string` |  |  |
+
+### ClientEmotesResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| available | `bool` |  |  |
+| entries | list&lt;[ClientEmote](#clientemote)&gt; |  |  |
+| slots | list&lt;`string`&gt; |  |  |
+
+### ClientEmotePlayRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| key | `string` |  |  |
+
+### ClientEmoteAssignRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| page | `u32` |  |  |
+| slot | `u32` |  |  |
+| key | `string` |  |  |
+
+### ClientAnimationGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| bedrockDefault | `bool` |  |  |
+| javaFirst | `bool` |  |  |
+| javaThird | `bool` |  |  |
+
+### ClientPackOptionsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| packs | list&lt;[ClientPackOptions](#clientpackoptions)&gt; |  |  |
+
+### ClientSubpackSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| pack | `string` |  |  |
+| folder | `string` |  |  |
+
+### ClientPackFieldSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| pack | `string` |  |  |
+| key | `string` |  |  |
+| number | `f32` |  |  |
+| enabled | `bool` |  |  |
+| selected | list&lt;`string`&gt; |  |  |
+
+### ClientPackResetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| pack | `string` |  |  |
+
+### ClientFormRow
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| selectable | `bool` |  |  |
+
+### ClientFormElement
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| kind | `u32` |  |  |
+| label | `string` |  |  |
+| visible | `bool` |  |  |
+| disabled | `bool` |  |  |
+| options | list&lt;`string`&gt; |  |  |
+
+### ClientFormState
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| id | `u32` |  |  |
+| kind | `u32` |  |  |
+| ddui | `bool` |  |  |
+| title | `string` |  |  |
+| content | `string` |  |  |
+| canClose | `bool` |  |  |
+| rows | list&lt;[ClientFormRow](#clientformrow)&gt; |  |  |
+| elements | list&lt;[ClientFormElement](#clientformelement)&gt; |  |  |
+
+### ClientBookState
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| title | `string` |  |  |
+| author | `string` |  |  |
+| page | `u32` |  |  |
+| pages | list&lt;`string`&gt; |  |  |
+
+### ClientFormChooseRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| row | `i32` |  |  |
+
+### TouchPlacement
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| scale | `f32` | 1 |  |
+| hidden | `bool` |  |  |
+
+### InventoryReceipt
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| sequence | `u64` |  |  |
+| transaction | `i32` |  |  |
+| window | `i32` |  |  |
+| accepted | `bool` |  |  |
+| status | `i32` |  |  |
+
+### RecipeChoice
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| tag | `string` |  |  |
+| meta | `i32` |  |  |
+| count | `i32` |  |  |
+
+### RecipeCell
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| choices | list&lt;[RecipeChoice](#recipechoice)&gt; |  |  |
+
+### RecipeDetail
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| kind | `string` |  |  |
+| width | `u32` |  |  |
+| height | `u32` |  |  |
+| cells | list&lt;[RecipeCell](#recipecell)&gt; |  |  |
+
+### FormValue
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| kind | `u32` |  |  |
+| low | `f64` |  |  |
+| high | `f64` |  |  |
+| step | `f64` |  |  |
+| number | `f64` |  |  |
+| index | `i32` |  |  |
+| enabled | `bool` |  |  |
+
+### FrameRecord
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| sequence | `u64` |  |  |
+| frameMs | `f64` |  |  |
+| measured | `bool` |  |  |
+| exclusiveMs | list&lt;`f64`&gt; |  |  |
+
+### ClientTrace
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| stages | list&lt;`string`&gt; |  |  |
+| frames | list&lt;[FrameRecord](#framerecord)&gt; |  |  |
+
+### BenchmarkState
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| phase | `u32` |  |  |
+| elapsed | `f64` |  |  |
+| frames | `u64` |  |  |
+| fps | `f64` |  |  |
+| low1 | `f64` |  |  |
+| low01 | `f64` |  |  |
+| p95 | `f64` |  |  |
+| p99 | `f64` |  |  |
+| worst | `f64` |  |  |
+
+### InstalledPack
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| active | `bool` |  |  |
+
+### ActorClip
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| animation | `string` |  |  |
+| controller | `string` |  |  |
+| nextState | `string` |  |  |
+| blendOut | `f32` |  |  |
+
+### AudioChannelInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| volume | `f32` |  |  |
+
+### LocalWorldInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| running | `bool` |  |  |
+| starting | `bool` |  |  |
+| message | `string` |  |  |
+| progress | `f32` |  |  |
+| pauseLease | `bool` |  |  |
+
+### TouchLayoutGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[TouchPlacement](#touchplacement)&gt; |  |  |
+
+### TouchLayoutSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[TouchPlacement](#touchplacement)&gt; |  |  |
+
+### InventoryReceiptsRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| after | `u64` |  |  |
+
+### InventoryReceiptsResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[InventoryReceipt](#inventoryreceipt)&gt; |  |  |
+
+### RecipeInspectRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| index | `i32` |  |  |
+
+### FormValuesRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+
+### FormValuesResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[FormValue](#formvalue)&gt; |  |  |
+
+### FormEditFieldRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| field | `u32` |  |  |
+| text | `string` |  |  |
+| number | `f64` |  |  |
+| index | `i32` |  |  |
+| enabled | `bool` |  |  |
+
+### FormSubmitRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+
+### FormPressRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| field | `u32` |  |  |
+
+### BookEditStateResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| page | `u32` |  |  |
+| count | `u32` |  |  |
+| limit | `u32` |  |  |
+
+### BookPageSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| page | `u32` |  |  |
+| text | `string` |  |  |
+
+### BookSaveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+
+### BookStepRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| direction | `i32` |  |  |
+
+### FrameTraceReadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| after | `u64` |  |  |
+| limit | `u32` |  |  |
+
+### BenchmarkStartRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| scene | `string` |  |  |
+| seconds | `u32` |  |  |
+| warmup | `u32` |  |  |
+| seed | `u64` |  |  |
+| distance | `u32` |  |  |
+| actors | `u32` |  |  |
+
+### LocalWorldPauseRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| ticks | `u32` |  |  |
+
+### LocalWorldCommandRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| command | `string` |  |  |
+
+### InstalledPacksResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| packs | list&lt;[InstalledPack](#installedpack)&gt; |  |  |
+
+### PackStackSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| names | list&lt;`string`&gt; |  |  |
+
+### ActorClipsRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+
+### ActorClipsResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| clips | list&lt;[ActorClip](#actorclip)&gt; |  |  |
+
+### ActorClipPlayRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| clip | [ActorClip](#actorclip) |  |  |
+| stopExpression | `string` |  |  |
+
+### AudioDeviceGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| open | `bool` |  |  |
+| sampleRate | `i32` |  |  |
+| active | `u64` |  |  |
+| channels | list&lt;[AudioChannelInfo](#audiochannelinfo)&gt; |  |  |
+
+### AudioPlayingRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+
+### AudioPlayingResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| playing | `bool` |  |  |
+
+### AudioVoiceFadeRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| seconds | `f32` |  |  |
+| target | `f32` |  |  |
+
+### AudioVoicePauseRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| paused | `bool` |  |  |
+
+### SceneWidget
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| parent | `i32` |  |  |
+| kind | `i32` |  |  |
+| id | `string` |  |  |
+| group | `string` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+
+### MolangNumeric
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| value | `f64` |  |  |
+
+### WidgetTreeGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| overlay | `bool` |  |  |
+| offset | `u32` |  |  |
+| limit | `u32` |  |  |
+
+### WidgetTreeGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| total | `u32` |  |  |
+| nodes | list&lt;[SceneWidget](#scenewidget)&gt; |  |  |
+
+### MolangEvaluateRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| source | `string` |  |  |
+| seed | `u64` |  |  |
+| inputs | list&lt;[MolangNumeric](#molangnumeric)&gt; |  |  |
+| outputs | list&lt;`string`&gt; |  |  |
+
+### MolangEvaluateResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| value | `f64` |  |  |
+| variables | list&lt;[MolangNumeric](#molangnumeric)&gt; |  |  |
+
+### GpuLayerOrderRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layers | list&lt;`string`&gt; |  |  |
+| firstZ | `i32` |  |  |
+
+### BenchmarkPreset
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| distance | `i32` |  |  |
+| actors | `i32` |  |  |
+
+### GameRuntimeGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| phase | `u32` |  |  |
+| androidSdk | `u32` |  |  |
+| gameMode | `u32` |  |  |
+| stateReported | `bool` |  |  |
+| batterySaver | `bool` |  |  |
+| thermal | `i32` |  |  |
+
+### FramePolicyGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| configured | `i32` |  |  |
+| effective | `i32` |  |  |
+| vsync | `bool` |  |  |
+| refreshHz | `f64` |  |  |
+| batteryLimit | `bool` |  |  |
+
+### BenchmarkPresetsResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[BenchmarkPreset](#benchmarkpreset)&gt; |  |  |
+| supported | `bool` |  |  |
+
+### GpuLayerVisibilityRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layers | list&lt;`string`&gt; |  |  |
+| visible | `bool` |  |  |
+
+### GpuHiddenLayersResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layers | list&lt;`string`&gt; |  |  |
+
+### GpuLayerMoveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layer | `string` |  |  |
+| stage | [GpuStage](#gpustage) |  |  |
+| z | `i32` |  |  |
+
+### PackStackGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| names | list&lt;`string`&gt; |  |  |
+
+### WidgetStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| theme | `string` |  |  |
+| id | `string` |  |  |
+| hidden | `bool` |  |  |
+| dx | `f32` |  |  |
+| dy | `f32` |  |  |
+| text | `string` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| color | `string` |  |  |
+| fontSize | `f32` |  |  |
+| align | `string` |  |  |
+
+### UpdateChoice
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `i32` |  |  |
+| label | `string` |  |  |
+
+### GpuFrameSample
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| sequence | `u64` |  |  |
+| frameMs | `f64` |  |  |
+| gpuMs | `f64` |  |  |
+
+### ClientBindManyRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| binding | `string` |  |  |
+| actions | list&lt;`string`&gt; |  |  |
+
+### ClientBoundActionsRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| binding | `string` |  |  |
+
+### ClientBoundActionsResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actions | list&lt;`string`&gt; |  |  |
+
+### WidgetStylesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| styles | list&lt;[WidgetStyle](#widgetstyle)&gt; |  |  |
+
+### WidgetThemeGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| overlay | `bool` |  |  |
+
+### WidgetThemeGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| theme | `string` |  |  |
+
+### BookDraftReadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+
+### BookDraftReadResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| pages | list&lt;`string`&gt; |  |  |
+| title | `string` |  |  |
+
+### BookSignRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| title | `string` |  |  |
+
+### FormFieldOptionsRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| field | `u32` |  |  |
+
+### FormFieldOptionsResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| choices | list&lt;`string`&gt; |  |  |
+| visible | `bool` |  |  |
+| disabled | `bool` |  |  |
+| placeholder | `string` |  |  |
+
+### ActorVariablesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| ticks | `u32` |  |  |
+| variables | list&lt;[MolangNumeric](#molangnumeric)&gt; |  |  |
+
+### ActorVariablesGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+
+### ActorVariablesGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| variables | list&lt;[MolangNumeric](#molangnumeric)&gt; |  |  |
+
+### ActorClipStopRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| animation | `string` |  |  |
+| controller | `string` |  |  |
+
+### ActorClipStopResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| removed | `u32` |  |  |
+
+### AudioVoiceInspectRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+
+### AudioVoiceInspectResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| seconds | `f64` |  |  |
+| duration | `f64` |  |  |
+| volume | `f32` |  |  |
+| pitch | `f32` |  |  |
+| paused | `bool` |  |  |
+| looping | `bool` |  |  |
+| positional | `bool` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| range | `f32` |  |  |
+| fading | `bool` |  |  |
+
+### AudioListenerGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| yaw | `f32` |  |  |
+
+### RecipeInventoryMatchRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| index | `i32` |  |  |
+| cell | `u32` |  |  |
+
+### RecipeInventoryMatchResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slots | list&lt;`i32`&gt; |  |  |
+
+### UpdateStatusGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| supported | `bool` |  |  |
+| build | `string` |  |  |
+| number | `i32` |  |  |
+| state | `u32` |  |  |
+| progress | `f32` |  |  |
+| latest | `string` |  |  |
+| manual | `bool` |  |  |
+| pending | `bool` |  |  |
+
+### UpdateChoicesGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| choices | list&lt;[UpdateChoice](#updatechoice)&gt; |  |  |
+
+### GpuFrameTraceRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| after | `u64` |  |  |
+| limit | `u32` |  |  |
+
+### GpuFrameTraceResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| samples | list&lt;[GpuFrameSample](#gpuframesample)&gt; |  |  |
+
+### SceneStateGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| serial | `u64` |  |  |
+| local | `bool` |  |  |
+| replay | `bool` |  |  |
+| initialized | `bool` |  |  |
+| paused | `bool` |  |  |
+| connected | `bool` |  |  |
+
+### RuntimeAssetsPatchRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| writes | list&lt;[RuntimeAsset](#runtimeasset)&gt; |  |  |
+| removes | list&lt;`string`&gt; |  |  |
+
+### RuntimeAssetReadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| path | `string` |  |  |
+| offset | `u32` |  |  |
+| limit | `u32` |  |  |
+
+### RuntimeAssetReadResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| total | `u32` |  |  |
+| data | `bytes` |  |  |
+
+### WorldClockGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| timeKnown | `bool` |  |  |
+| day | `i64` |  |  |
+| dayTicks | `i32` |  |  |
+| totalKnown | `bool` |  |  |
+| ticks | `f64` |  |  |
+| transitioning | `bool` |  |  |
+| flat | `bool` |  |  |
+| hardcore | `bool` |  |  |
+| rain | `f32` |  |  |
+| thunder | `f32` |  |  |
+
+### ClientMapInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `i64` |  |  |
+| width | `i32` |  |  |
+| height | `i32` |  |  |
+| revision | `u64` |  |  |
+| locked | `bool` |  |  |
+
+### ClientEventRecord
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| sequence | `u64` |  |  |
+| eventId | `u32` |  |  |
+| bytes | `u32` |  |  |
+| timeUs | `u64` |  |  |
+
+### ClientAlternatesGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| action | `string` |  |  |
+
+### ClientAlternatesGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| bindings | list&lt;`string`&gt; |  |  |
+
+### ClientAlternatesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| action | `string` |  |  |
+| bindings | list&lt;`string`&gt; |  |  |
+
+### ClientMapListResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| maps | list&lt;[ClientMapInfo](#clientmapinfo)&gt; |  |  |
+
+### ClientMapRegionRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `i64` |  |  |
+| x | `i32` |  |  |
+| y | `i32` |  |  |
+| width | `i32` |  |  |
+| height | `i32` |  |  |
+
+### ClientMapRegionResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| revision | `u64` |  |  |
+| pixels | list&lt;`u32`&gt; |  |  |
+
+### ActorWatchSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| names | list&lt;`string`&gt; |  |  |
+
+### ActorWatchGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| sequence | `u64` |  |  |
+| variables | list&lt;[MolangNumeric](#molangnumeric)&gt; |  |  |
+
+### MixerMonitorReadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| frames | `u32` |  |  |
+
+### MixerMonitorReadResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rate | `i32` |  |  |
+| sequence | `u64` |  |  |
+| stereo | list&lt;`f32`&gt; |  |  |
+
+### ClientEventTraceRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| after | `u64` |  |  |
+| limit | `u32` |  |  |
+
+### ClientEventTraceResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[ClientEventRecord](#clienteventrecord)&gt; |  |  |
+
+### FormFocusRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| field | `i32` |  |  |
+
+### FormFieldTextRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| field | `u32` |  |  |
+
+### FormFieldTextResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+
+### BookDraftReplaceRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| pages | list&lt;`string`&gt; |  |  |
+
+### ClientPackExportRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+
+### ClientPackExportResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| data | `bytes` |  |  |
 
 ### TimerSpec
 

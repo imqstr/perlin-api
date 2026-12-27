@@ -291,6 +291,113 @@ namespace perlin::abi::host {
         virtual Result<void> OpClientMovementTune(Ctx&, const MovementTuning&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpWidgetPatchesSet(Ctx&, const WidgetPatchesSetRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<HudLayout> OpHudLayoutGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientSessionInfo> OpClientSessionGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientWaypointsResponse> OpClientWaypoints(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientCommandResultResponse> OpClientCommandResult(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientMapReadResponse> OpClientMapRead(Ctx&, const ClientMapReadRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientMapRequest(Ctx&, const ClientMapRequestRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientChunkStatusResponse> OpClientChunkStatus(Ctx&, const ClientChunkStatusRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientHeldStateResponse> OpClientHeldState(Ctx&, const ClientHeldStateRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientContainer> OpClientContainerGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientRecipesResponse> OpClientRecipes(Ctx&, const ClientRecipesRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientCreativeListResponse> OpClientCreativeList(Ctx&, const ClientCreativeListRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientFillRecipe(Ctx&, const ClientFillRecipeRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientHotbarKey(Ctx&, const ClientHotbarKeyRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientSwapOffhand(Ctx&, const ClientSwapOffhandRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientSpread(Ctx&, const ClientSpreadRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientDropSlot(Ctx&, const ClientDropSlotRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientDropCursor(Ctx&, const ClientDropCursorRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientOpenMount(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientCreativeClone(Ctx&, const ClientCreativeCloneRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientCreativeTake(Ctx&, const ClientCreativeTakeRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientReleaseItem(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientLeaveVehicle(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientStopSleeping(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientPickBlock(Ctx&, const ClientPickBlockRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientPickEntity(Ctx&, const ClientPickEntityRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientOpenHeldBook(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientSignWrite(Ctx&, const ClientSignWriteRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientBindingsResponse> OpClientBindings(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientBind(Ctx&, const ClientBindRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientEmotesResponse> OpClientEmotes(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientEmotePlay(Ctx&, const ClientEmotePlayRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientEmoteAssign(Ctx&, const ClientEmoteAssignRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientAnimationGetResponse> OpClientAnimationGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientPackOptionsGetResponse> OpClientPackOptionsGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientSubpackSet(Ctx&, const ClientSubpackSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientPackFieldSet(Ctx&, const ClientPackFieldSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientPackReset(Ctx&, const ClientPackResetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientFormState> OpClientFormGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientFormChoose(Ctx&, const ClientFormChooseRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientBookState> OpClientBookGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<TouchLayoutGetResponse> OpTouchLayoutGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpTouchLayoutSet(Ctx&, const TouchLayoutSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<InventoryReceiptsResponse> OpInventoryReceipts(Ctx&, const InventoryReceiptsRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<RecipeDetail> OpRecipeInspect(Ctx&, const RecipeInspectRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<FormValuesResponse> OpFormValues(Ctx&, const FormValuesRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpFormEditField(Ctx&, const FormEditFieldRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpFormSubmit(Ctx&, const FormSubmitRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpFormPress(Ctx&, const FormPressRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<BookEditStateResponse> OpBookEditState(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpBookPageSet(Ctx&, const BookPageSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpBookSave(Ctx&, const BookSaveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpBookStep(Ctx&, const BookStepRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientTrace> OpFrameTraceRead(Ctx&, const FrameTraceReadRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpBenchmarkStart(Ctx&, const BenchmarkStartRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<BenchmarkState> OpBenchmarkGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<LocalWorldInfo> OpLocalWorldStatus(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpLocalWorldPause(Ctx&, const LocalWorldPauseRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpLocalWorldCommand(Ctx&, const LocalWorldCommandRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<InstalledPacksResponse> OpInstalledPacks(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpPackStackSet(Ctx&, const PackStackSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ActorClipsResponse> OpActorClips(Ctx&, const ActorClipsRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpActorClipPlay(Ctx&, const ActorClipPlayRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<AudioDeviceGetResponse> OpAudioDeviceGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<AudioPlayingResponse> OpAudioPlaying(Ctx&, const AudioPlayingRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpAudioVoiceFade(Ctx&, const AudioVoiceFadeRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpAudioVoicePause(Ctx&, const AudioVoicePauseRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<WidgetTreeGetResponse> OpWidgetTreeGet(Ctx&, const WidgetTreeGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<MolangEvaluateResponse> OpMolangEvaluate(Ctx&, const MolangEvaluateRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpGpuLayerOrder(Ctx&, const GpuLayerOrderRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<GameRuntimeGetResponse> OpGameRuntimeGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<FramePolicyGetResponse> OpFramePolicyGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<BenchmarkPresetsResponse> OpBenchmarkPresets(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpGpuLayerVisibility(Ctx&, const GpuLayerVisibilityRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<GpuHiddenLayersResponse> OpGpuHiddenLayers(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpGpuLayerMove(Ctx&, const GpuLayerMoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<PackStackGetResponse> OpPackStackGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientBindMany(Ctx&, const ClientBindManyRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientBoundActionsResponse> OpClientBoundActions(Ctx&, const ClientBoundActionsRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpWidgetStylesSet(Ctx&, const WidgetStylesSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<WidgetThemeGetResponse> OpWidgetThemeGet(Ctx&, const WidgetThemeGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<BookDraftReadResponse> OpBookDraftRead(Ctx&, const BookDraftReadRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpBookSign(Ctx&, const BookSignRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<FormFieldOptionsResponse> OpFormFieldOptions(Ctx&, const FormFieldOptionsRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpActorVariablesSet(Ctx&, const ActorVariablesSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ActorVariablesGetResponse> OpActorVariablesGet(Ctx&, const ActorVariablesGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ActorClipStopResponse> OpActorClipStop(Ctx&, const ActorClipStopRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<AudioVoiceInspectResponse> OpAudioVoiceInspect(Ctx&, const AudioVoiceInspectRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<AudioListenerGetResponse> OpAudioListenerGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<RecipeInventoryMatchResponse> OpRecipeInventoryMatch(Ctx&, const RecipeInventoryMatchRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<UpdateStatusGetResponse> OpUpdateStatusGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<UpdateChoicesGetResponse> OpUpdateChoicesGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<GpuFrameTraceResponse> OpGpuFrameTrace(Ctx&, const GpuFrameTraceRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<SceneStateGetResponse> OpSceneStateGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpRuntimeAssetsPatch(Ctx&, const RuntimeAssetsPatchRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<RuntimeAssetReadResponse> OpRuntimeAssetRead(Ctx&, const RuntimeAssetReadRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<WorldClockGetResponse> OpWorldClockGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientAlternatesGetResponse> OpClientAlternatesGet(Ctx&, const ClientAlternatesGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientAlternatesSet(Ctx&, const ClientAlternatesSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientMapListResponse> OpClientMapList(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientMapRegionResponse> OpClientMapRegion(Ctx&, const ClientMapRegionRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpActorWatchSet(Ctx&, const ActorWatchSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ActorWatchGetResponse> OpActorWatchGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<MixerMonitorReadResponse> OpMixerMonitorRead(Ctx&, const MixerMonitorReadRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientEventTraceResponse> OpClientEventTrace(Ctx&, const ClientEventTraceRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpFormFocus(Ctx&, const FormFocusRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<FormFieldTextResponse> OpFormFieldText(Ctx&, const FormFieldTextRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpBookDraftReplace(Ctx&, const BookDraftReplaceRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ClientPackExportResponse> OpClientPackExport(Ctx&, const ClientPackExportRequest&) { return std::unexpected(Status::Unavailable); }
 
         void Bind(OpTable<Ctx>& table) {
             table.template Handle<Op::Log>([this](Ctx& c, const LogRequest& r) { return OpLog(c, r); });
@@ -578,6 +685,113 @@ namespace perlin::abi::host {
             table.template Handle<Op::ClientMovementTune>([this](Ctx& c, const MovementTuning& r) { return OpClientMovementTune(c, r); });
             table.template Handle<Op::WidgetPatchesSet>([this](Ctx& c, const WidgetPatchesSetRequest& r) { return OpWidgetPatchesSet(c, r); });
             table.template Handle<Op::HudLayoutGet>([this](Ctx& c) { return OpHudLayoutGet(c); });
+            table.template Handle<Op::ClientSessionGet>([this](Ctx& c) { return OpClientSessionGet(c); });
+            table.template Handle<Op::ClientWaypoints>([this](Ctx& c) { return OpClientWaypoints(c); });
+            table.template Handle<Op::ClientCommandResult>([this](Ctx& c) { return OpClientCommandResult(c); });
+            table.template Handle<Op::ClientMapRead>([this](Ctx& c, const ClientMapReadRequest& r) { return OpClientMapRead(c, r); });
+            table.template Handle<Op::ClientMapRequest>([this](Ctx& c, const ClientMapRequestRequest& r) { return OpClientMapRequest(c, r); });
+            table.template Handle<Op::ClientChunkStatus>([this](Ctx& c, const ClientChunkStatusRequest& r) { return OpClientChunkStatus(c, r); });
+            table.template Handle<Op::ClientHeldState>([this](Ctx& c, const ClientHeldStateRequest& r) { return OpClientHeldState(c, r); });
+            table.template Handle<Op::ClientContainerGet>([this](Ctx& c) { return OpClientContainerGet(c); });
+            table.template Handle<Op::ClientRecipes>([this](Ctx& c, const ClientRecipesRequest& r) { return OpClientRecipes(c, r); });
+            table.template Handle<Op::ClientCreativeList>([this](Ctx& c, const ClientCreativeListRequest& r) { return OpClientCreativeList(c, r); });
+            table.template Handle<Op::ClientFillRecipe>([this](Ctx& c, const ClientFillRecipeRequest& r) { return OpClientFillRecipe(c, r); });
+            table.template Handle<Op::ClientHotbarKey>([this](Ctx& c, const ClientHotbarKeyRequest& r) { return OpClientHotbarKey(c, r); });
+            table.template Handle<Op::ClientSwapOffhand>([this](Ctx& c, const ClientSwapOffhandRequest& r) { return OpClientSwapOffhand(c, r); });
+            table.template Handle<Op::ClientSpread>([this](Ctx& c, const ClientSpreadRequest& r) { return OpClientSpread(c, r); });
+            table.template Handle<Op::ClientDropSlot>([this](Ctx& c, const ClientDropSlotRequest& r) { return OpClientDropSlot(c, r); });
+            table.template Handle<Op::ClientDropCursor>([this](Ctx& c, const ClientDropCursorRequest& r) { return OpClientDropCursor(c, r); });
+            table.template Handle<Op::ClientOpenMount>([this](Ctx& c) { return OpClientOpenMount(c); });
+            table.template Handle<Op::ClientCreativeClone>([this](Ctx& c, const ClientCreativeCloneRequest& r) { return OpClientCreativeClone(c, r); });
+            table.template Handle<Op::ClientCreativeTake>([this](Ctx& c, const ClientCreativeTakeRequest& r) { return OpClientCreativeTake(c, r); });
+            table.template Handle<Op::ClientReleaseItem>([this](Ctx& c) { return OpClientReleaseItem(c); });
+            table.template Handle<Op::ClientLeaveVehicle>([this](Ctx& c) { return OpClientLeaveVehicle(c); });
+            table.template Handle<Op::ClientStopSleeping>([this](Ctx& c) { return OpClientStopSleeping(c); });
+            table.template Handle<Op::ClientPickBlock>([this](Ctx& c, const ClientPickBlockRequest& r) { return OpClientPickBlock(c, r); });
+            table.template Handle<Op::ClientPickEntity>([this](Ctx& c, const ClientPickEntityRequest& r) { return OpClientPickEntity(c, r); });
+            table.template Handle<Op::ClientOpenHeldBook>([this](Ctx& c) { return OpClientOpenHeldBook(c); });
+            table.template Handle<Op::ClientSignWrite>([this](Ctx& c, const ClientSignWriteRequest& r) { return OpClientSignWrite(c, r); });
+            table.template Handle<Op::ClientBindings>([this](Ctx& c) { return OpClientBindings(c); });
+            table.template Handle<Op::ClientBind>([this](Ctx& c, const ClientBindRequest& r) { return OpClientBind(c, r); });
+            table.template Handle<Op::ClientEmotes>([this](Ctx& c) { return OpClientEmotes(c); });
+            table.template Handle<Op::ClientEmotePlay>([this](Ctx& c, const ClientEmotePlayRequest& r) { return OpClientEmotePlay(c, r); });
+            table.template Handle<Op::ClientEmoteAssign>([this](Ctx& c, const ClientEmoteAssignRequest& r) { return OpClientEmoteAssign(c, r); });
+            table.template Handle<Op::ClientAnimationGet>([this](Ctx& c) { return OpClientAnimationGet(c); });
+            table.template Handle<Op::ClientPackOptionsGet>([this](Ctx& c) { return OpClientPackOptionsGet(c); });
+            table.template Handle<Op::ClientSubpackSet>([this](Ctx& c, const ClientSubpackSetRequest& r) { return OpClientSubpackSet(c, r); });
+            table.template Handle<Op::ClientPackFieldSet>([this](Ctx& c, const ClientPackFieldSetRequest& r) { return OpClientPackFieldSet(c, r); });
+            table.template Handle<Op::ClientPackReset>([this](Ctx& c, const ClientPackResetRequest& r) { return OpClientPackReset(c, r); });
+            table.template Handle<Op::ClientFormGet>([this](Ctx& c) { return OpClientFormGet(c); });
+            table.template Handle<Op::ClientFormChoose>([this](Ctx& c, const ClientFormChooseRequest& r) { return OpClientFormChoose(c, r); });
+            table.template Handle<Op::ClientBookGet>([this](Ctx& c) { return OpClientBookGet(c); });
+            table.template Handle<Op::TouchLayoutGet>([this](Ctx& c) { return OpTouchLayoutGet(c); });
+            table.template Handle<Op::TouchLayoutSet>([this](Ctx& c, const TouchLayoutSetRequest& r) { return OpTouchLayoutSet(c, r); });
+            table.template Handle<Op::InventoryReceipts>([this](Ctx& c, const InventoryReceiptsRequest& r) { return OpInventoryReceipts(c, r); });
+            table.template Handle<Op::RecipeInspect>([this](Ctx& c, const RecipeInspectRequest& r) { return OpRecipeInspect(c, r); });
+            table.template Handle<Op::FormValues>([this](Ctx& c, const FormValuesRequest& r) { return OpFormValues(c, r); });
+            table.template Handle<Op::FormEditField>([this](Ctx& c, const FormEditFieldRequest& r) { return OpFormEditField(c, r); });
+            table.template Handle<Op::FormSubmit>([this](Ctx& c, const FormSubmitRequest& r) { return OpFormSubmit(c, r); });
+            table.template Handle<Op::FormPress>([this](Ctx& c, const FormPressRequest& r) { return OpFormPress(c, r); });
+            table.template Handle<Op::BookEditState>([this](Ctx& c) { return OpBookEditState(c); });
+            table.template Handle<Op::BookPageSet>([this](Ctx& c, const BookPageSetRequest& r) { return OpBookPageSet(c, r); });
+            table.template Handle<Op::BookSave>([this](Ctx& c, const BookSaveRequest& r) { return OpBookSave(c, r); });
+            table.template Handle<Op::BookStep>([this](Ctx& c, const BookStepRequest& r) { return OpBookStep(c, r); });
+            table.template Handle<Op::FrameTraceRead>([this](Ctx& c, const FrameTraceReadRequest& r) { return OpFrameTraceRead(c, r); });
+            table.template Handle<Op::BenchmarkStart>([this](Ctx& c, const BenchmarkStartRequest& r) { return OpBenchmarkStart(c, r); });
+            table.template Handle<Op::BenchmarkGet>([this](Ctx& c) { return OpBenchmarkGet(c); });
+            table.template Handle<Op::LocalWorldStatus>([this](Ctx& c) { return OpLocalWorldStatus(c); });
+            table.template Handle<Op::LocalWorldPause>([this](Ctx& c, const LocalWorldPauseRequest& r) { return OpLocalWorldPause(c, r); });
+            table.template Handle<Op::LocalWorldCommand>([this](Ctx& c, const LocalWorldCommandRequest& r) { return OpLocalWorldCommand(c, r); });
+            table.template Handle<Op::InstalledPacks>([this](Ctx& c) { return OpInstalledPacks(c); });
+            table.template Handle<Op::PackStackSet>([this](Ctx& c, const PackStackSetRequest& r) { return OpPackStackSet(c, r); });
+            table.template Handle<Op::ActorClips>([this](Ctx& c, const ActorClipsRequest& r) { return OpActorClips(c, r); });
+            table.template Handle<Op::ActorClipPlay>([this](Ctx& c, const ActorClipPlayRequest& r) { return OpActorClipPlay(c, r); });
+            table.template Handle<Op::AudioDeviceGet>([this](Ctx& c) { return OpAudioDeviceGet(c); });
+            table.template Handle<Op::AudioPlaying>([this](Ctx& c, const AudioPlayingRequest& r) { return OpAudioPlaying(c, r); });
+            table.template Handle<Op::AudioVoiceFade>([this](Ctx& c, const AudioVoiceFadeRequest& r) { return OpAudioVoiceFade(c, r); });
+            table.template Handle<Op::AudioVoicePause>([this](Ctx& c, const AudioVoicePauseRequest& r) { return OpAudioVoicePause(c, r); });
+            table.template Handle<Op::WidgetTreeGet>([this](Ctx& c, const WidgetTreeGetRequest& r) { return OpWidgetTreeGet(c, r); });
+            table.template Handle<Op::MolangEvaluate>([this](Ctx& c, const MolangEvaluateRequest& r) { return OpMolangEvaluate(c, r); });
+            table.template Handle<Op::GpuLayerOrder>([this](Ctx& c, const GpuLayerOrderRequest& r) { return OpGpuLayerOrder(c, r); });
+            table.template Handle<Op::GameRuntimeGet>([this](Ctx& c) { return OpGameRuntimeGet(c); });
+            table.template Handle<Op::FramePolicyGet>([this](Ctx& c) { return OpFramePolicyGet(c); });
+            table.template Handle<Op::BenchmarkPresets>([this](Ctx& c) { return OpBenchmarkPresets(c); });
+            table.template Handle<Op::GpuLayerVisibility>([this](Ctx& c, const GpuLayerVisibilityRequest& r) { return OpGpuLayerVisibility(c, r); });
+            table.template Handle<Op::GpuHiddenLayers>([this](Ctx& c) { return OpGpuHiddenLayers(c); });
+            table.template Handle<Op::GpuLayerMove>([this](Ctx& c, const GpuLayerMoveRequest& r) { return OpGpuLayerMove(c, r); });
+            table.template Handle<Op::PackStackGet>([this](Ctx& c) { return OpPackStackGet(c); });
+            table.template Handle<Op::ClientBindMany>([this](Ctx& c, const ClientBindManyRequest& r) { return OpClientBindMany(c, r); });
+            table.template Handle<Op::ClientBoundActions>([this](Ctx& c, const ClientBoundActionsRequest& r) { return OpClientBoundActions(c, r); });
+            table.template Handle<Op::WidgetStylesSet>([this](Ctx& c, const WidgetStylesSetRequest& r) { return OpWidgetStylesSet(c, r); });
+            table.template Handle<Op::WidgetThemeGet>([this](Ctx& c, const WidgetThemeGetRequest& r) { return OpWidgetThemeGet(c, r); });
+            table.template Handle<Op::BookDraftRead>([this](Ctx& c, const BookDraftReadRequest& r) { return OpBookDraftRead(c, r); });
+            table.template Handle<Op::BookSign>([this](Ctx& c, const BookSignRequest& r) { return OpBookSign(c, r); });
+            table.template Handle<Op::FormFieldOptions>([this](Ctx& c, const FormFieldOptionsRequest& r) { return OpFormFieldOptions(c, r); });
+            table.template Handle<Op::ActorVariablesSet>([this](Ctx& c, const ActorVariablesSetRequest& r) { return OpActorVariablesSet(c, r); });
+            table.template Handle<Op::ActorVariablesGet>([this](Ctx& c, const ActorVariablesGetRequest& r) { return OpActorVariablesGet(c, r); });
+            table.template Handle<Op::ActorClipStop>([this](Ctx& c, const ActorClipStopRequest& r) { return OpActorClipStop(c, r); });
+            table.template Handle<Op::AudioVoiceInspect>([this](Ctx& c, const AudioVoiceInspectRequest& r) { return OpAudioVoiceInspect(c, r); });
+            table.template Handle<Op::AudioListenerGet>([this](Ctx& c) { return OpAudioListenerGet(c); });
+            table.template Handle<Op::RecipeInventoryMatch>([this](Ctx& c, const RecipeInventoryMatchRequest& r) { return OpRecipeInventoryMatch(c, r); });
+            table.template Handle<Op::UpdateStatusGet>([this](Ctx& c) { return OpUpdateStatusGet(c); });
+            table.template Handle<Op::UpdateChoicesGet>([this](Ctx& c) { return OpUpdateChoicesGet(c); });
+            table.template Handle<Op::GpuFrameTrace>([this](Ctx& c, const GpuFrameTraceRequest& r) { return OpGpuFrameTrace(c, r); });
+            table.template Handle<Op::SceneStateGet>([this](Ctx& c) { return OpSceneStateGet(c); });
+            table.template Handle<Op::RuntimeAssetsPatch>([this](Ctx& c, const RuntimeAssetsPatchRequest& r) { return OpRuntimeAssetsPatch(c, r); });
+            table.template Handle<Op::RuntimeAssetRead>([this](Ctx& c, const RuntimeAssetReadRequest& r) { return OpRuntimeAssetRead(c, r); });
+            table.template Handle<Op::WorldClockGet>([this](Ctx& c) { return OpWorldClockGet(c); });
+            table.template Handle<Op::ClientAlternatesGet>([this](Ctx& c, const ClientAlternatesGetRequest& r) { return OpClientAlternatesGet(c, r); });
+            table.template Handle<Op::ClientAlternatesSet>([this](Ctx& c, const ClientAlternatesSetRequest& r) { return OpClientAlternatesSet(c, r); });
+            table.template Handle<Op::ClientMapList>([this](Ctx& c) { return OpClientMapList(c); });
+            table.template Handle<Op::ClientMapRegion>([this](Ctx& c, const ClientMapRegionRequest& r) { return OpClientMapRegion(c, r); });
+            table.template Handle<Op::ActorWatchSet>([this](Ctx& c, const ActorWatchSetRequest& r) { return OpActorWatchSet(c, r); });
+            table.template Handle<Op::ActorWatchGet>([this](Ctx& c) { return OpActorWatchGet(c); });
+            table.template Handle<Op::MixerMonitorRead>([this](Ctx& c, const MixerMonitorReadRequest& r) { return OpMixerMonitorRead(c, r); });
+            table.template Handle<Op::ClientEventTrace>([this](Ctx& c, const ClientEventTraceRequest& r) { return OpClientEventTrace(c, r); });
+            table.template Handle<Op::FormFocus>([this](Ctx& c, const FormFocusRequest& r) { return OpFormFocus(c, r); });
+            table.template Handle<Op::FormFieldText>([this](Ctx& c, const FormFieldTextRequest& r) { return OpFormFieldText(c, r); });
+            table.template Handle<Op::BookDraftReplace>([this](Ctx& c, const BookDraftReplaceRequest& r) { return OpBookDraftReplace(c, r); });
+            table.template Handle<Op::ClientPackExport>([this](Ctx& c, const ClientPackExportRequest& r) { return OpClientPackExport(c, r); });
         }
     };
 }

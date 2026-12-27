@@ -1148,4 +1148,325 @@ namespace perlin::api {
     inline ::perlin::Result<::perlin::abi::Dimension> content_dimension_register(const ::perlin::abi::ContentDimension& request) {
         return ::perlin::call<::perlin::abi::Op::ContentDimensionRegister>(request);
     }
+    inline ::perlin::Result<::perlin::abi::ClientSessionInfo> client_session_get() {
+        return ::perlin::call<::perlin::abi::Op::ClientSessionGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::ClientWaypointsResponse> client_waypoints() {
+        return ::perlin::call<::perlin::abi::Op::ClientWaypoints>();
+    }
+    inline ::perlin::Result<::perlin::abi::ClientCommandResultResponse> client_command_result() {
+        return ::perlin::call<::perlin::abi::Op::ClientCommandResult>();
+    }
+    inline ::perlin::Result<::perlin::abi::ClientMapReadResponse> client_map_read(int64_t id) {
+        return ::perlin::call<::perlin::abi::Op::ClientMapRead>(::perlin::abi::ClientMapReadRequest{id});
+    }
+    inline ::perlin::Result<void> client_map_request(int64_t id) {
+        return ::perlin::call<::perlin::abi::Op::ClientMapRequest>(::perlin::abi::ClientMapRequestRequest{id});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientChunkStatusResponse> client_chunk_status(int32_t x, int32_t z) {
+        return ::perlin::call<::perlin::abi::Op::ClientChunkStatus>(::perlin::abi::ClientChunkStatusRequest{x, z});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientHeldStateResponse> client_held_state(int32_t enchantment) {
+        return ::perlin::call<::perlin::abi::Op::ClientHeldState>(::perlin::abi::ClientHeldStateRequest{enchantment});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientContainer> client_container_get() {
+        return ::perlin::call<::perlin::abi::Op::ClientContainerGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::ClientRecipesResponse> client_recipes(int32_t side) {
+        return ::perlin::call<::perlin::abi::Op::ClientRecipes>(::perlin::abi::ClientRecipesRequest{side});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientCreativeListResponse> client_creative_list(uint32_t offset, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::ClientCreativeList>(::perlin::abi::ClientCreativeListRequest{offset, limit});
+    }
+    inline ::perlin::Result<void> client_fill_recipe(int32_t index) {
+        return ::perlin::call<::perlin::abi::Op::ClientFillRecipe>(::perlin::abi::ClientFillRecipeRequest{index});
+    }
+    inline ::perlin::Result<void> client_hotbar_key(int32_t slot, int32_t hotbar) {
+        return ::perlin::call<::perlin::abi::Op::ClientHotbarKey>(::perlin::abi::ClientHotbarKeyRequest{slot, hotbar});
+    }
+    inline ::perlin::Result<void> client_swap_offhand(int32_t slot) {
+        return ::perlin::call<::perlin::abi::Op::ClientSwapOffhand>(::perlin::abi::ClientSwapOffhandRequest{slot});
+    }
+    inline ::perlin::Result<void> client_spread(std::vector<int32_t> slots, bool right) {
+        return ::perlin::call<::perlin::abi::Op::ClientSpread>(::perlin::abi::ClientSpreadRequest{std::move(slots), right});
+    }
+    inline ::perlin::Result<void> client_drop_slot(int32_t slot, bool whole) {
+        return ::perlin::call<::perlin::abi::Op::ClientDropSlot>(::perlin::abi::ClientDropSlotRequest{slot, whole});
+    }
+    inline ::perlin::Result<void> client_drop_cursor(bool whole) {
+        return ::perlin::call<::perlin::abi::Op::ClientDropCursor>(::perlin::abi::ClientDropCursorRequest{whole});
+    }
+    inline ::perlin::Result<void> client_open_mount() {
+        return ::perlin::call<::perlin::abi::Op::ClientOpenMount>();
+    }
+    inline ::perlin::Result<void> client_creative_clone(int32_t slot) {
+        return ::perlin::call<::perlin::abi::Op::ClientCreativeClone>(::perlin::abi::ClientCreativeCloneRequest{slot});
+    }
+    inline ::perlin::Result<void> client_creative_take(uint32_t entryId, int32_t mode) {
+        return ::perlin::call<::perlin::abi::Op::ClientCreativeTake>(::perlin::abi::ClientCreativeTakeRequest{entryId, mode});
+    }
+    inline ::perlin::Result<void> client_release_item() {
+        return ::perlin::call<::perlin::abi::Op::ClientReleaseItem>();
+    }
+    inline ::perlin::Result<void> client_leave_vehicle() {
+        return ::perlin::call<::perlin::abi::Op::ClientLeaveVehicle>();
+    }
+    inline ::perlin::Result<void> client_stop_sleeping() {
+        return ::perlin::call<::perlin::abi::Op::ClientStopSleeping>();
+    }
+    inline ::perlin::Result<void> client_pick_block(int32_t x, int32_t y, int32_t z) {
+        return ::perlin::call<::perlin::abi::Op::ClientPickBlock>(::perlin::abi::ClientPickBlockRequest{x, y, z});
+    }
+    inline ::perlin::Result<void> client_pick_entity(uint64_t actor) {
+        return ::perlin::call<::perlin::abi::Op::ClientPickEntity>(::perlin::abi::ClientPickEntityRequest{actor});
+    }
+    inline ::perlin::Result<void> client_open_held_book() {
+        return ::perlin::call<::perlin::abi::Op::ClientOpenHeldBook>();
+    }
+    inline ::perlin::Result<void> client_sign_write(int32_t x, int32_t y, int32_t z, bool front, std::string text) {
+        return ::perlin::call<::perlin::abi::Op::ClientSignWrite>(::perlin::abi::ClientSignWriteRequest{x, y, z, front, std::move(text)});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientBindingsResponse> client_bindings() {
+        return ::perlin::call<::perlin::abi::Op::ClientBindings>();
+    }
+    inline ::perlin::Result<void> client_bind(std::string action, bool gamepad, std::string binding) {
+        return ::perlin::call<::perlin::abi::Op::ClientBind>(::perlin::abi::ClientBindRequest{std::move(action), gamepad, std::move(binding)});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientEmotesResponse> client_emotes() {
+        return ::perlin::call<::perlin::abi::Op::ClientEmotes>();
+    }
+    inline ::perlin::Result<void> client_emote_play(std::string key) {
+        return ::perlin::call<::perlin::abi::Op::ClientEmotePlay>(::perlin::abi::ClientEmotePlayRequest{std::move(key)});
+    }
+    inline ::perlin::Result<void> client_emote_assign(uint32_t page, uint32_t slot, std::string key) {
+        return ::perlin::call<::perlin::abi::Op::ClientEmoteAssign>(::perlin::abi::ClientEmoteAssignRequest{page, slot, std::move(key)});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientAnimationGetResponse> client_animation_get() {
+        return ::perlin::call<::perlin::abi::Op::ClientAnimationGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::ClientPackOptionsGetResponse> client_pack_options_get() {
+        return ::perlin::call<::perlin::abi::Op::ClientPackOptionsGet>();
+    }
+    inline ::perlin::Result<void> client_subpack_set(std::string pack, std::string folder) {
+        return ::perlin::call<::perlin::abi::Op::ClientSubpackSet>(::perlin::abi::ClientSubpackSetRequest{std::move(pack), std::move(folder)});
+    }
+    inline ::perlin::Result<void> client_pack_field_set(std::string pack, std::string key, float number, bool enabled, std::vector<std::string> selected) {
+        return ::perlin::call<::perlin::abi::Op::ClientPackFieldSet>(::perlin::abi::ClientPackFieldSetRequest{std::move(pack), std::move(key), number, enabled, std::move(selected)});
+    }
+    inline ::perlin::Result<void> client_pack_reset(std::string pack) {
+        return ::perlin::call<::perlin::abi::Op::ClientPackReset>(::perlin::abi::ClientPackResetRequest{std::move(pack)});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientFormState> client_form_get() {
+        return ::perlin::call<::perlin::abi::Op::ClientFormGet>();
+    }
+    inline ::perlin::Result<void> client_form_choose(uint64_t token, int32_t row) {
+        return ::perlin::call<::perlin::abi::Op::ClientFormChoose>(::perlin::abi::ClientFormChooseRequest{token, row});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientBookState> client_book_get() {
+        return ::perlin::call<::perlin::abi::Op::ClientBookGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::TouchLayoutGetResponse> touch_layout_get() {
+        return ::perlin::call<::perlin::abi::Op::TouchLayoutGet>();
+    }
+    inline ::perlin::Result<void> touch_layout_set(std::vector<::perlin::abi::TouchPlacement> entries) {
+        return ::perlin::call<::perlin::abi::Op::TouchLayoutSet>(::perlin::abi::TouchLayoutSetRequest{std::move(entries)});
+    }
+    inline ::perlin::Result<::perlin::abi::InventoryReceiptsResponse> inventory_receipts(uint64_t after) {
+        return ::perlin::call<::perlin::abi::Op::InventoryReceipts>(::perlin::abi::InventoryReceiptsRequest{after});
+    }
+    inline ::perlin::Result<::perlin::abi::RecipeDetail> recipe_inspect(int32_t index) {
+        return ::perlin::call<::perlin::abi::Op::RecipeInspect>(::perlin::abi::RecipeInspectRequest{index});
+    }
+    inline ::perlin::Result<::perlin::abi::FormValuesResponse> form_values(uint64_t token) {
+        return ::perlin::call<::perlin::abi::Op::FormValues>(::perlin::abi::FormValuesRequest{token});
+    }
+    inline ::perlin::Result<void> form_edit_field(uint64_t token, uint32_t field, std::string text, double number, int32_t index, bool enabled) {
+        return ::perlin::call<::perlin::abi::Op::FormEditField>(::perlin::abi::FormEditFieldRequest{token, field, std::move(text), number, index, enabled});
+    }
+    inline ::perlin::Result<void> form_submit(uint64_t token) {
+        return ::perlin::call<::perlin::abi::Op::FormSubmit>(::perlin::abi::FormSubmitRequest{token});
+    }
+    inline ::perlin::Result<void> form_press(uint64_t token, uint32_t field) {
+        return ::perlin::call<::perlin::abi::Op::FormPress>(::perlin::abi::FormPressRequest{token, field});
+    }
+    inline ::perlin::Result<::perlin::abi::BookEditStateResponse> book_edit_state() {
+        return ::perlin::call<::perlin::abi::Op::BookEditState>();
+    }
+    inline ::perlin::Result<void> book_page_set(uint64_t token, uint32_t page, std::string text) {
+        return ::perlin::call<::perlin::abi::Op::BookPageSet>(::perlin::abi::BookPageSetRequest{token, page, std::move(text)});
+    }
+    inline ::perlin::Result<void> book_save(uint64_t token) {
+        return ::perlin::call<::perlin::abi::Op::BookSave>(::perlin::abi::BookSaveRequest{token});
+    }
+    inline ::perlin::Result<void> book_step(uint64_t token, int32_t direction) {
+        return ::perlin::call<::perlin::abi::Op::BookStep>(::perlin::abi::BookStepRequest{token, direction});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientTrace> frame_trace_read(uint64_t after, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::FrameTraceRead>(::perlin::abi::FrameTraceReadRequest{after, limit});
+    }
+    inline ::perlin::Result<void> benchmark_start(std::string scene, uint32_t seconds, uint32_t warmup, uint64_t seed, uint32_t distance, uint32_t actors) {
+        return ::perlin::call<::perlin::abi::Op::BenchmarkStart>(::perlin::abi::BenchmarkStartRequest{std::move(scene), seconds, warmup, seed, distance, actors});
+    }
+    inline ::perlin::Result<::perlin::abi::BenchmarkState> benchmark_get() {
+        return ::perlin::call<::perlin::abi::Op::BenchmarkGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::LocalWorldInfo> local_world_status() {
+        return ::perlin::call<::perlin::abi::Op::LocalWorldStatus>();
+    }
+    inline ::perlin::Result<void> local_world_pause(uint32_t ticks) {
+        return ::perlin::call<::perlin::abi::Op::LocalWorldPause>(::perlin::abi::LocalWorldPauseRequest{ticks});
+    }
+    inline ::perlin::Result<void> local_world_command(std::string command) {
+        return ::perlin::call<::perlin::abi::Op::LocalWorldCommand>(::perlin::abi::LocalWorldCommandRequest{std::move(command)});
+    }
+    inline ::perlin::Result<::perlin::abi::InstalledPacksResponse> installed_packs() {
+        return ::perlin::call<::perlin::abi::Op::InstalledPacks>();
+    }
+    inline ::perlin::Result<void> pack_stack_set(std::vector<std::string> names) {
+        return ::perlin::call<::perlin::abi::Op::PackStackSet>(::perlin::abi::PackStackSetRequest{std::move(names)});
+    }
+    inline ::perlin::Result<::perlin::abi::ActorClipsResponse> actor_clips(uint64_t actor) {
+        return ::perlin::call<::perlin::abi::Op::ActorClips>(::perlin::abi::ActorClipsRequest{actor});
+    }
+    inline ::perlin::Result<void> actor_clip_play(uint64_t actor, ::perlin::abi::ActorClip clip, std::string stopExpression) {
+        return ::perlin::call<::perlin::abi::Op::ActorClipPlay>(::perlin::abi::ActorClipPlayRequest{actor, std::move(clip), std::move(stopExpression)});
+    }
+    inline ::perlin::Result<::perlin::abi::AudioDeviceGetResponse> audio_device_get() {
+        return ::perlin::call<::perlin::abi::Op::AudioDeviceGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::AudioPlayingResponse> audio_playing(std::string name) {
+        return ::perlin::call<::perlin::abi::Op::AudioPlaying>(::perlin::abi::AudioPlayingRequest{std::move(name)});
+    }
+    inline ::perlin::Result<void> audio_voice_fade(uint64_t id, float seconds, float target) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceFade>(::perlin::abi::AudioVoiceFadeRequest{id, seconds, target});
+    }
+    inline ::perlin::Result<void> audio_voice_pause(uint64_t id, bool paused) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoicePause>(::perlin::abi::AudioVoicePauseRequest{id, paused});
+    }
+    inline ::perlin::Result<::perlin::abi::WidgetTreeGetResponse> widget_tree_get(bool overlay, uint32_t offset, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::WidgetTreeGet>(::perlin::abi::WidgetTreeGetRequest{overlay, offset, limit});
+    }
+    inline ::perlin::Result<::perlin::abi::MolangEvaluateResponse> molang_evaluate(std::string source, uint64_t seed, std::vector<::perlin::abi::MolangNumeric> inputs, std::vector<std::string> outputs) {
+        return ::perlin::call<::perlin::abi::Op::MolangEvaluate>(::perlin::abi::MolangEvaluateRequest{std::move(source), seed, std::move(inputs), std::move(outputs)});
+    }
+    inline ::perlin::Result<void> gpu_layer_order(std::vector<std::string> layers, int32_t firstZ) {
+        return ::perlin::call<::perlin::abi::Op::GpuLayerOrder>(::perlin::abi::GpuLayerOrderRequest{std::move(layers), firstZ});
+    }
+    inline ::perlin::Result<::perlin::abi::GameRuntimeGetResponse> game_runtime_get() {
+        return ::perlin::call<::perlin::abi::Op::GameRuntimeGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::FramePolicyGetResponse> frame_policy_get() {
+        return ::perlin::call<::perlin::abi::Op::FramePolicyGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::BenchmarkPresetsResponse> benchmark_presets() {
+        return ::perlin::call<::perlin::abi::Op::BenchmarkPresets>();
+    }
+    inline ::perlin::Result<void> gpu_layer_visibility(std::vector<std::string> layers, bool visible) {
+        return ::perlin::call<::perlin::abi::Op::GpuLayerVisibility>(::perlin::abi::GpuLayerVisibilityRequest{std::move(layers), visible});
+    }
+    inline ::perlin::Result<::perlin::abi::GpuHiddenLayersResponse> gpu_hidden_layers() {
+        return ::perlin::call<::perlin::abi::Op::GpuHiddenLayers>();
+    }
+    inline ::perlin::Result<void> gpu_layer_move(std::string layer, ::perlin::abi::GpuStage stage, int32_t z) {
+        return ::perlin::call<::perlin::abi::Op::GpuLayerMove>(::perlin::abi::GpuLayerMoveRequest{std::move(layer), stage, z});
+    }
+    inline ::perlin::Result<::perlin::abi::PackStackGetResponse> pack_stack_get() {
+        return ::perlin::call<::perlin::abi::Op::PackStackGet>();
+    }
+    inline ::perlin::Result<void> client_bind_many(std::string binding, std::vector<std::string> actions) {
+        return ::perlin::call<::perlin::abi::Op::ClientBindMany>(::perlin::abi::ClientBindManyRequest{std::move(binding), std::move(actions)});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientBoundActionsResponse> client_bound_actions(std::string binding) {
+        return ::perlin::call<::perlin::abi::Op::ClientBoundActions>(::perlin::abi::ClientBoundActionsRequest{std::move(binding)});
+    }
+    inline ::perlin::Result<void> widget_styles_set(std::vector<::perlin::abi::WidgetStyle> styles) {
+        return ::perlin::call<::perlin::abi::Op::WidgetStylesSet>(::perlin::abi::WidgetStylesSetRequest{std::move(styles)});
+    }
+    inline ::perlin::Result<::perlin::abi::WidgetThemeGetResponse> widget_theme_get(bool overlay) {
+        return ::perlin::call<::perlin::abi::Op::WidgetThemeGet>(::perlin::abi::WidgetThemeGetRequest{overlay});
+    }
+    inline ::perlin::Result<::perlin::abi::BookDraftReadResponse> book_draft_read(uint64_t token) {
+        return ::perlin::call<::perlin::abi::Op::BookDraftRead>(::perlin::abi::BookDraftReadRequest{token});
+    }
+    inline ::perlin::Result<void> book_sign(uint64_t token, std::string title) {
+        return ::perlin::call<::perlin::abi::Op::BookSign>(::perlin::abi::BookSignRequest{token, std::move(title)});
+    }
+    inline ::perlin::Result<::perlin::abi::FormFieldOptionsResponse> form_field_options(uint64_t token, uint32_t field) {
+        return ::perlin::call<::perlin::abi::Op::FormFieldOptions>(::perlin::abi::FormFieldOptionsRequest{token, field});
+    }
+    inline ::perlin::Result<void> actor_variables_set(uint64_t actor, uint32_t ticks, std::vector<::perlin::abi::MolangNumeric> variables) {
+        return ::perlin::call<::perlin::abi::Op::ActorVariablesSet>(::perlin::abi::ActorVariablesSetRequest{actor, ticks, std::move(variables)});
+    }
+    inline ::perlin::Result<::perlin::abi::ActorVariablesGetResponse> actor_variables_get(uint64_t actor) {
+        return ::perlin::call<::perlin::abi::Op::ActorVariablesGet>(::perlin::abi::ActorVariablesGetRequest{actor});
+    }
+    inline ::perlin::Result<::perlin::abi::ActorClipStopResponse> actor_clip_stop(uint64_t actor, std::string animation, std::string controller) {
+        return ::perlin::call<::perlin::abi::Op::ActorClipStop>(::perlin::abi::ActorClipStopRequest{actor, std::move(animation), std::move(controller)});
+    }
+    inline ::perlin::Result<::perlin::abi::AudioVoiceInspectResponse> audio_voice_inspect(uint64_t id) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceInspect>(::perlin::abi::AudioVoiceInspectRequest{id});
+    }
+    inline ::perlin::Result<::perlin::abi::AudioListenerGetResponse> audio_listener_get() {
+        return ::perlin::call<::perlin::abi::Op::AudioListenerGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::RecipeInventoryMatchResponse> recipe_inventory_match(int32_t index, uint32_t cell) {
+        return ::perlin::call<::perlin::abi::Op::RecipeInventoryMatch>(::perlin::abi::RecipeInventoryMatchRequest{index, cell});
+    }
+    inline ::perlin::Result<::perlin::abi::UpdateStatusGetResponse> update_status_get() {
+        return ::perlin::call<::perlin::abi::Op::UpdateStatusGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::UpdateChoicesGetResponse> update_choices_get() {
+        return ::perlin::call<::perlin::abi::Op::UpdateChoicesGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::GpuFrameTraceResponse> gpu_frame_trace(uint64_t after, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::GpuFrameTrace>(::perlin::abi::GpuFrameTraceRequest{after, limit});
+    }
+    inline ::perlin::Result<::perlin::abi::SceneStateGetResponse> scene_state_get() {
+        return ::perlin::call<::perlin::abi::Op::SceneStateGet>();
+    }
+    inline ::perlin::Result<void> runtime_assets_patch(std::vector<::perlin::abi::RuntimeAsset> writes, std::vector<std::string> removes) {
+        return ::perlin::call<::perlin::abi::Op::RuntimeAssetsPatch>(::perlin::abi::RuntimeAssetsPatchRequest{std::move(writes), std::move(removes)});
+    }
+    inline ::perlin::Result<::perlin::abi::RuntimeAssetReadResponse> runtime_asset_read(std::string path, uint32_t offset, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::RuntimeAssetRead>(::perlin::abi::RuntimeAssetReadRequest{std::move(path), offset, limit});
+    }
+    inline ::perlin::Result<::perlin::abi::WorldClockGetResponse> world_clock_get() {
+        return ::perlin::call<::perlin::abi::Op::WorldClockGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::ClientAlternatesGetResponse> client_alternates_get(std::string action) {
+        return ::perlin::call<::perlin::abi::Op::ClientAlternatesGet>(::perlin::abi::ClientAlternatesGetRequest{std::move(action)});
+    }
+    inline ::perlin::Result<void> client_alternates_set(std::string action, std::vector<std::string> bindings) {
+        return ::perlin::call<::perlin::abi::Op::ClientAlternatesSet>(::perlin::abi::ClientAlternatesSetRequest{std::move(action), std::move(bindings)});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientMapListResponse> client_map_list() {
+        return ::perlin::call<::perlin::abi::Op::ClientMapList>();
+    }
+    inline ::perlin::Result<::perlin::abi::ClientMapRegionResponse> client_map_region(int64_t id, int32_t x, int32_t y, int32_t width, int32_t height) {
+        return ::perlin::call<::perlin::abi::Op::ClientMapRegion>(::perlin::abi::ClientMapRegionRequest{id, x, y, width, height});
+    }
+    inline ::perlin::Result<void> actor_watch_set(uint64_t actor, std::vector<std::string> names) {
+        return ::perlin::call<::perlin::abi::Op::ActorWatchSet>(::perlin::abi::ActorWatchSetRequest{actor, std::move(names)});
+    }
+    inline ::perlin::Result<::perlin::abi::ActorWatchGetResponse> actor_watch_get() {
+        return ::perlin::call<::perlin::abi::Op::ActorWatchGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::MixerMonitorReadResponse> mixer_monitor_read(uint32_t frames) {
+        return ::perlin::call<::perlin::abi::Op::MixerMonitorRead>(::perlin::abi::MixerMonitorReadRequest{frames});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientEventTraceResponse> client_event_trace(uint64_t after, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::ClientEventTrace>(::perlin::abi::ClientEventTraceRequest{after, limit});
+    }
+    inline ::perlin::Result<void> form_focus(uint64_t token, int32_t field) {
+        return ::perlin::call<::perlin::abi::Op::FormFocus>(::perlin::abi::FormFocusRequest{token, field});
+    }
+    inline ::perlin::Result<::perlin::abi::FormFieldTextResponse> form_field_text(uint64_t token, uint32_t field) {
+        return ::perlin::call<::perlin::abi::Op::FormFieldText>(::perlin::abi::FormFieldTextRequest{token, field});
+    }
+    inline ::perlin::Result<void> book_draft_replace(uint64_t token, std::vector<std::string> pages) {
+        return ::perlin::call<::perlin::abi::Op::BookDraftReplace>(::perlin::abi::BookDraftReplaceRequest{token, std::move(pages)});
+    }
+    inline ::perlin::Result<::perlin::abi::ClientPackExportResponse> client_pack_export(std::string name) {
+        return ::perlin::call<::perlin::abi::Op::ClientPackExport>(::perlin::abi::ClientPackExportRequest{std::move(name)});
+    }
 }

@@ -389,6 +389,113 @@ namespace perlin::abi {
         MachineWrite = 0x9301,
         ChunkFeatureRegister = 0x9302,
         ContentDimensionRegister = 0x9303,
+        ClientSessionGet = 0x9400,
+        ClientWaypoints = 0x9401,
+        ClientCommandResult = 0x9402,
+        ClientMapRead = 0x9403,
+        ClientMapRequest = 0x9404,
+        ClientChunkStatus = 0x9405,
+        ClientHeldState = 0x9406,
+        ClientContainerGet = 0x9407,
+        ClientRecipes = 0x9408,
+        ClientCreativeList = 0x9409,
+        ClientFillRecipe = 0x940A,
+        ClientHotbarKey = 0x940B,
+        ClientSwapOffhand = 0x940C,
+        ClientSpread = 0x940D,
+        ClientDropSlot = 0x940E,
+        ClientDropCursor = 0x940F,
+        ClientOpenMount = 0x9410,
+        ClientCreativeClone = 0x9411,
+        ClientCreativeTake = 0x9412,
+        ClientReleaseItem = 0x9413,
+        ClientLeaveVehicle = 0x9414,
+        ClientStopSleeping = 0x9415,
+        ClientPickBlock = 0x9416,
+        ClientPickEntity = 0x9417,
+        ClientOpenHeldBook = 0x9418,
+        ClientSignWrite = 0x9419,
+        ClientBindings = 0x941A,
+        ClientBind = 0x941B,
+        ClientEmotes = 0x941C,
+        ClientEmotePlay = 0x941D,
+        ClientEmoteAssign = 0x941E,
+        ClientAnimationGet = 0x941F,
+        ClientPackOptionsGet = 0x9420,
+        ClientSubpackSet = 0x9421,
+        ClientPackFieldSet = 0x9422,
+        ClientPackReset = 0x9423,
+        ClientFormGet = 0x9424,
+        ClientFormChoose = 0x9425,
+        ClientBookGet = 0x9426,
+        TouchLayoutGet = 0x9500,
+        TouchLayoutSet = 0x9501,
+        InventoryReceipts = 0x9502,
+        RecipeInspect = 0x9503,
+        FormValues = 0x9504,
+        FormEditField = 0x9505,
+        FormSubmit = 0x9506,
+        FormPress = 0x9507,
+        BookEditState = 0x9508,
+        BookPageSet = 0x9509,
+        BookSave = 0x950A,
+        BookStep = 0x950B,
+        FrameTraceRead = 0x950C,
+        BenchmarkStart = 0x950D,
+        BenchmarkGet = 0x950E,
+        LocalWorldStatus = 0x950F,
+        LocalWorldPause = 0x9510,
+        LocalWorldCommand = 0x9511,
+        InstalledPacks = 0x9512,
+        PackStackSet = 0x9513,
+        ActorClips = 0x9514,
+        ActorClipPlay = 0x9515,
+        AudioDeviceGet = 0x9516,
+        AudioPlaying = 0x9517,
+        AudioVoiceFade = 0x9518,
+        AudioVoicePause = 0x9519,
+        WidgetTreeGet = 0x951A,
+        MolangEvaluate = 0x951B,
+        GpuLayerOrder = 0x951C,
+        GameRuntimeGet = 0x9600,
+        FramePolicyGet = 0x9601,
+        BenchmarkPresets = 0x9602,
+        GpuLayerVisibility = 0x9603,
+        GpuHiddenLayers = 0x9604,
+        GpuLayerMove = 0x9605,
+        PackStackGet = 0x9606,
+        ClientBindMany = 0x9700,
+        ClientBoundActions = 0x9701,
+        WidgetStylesSet = 0x9702,
+        WidgetThemeGet = 0x9703,
+        BookDraftRead = 0x9704,
+        BookSign = 0x9705,
+        FormFieldOptions = 0x9706,
+        ActorVariablesSet = 0x9707,
+        ActorVariablesGet = 0x9708,
+        ActorClipStop = 0x9709,
+        AudioVoiceInspect = 0x970A,
+        AudioListenerGet = 0x970B,
+        RecipeInventoryMatch = 0x970C,
+        UpdateStatusGet = 0x970D,
+        UpdateChoicesGet = 0x970E,
+        GpuFrameTrace = 0x970F,
+        SceneStateGet = 0x9710,
+        RuntimeAssetsPatch = 0x9711,
+        RuntimeAssetRead = 0x9712,
+        WorldClockGet = 0x9713,
+        ClientAlternatesGet = 0x9800,
+        ClientAlternatesSet = 0x9801,
+        ClientMapList = 0x9802,
+        ClientMapRegion = 0x9803,
+        ActorWatchSet = 0x9804,
+        ActorWatchGet = 0x9805,
+        MixerMonitorRead = 0x9806,
+        ClientEventTrace = 0x9807,
+        FormFocus = 0x9808,
+        FormFieldText = 0x9809,
+        BookDraftReplace = 0x980A,
+        ClientPackExport = 0x980B,
     };
 
     enum class Event : uint32_t {
@@ -4307,6 +4414,1076 @@ namespace perlin::abi {
         static constexpr std::string_view kName = "ContentDimensionRegister";
         static constexpr std::string_view kCategory = "world";
     };
+    template <> struct OpSpec<Op::ClientSessionGet> {
+        using Request = Nothing;
+        using Response = ClientSessionInfo;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientSessionGet";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ClientWaypoints> {
+        using Request = Nothing;
+        using Response = ClientWaypointsResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientWaypoints";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ClientCommandResult> {
+        using Request = Nothing;
+        using Response = ClientCommandResultResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientCommandResult";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ClientMapRead> {
+        using Request = ClientMapReadRequest;
+        using Response = ClientMapReadResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientMapRead";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ClientMapRequest> {
+        using Request = ClientMapRequestRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientMapRequest";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ClientChunkStatus> {
+        using Request = ClientChunkStatusRequest;
+        using Response = ClientChunkStatusResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientChunkStatus";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ClientHeldState> {
+        using Request = ClientHeldStateRequest;
+        using Response = ClientHeldStateResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientHeldState";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::ClientContainerGet> {
+        using Request = Nothing;
+        using Response = ClientContainer;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientContainerGet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientRecipes> {
+        using Request = ClientRecipesRequest;
+        using Response = ClientRecipesResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientRecipes";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientCreativeList> {
+        using Request = ClientCreativeListRequest;
+        using Response = ClientCreativeListResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientCreativeList";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientFillRecipe> {
+        using Request = ClientFillRecipeRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientFillRecipe";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientHotbarKey> {
+        using Request = ClientHotbarKeyRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientHotbarKey";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientSwapOffhand> {
+        using Request = ClientSwapOffhandRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientSwapOffhand";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientSpread> {
+        using Request = ClientSpreadRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientSpread";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientDropSlot> {
+        using Request = ClientDropSlotRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientDropSlot";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientDropCursor> {
+        using Request = ClientDropCursorRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientDropCursor";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientOpenMount> {
+        using Request = Nothing;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientOpenMount";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientCreativeClone> {
+        using Request = ClientCreativeCloneRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientCreativeClone";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientCreativeTake> {
+        using Request = ClientCreativeTakeRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientCreativeTake";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ClientReleaseItem> {
+        using Request = Nothing;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientReleaseItem";
+        static constexpr std::string_view kCategory = "action";
+    };
+    template <> struct OpSpec<Op::ClientLeaveVehicle> {
+        using Request = Nothing;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientLeaveVehicle";
+        static constexpr std::string_view kCategory = "action";
+    };
+    template <> struct OpSpec<Op::ClientStopSleeping> {
+        using Request = Nothing;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientStopSleeping";
+        static constexpr std::string_view kCategory = "action";
+    };
+    template <> struct OpSpec<Op::ClientPickBlock> {
+        using Request = ClientPickBlockRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientPickBlock";
+        static constexpr std::string_view kCategory = "action";
+    };
+    template <> struct OpSpec<Op::ClientPickEntity> {
+        using Request = ClientPickEntityRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientPickEntity";
+        static constexpr std::string_view kCategory = "action";
+    };
+    template <> struct OpSpec<Op::ClientOpenHeldBook> {
+        using Request = Nothing;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientOpenHeldBook";
+        static constexpr std::string_view kCategory = "action";
+    };
+    template <> struct OpSpec<Op::ClientSignWrite> {
+        using Request = ClientSignWriteRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientSignWrite";
+        static constexpr std::string_view kCategory = "action";
+    };
+    template <> struct OpSpec<Op::ClientBindings> {
+        using Request = Nothing;
+        using Response = ClientBindingsResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientBindings";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::ClientBind> {
+        using Request = ClientBindRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientBind";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::ClientEmotes> {
+        using Request = Nothing;
+        using Response = ClientEmotesResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientEmotes";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::ClientEmotePlay> {
+        using Request = ClientEmotePlayRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientEmotePlay";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::ClientEmoteAssign> {
+        using Request = ClientEmoteAssignRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientEmoteAssign";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::ClientAnimationGet> {
+        using Request = Nothing;
+        using Response = ClientAnimationGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientAnimationGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ClientPackOptionsGet> {
+        using Request = Nothing;
+        using Response = ClientPackOptionsGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientPackOptionsGet";
+        static constexpr std::string_view kCategory = "options";
+    };
+    template <> struct OpSpec<Op::ClientSubpackSet> {
+        using Request = ClientSubpackSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientSubpackSet";
+        static constexpr std::string_view kCategory = "options";
+    };
+    template <> struct OpSpec<Op::ClientPackFieldSet> {
+        using Request = ClientPackFieldSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientPackFieldSet";
+        static constexpr std::string_view kCategory = "options";
+    };
+    template <> struct OpSpec<Op::ClientPackReset> {
+        using Request = ClientPackResetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientPackReset";
+        static constexpr std::string_view kCategory = "options";
+    };
+    template <> struct OpSpec<Op::ClientFormGet> {
+        using Request = Nothing;
+        using Response = ClientFormState;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientFormGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ClientFormChoose> {
+        using Request = ClientFormChooseRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientFormChoose";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ClientBookGet> {
+        using Request = Nothing;
+        using Response = ClientBookState;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 17;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientBookGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::TouchLayoutGet> {
+        using Request = Nothing;
+        using Response = TouchLayoutGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TouchLayoutGet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::TouchLayoutSet> {
+        using Request = TouchLayoutSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TouchLayoutSet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::InventoryReceipts> {
+        using Request = InventoryReceiptsRequest;
+        using Response = InventoryReceiptsResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "InventoryReceipts";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::RecipeInspect> {
+        using Request = RecipeInspectRequest;
+        using Response = RecipeDetail;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "RecipeInspect";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::FormValues> {
+        using Request = FormValuesRequest;
+        using Response = FormValuesResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormValues";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FormEditField> {
+        using Request = FormEditFieldRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormEditField";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FormSubmit> {
+        using Request = FormSubmitRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormSubmit";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FormPress> {
+        using Request = FormPressRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormPress";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BookEditState> {
+        using Request = Nothing;
+        using Response = BookEditStateResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BookEditState";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BookPageSet> {
+        using Request = BookPageSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BookPageSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BookSave> {
+        using Request = BookSaveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BookSave";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BookStep> {
+        using Request = BookStepRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BookStep";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FrameTraceRead> {
+        using Request = FrameTraceReadRequest;
+        using Response = ClientTrace;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FrameTraceRead";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::BenchmarkStart> {
+        using Request = BenchmarkStartRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BenchmarkStart";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::BenchmarkGet> {
+        using Request = Nothing;
+        using Response = BenchmarkState;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BenchmarkGet";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::LocalWorldStatus> {
+        using Request = Nothing;
+        using Response = LocalWorldInfo;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LocalWorldStatus";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::LocalWorldPause> {
+        using Request = LocalWorldPauseRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LocalWorldPause";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::LocalWorldCommand> {
+        using Request = LocalWorldCommandRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LocalWorldCommand";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::InstalledPacks> {
+        using Request = Nothing;
+        using Response = InstalledPacksResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "InstalledPacks";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::PackStackSet> {
+        using Request = PackStackSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PackStackSet";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::ActorClips> {
+        using Request = ActorClipsRequest;
+        using Response = ActorClipsResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorClips";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::ActorClipPlay> {
+        using Request = ActorClipPlayRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorClipPlay";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::AudioDeviceGet> {
+        using Request = Nothing;
+        using Response = AudioDeviceGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "AudioDeviceGet";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::AudioPlaying> {
+        using Request = AudioPlayingRequest;
+        using Response = AudioPlayingResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "AudioPlaying";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::AudioVoiceFade> {
+        using Request = AudioVoiceFadeRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "AudioVoiceFade";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::AudioVoicePause> {
+        using Request = AudioVoicePauseRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "AudioVoicePause";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::WidgetTreeGet> {
+        using Request = WidgetTreeGetRequest;
+        using Response = WidgetTreeGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "WidgetTreeGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::MolangEvaluate> {
+        using Request = MolangEvaluateRequest;
+        using Response = MolangEvaluateResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MolangEvaluate";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::GpuLayerOrder> {
+        using Request = GpuLayerOrderRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 18;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GpuLayerOrder";
+        static constexpr std::string_view kCategory = "gpu";
+    };
+    template <> struct OpSpec<Op::GameRuntimeGet> {
+        using Request = Nothing;
+        using Response = GameRuntimeGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 19;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GameRuntimeGet";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::FramePolicyGet> {
+        using Request = Nothing;
+        using Response = FramePolicyGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 19;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FramePolicyGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::BenchmarkPresets> {
+        using Request = Nothing;
+        using Response = BenchmarkPresetsResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 19;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BenchmarkPresets";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::GpuLayerVisibility> {
+        using Request = GpuLayerVisibilityRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 19;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GpuLayerVisibility";
+        static constexpr std::string_view kCategory = "gpu";
+    };
+    template <> struct OpSpec<Op::GpuHiddenLayers> {
+        using Request = Nothing;
+        using Response = GpuHiddenLayersResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 19;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GpuHiddenLayers";
+        static constexpr std::string_view kCategory = "gpu";
+    };
+    template <> struct OpSpec<Op::GpuLayerMove> {
+        using Request = GpuLayerMoveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 19;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GpuLayerMove";
+        static constexpr std::string_view kCategory = "gpu";
+    };
+    template <> struct OpSpec<Op::PackStackGet> {
+        using Request = Nothing;
+        using Response = PackStackGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 19;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PackStackGet";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::ClientBindMany> {
+        using Request = ClientBindManyRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientBindMany";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::ClientBoundActions> {
+        using Request = ClientBoundActionsRequest;
+        using Response = ClientBoundActionsResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientBoundActions";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::WidgetStylesSet> {
+        using Request = WidgetStylesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "WidgetStylesSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::WidgetThemeGet> {
+        using Request = WidgetThemeGetRequest;
+        using Response = WidgetThemeGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "WidgetThemeGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BookDraftRead> {
+        using Request = BookDraftReadRequest;
+        using Response = BookDraftReadResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BookDraftRead";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BookSign> {
+        using Request = BookSignRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BookSign";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FormFieldOptions> {
+        using Request = FormFieldOptionsRequest;
+        using Response = FormFieldOptionsResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormFieldOptions";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ActorVariablesSet> {
+        using Request = ActorVariablesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorVariablesSet";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::ActorVariablesGet> {
+        using Request = ActorVariablesGetRequest;
+        using Response = ActorVariablesGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorVariablesGet";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::ActorClipStop> {
+        using Request = ActorClipStopRequest;
+        using Response = ActorClipStopResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorClipStop";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::AudioVoiceInspect> {
+        using Request = AudioVoiceInspectRequest;
+        using Response = AudioVoiceInspectResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "AudioVoiceInspect";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::AudioListenerGet> {
+        using Request = Nothing;
+        using Response = AudioListenerGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "AudioListenerGet";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::RecipeInventoryMatch> {
+        using Request = RecipeInventoryMatchRequest;
+        using Response = RecipeInventoryMatchResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "RecipeInventoryMatch";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::UpdateStatusGet> {
+        using Request = Nothing;
+        using Response = UpdateStatusGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "UpdateStatusGet";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::UpdateChoicesGet> {
+        using Request = Nothing;
+        using Response = UpdateChoicesGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "UpdateChoicesGet";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::GpuFrameTrace> {
+        using Request = GpuFrameTraceRequest;
+        using Response = GpuFrameTraceResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GpuFrameTrace";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::SceneStateGet> {
+        using Request = Nothing;
+        using Response = SceneStateGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SceneStateGet";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::RuntimeAssetsPatch> {
+        using Request = RuntimeAssetsPatchRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "RuntimeAssetsPatch";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::RuntimeAssetRead> {
+        using Request = RuntimeAssetReadRequest;
+        using Response = RuntimeAssetReadResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "RuntimeAssetRead";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::WorldClockGet> {
+        using Request = Nothing;
+        using Response = WorldClockGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 20;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "WorldClockGet";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ClientAlternatesGet> {
+        using Request = ClientAlternatesGetRequest;
+        using Response = ClientAlternatesGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientAlternatesGet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::ClientAlternatesSet> {
+        using Request = ClientAlternatesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientAlternatesSet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::ClientMapList> {
+        using Request = Nothing;
+        using Response = ClientMapListResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientMapList";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ClientMapRegion> {
+        using Request = ClientMapRegionRequest;
+        using Response = ClientMapRegionResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientMapRegion";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ActorWatchSet> {
+        using Request = ActorWatchSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorWatchSet";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::ActorWatchGet> {
+        using Request = Nothing;
+        using Response = ActorWatchGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorWatchGet";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::MixerMonitorRead> {
+        using Request = MixerMonitorReadRequest;
+        using Response = MixerMonitorReadResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MixerMonitorRead";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::ClientEventTrace> {
+        using Request = ClientEventTraceRequest;
+        using Response = ClientEventTraceResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientEventTrace";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::FormFocus> {
+        using Request = FormFocusRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormFocus";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FormFieldText> {
+        using Request = FormFieldTextRequest;
+        using Response = FormFieldTextResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormFieldText";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BookDraftReplace> {
+        using Request = BookDraftReplaceRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BookDraftReplace";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ClientPackExport> {
+        using Request = ClientPackExportRequest;
+        using Response = ClientPackExportResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 21;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientPackExport";
+        static constexpr std::string_view kCategory = "resources";
+    };
 
     template <Event E> struct EventSpec;
     template <> struct EventSpec<Event::Load> {
@@ -5461,6 +6638,113 @@ namespace perlin::abi {
         case Op::MachineWrite: return OpSpec<Op::MachineWrite>::kPermission;
         case Op::ChunkFeatureRegister: return OpSpec<Op::ChunkFeatureRegister>::kPermission;
         case Op::ContentDimensionRegister: return OpSpec<Op::ContentDimensionRegister>::kPermission;
+        case Op::ClientSessionGet: return OpSpec<Op::ClientSessionGet>::kPermission;
+        case Op::ClientWaypoints: return OpSpec<Op::ClientWaypoints>::kPermission;
+        case Op::ClientCommandResult: return OpSpec<Op::ClientCommandResult>::kPermission;
+        case Op::ClientMapRead: return OpSpec<Op::ClientMapRead>::kPermission;
+        case Op::ClientMapRequest: return OpSpec<Op::ClientMapRequest>::kPermission;
+        case Op::ClientChunkStatus: return OpSpec<Op::ClientChunkStatus>::kPermission;
+        case Op::ClientHeldState: return OpSpec<Op::ClientHeldState>::kPermission;
+        case Op::ClientContainerGet: return OpSpec<Op::ClientContainerGet>::kPermission;
+        case Op::ClientRecipes: return OpSpec<Op::ClientRecipes>::kPermission;
+        case Op::ClientCreativeList: return OpSpec<Op::ClientCreativeList>::kPermission;
+        case Op::ClientFillRecipe: return OpSpec<Op::ClientFillRecipe>::kPermission;
+        case Op::ClientHotbarKey: return OpSpec<Op::ClientHotbarKey>::kPermission;
+        case Op::ClientSwapOffhand: return OpSpec<Op::ClientSwapOffhand>::kPermission;
+        case Op::ClientSpread: return OpSpec<Op::ClientSpread>::kPermission;
+        case Op::ClientDropSlot: return OpSpec<Op::ClientDropSlot>::kPermission;
+        case Op::ClientDropCursor: return OpSpec<Op::ClientDropCursor>::kPermission;
+        case Op::ClientOpenMount: return OpSpec<Op::ClientOpenMount>::kPermission;
+        case Op::ClientCreativeClone: return OpSpec<Op::ClientCreativeClone>::kPermission;
+        case Op::ClientCreativeTake: return OpSpec<Op::ClientCreativeTake>::kPermission;
+        case Op::ClientReleaseItem: return OpSpec<Op::ClientReleaseItem>::kPermission;
+        case Op::ClientLeaveVehicle: return OpSpec<Op::ClientLeaveVehicle>::kPermission;
+        case Op::ClientStopSleeping: return OpSpec<Op::ClientStopSleeping>::kPermission;
+        case Op::ClientPickBlock: return OpSpec<Op::ClientPickBlock>::kPermission;
+        case Op::ClientPickEntity: return OpSpec<Op::ClientPickEntity>::kPermission;
+        case Op::ClientOpenHeldBook: return OpSpec<Op::ClientOpenHeldBook>::kPermission;
+        case Op::ClientSignWrite: return OpSpec<Op::ClientSignWrite>::kPermission;
+        case Op::ClientBindings: return OpSpec<Op::ClientBindings>::kPermission;
+        case Op::ClientBind: return OpSpec<Op::ClientBind>::kPermission;
+        case Op::ClientEmotes: return OpSpec<Op::ClientEmotes>::kPermission;
+        case Op::ClientEmotePlay: return OpSpec<Op::ClientEmotePlay>::kPermission;
+        case Op::ClientEmoteAssign: return OpSpec<Op::ClientEmoteAssign>::kPermission;
+        case Op::ClientAnimationGet: return OpSpec<Op::ClientAnimationGet>::kPermission;
+        case Op::ClientPackOptionsGet: return OpSpec<Op::ClientPackOptionsGet>::kPermission;
+        case Op::ClientSubpackSet: return OpSpec<Op::ClientSubpackSet>::kPermission;
+        case Op::ClientPackFieldSet: return OpSpec<Op::ClientPackFieldSet>::kPermission;
+        case Op::ClientPackReset: return OpSpec<Op::ClientPackReset>::kPermission;
+        case Op::ClientFormGet: return OpSpec<Op::ClientFormGet>::kPermission;
+        case Op::ClientFormChoose: return OpSpec<Op::ClientFormChoose>::kPermission;
+        case Op::ClientBookGet: return OpSpec<Op::ClientBookGet>::kPermission;
+        case Op::TouchLayoutGet: return OpSpec<Op::TouchLayoutGet>::kPermission;
+        case Op::TouchLayoutSet: return OpSpec<Op::TouchLayoutSet>::kPermission;
+        case Op::InventoryReceipts: return OpSpec<Op::InventoryReceipts>::kPermission;
+        case Op::RecipeInspect: return OpSpec<Op::RecipeInspect>::kPermission;
+        case Op::FormValues: return OpSpec<Op::FormValues>::kPermission;
+        case Op::FormEditField: return OpSpec<Op::FormEditField>::kPermission;
+        case Op::FormSubmit: return OpSpec<Op::FormSubmit>::kPermission;
+        case Op::FormPress: return OpSpec<Op::FormPress>::kPermission;
+        case Op::BookEditState: return OpSpec<Op::BookEditState>::kPermission;
+        case Op::BookPageSet: return OpSpec<Op::BookPageSet>::kPermission;
+        case Op::BookSave: return OpSpec<Op::BookSave>::kPermission;
+        case Op::BookStep: return OpSpec<Op::BookStep>::kPermission;
+        case Op::FrameTraceRead: return OpSpec<Op::FrameTraceRead>::kPermission;
+        case Op::BenchmarkStart: return OpSpec<Op::BenchmarkStart>::kPermission;
+        case Op::BenchmarkGet: return OpSpec<Op::BenchmarkGet>::kPermission;
+        case Op::LocalWorldStatus: return OpSpec<Op::LocalWorldStatus>::kPermission;
+        case Op::LocalWorldPause: return OpSpec<Op::LocalWorldPause>::kPermission;
+        case Op::LocalWorldCommand: return OpSpec<Op::LocalWorldCommand>::kPermission;
+        case Op::InstalledPacks: return OpSpec<Op::InstalledPacks>::kPermission;
+        case Op::PackStackSet: return OpSpec<Op::PackStackSet>::kPermission;
+        case Op::ActorClips: return OpSpec<Op::ActorClips>::kPermission;
+        case Op::ActorClipPlay: return OpSpec<Op::ActorClipPlay>::kPermission;
+        case Op::AudioDeviceGet: return OpSpec<Op::AudioDeviceGet>::kPermission;
+        case Op::AudioPlaying: return OpSpec<Op::AudioPlaying>::kPermission;
+        case Op::AudioVoiceFade: return OpSpec<Op::AudioVoiceFade>::kPermission;
+        case Op::AudioVoicePause: return OpSpec<Op::AudioVoicePause>::kPermission;
+        case Op::WidgetTreeGet: return OpSpec<Op::WidgetTreeGet>::kPermission;
+        case Op::MolangEvaluate: return OpSpec<Op::MolangEvaluate>::kPermission;
+        case Op::GpuLayerOrder: return OpSpec<Op::GpuLayerOrder>::kPermission;
+        case Op::GameRuntimeGet: return OpSpec<Op::GameRuntimeGet>::kPermission;
+        case Op::FramePolicyGet: return OpSpec<Op::FramePolicyGet>::kPermission;
+        case Op::BenchmarkPresets: return OpSpec<Op::BenchmarkPresets>::kPermission;
+        case Op::GpuLayerVisibility: return OpSpec<Op::GpuLayerVisibility>::kPermission;
+        case Op::GpuHiddenLayers: return OpSpec<Op::GpuHiddenLayers>::kPermission;
+        case Op::GpuLayerMove: return OpSpec<Op::GpuLayerMove>::kPermission;
+        case Op::PackStackGet: return OpSpec<Op::PackStackGet>::kPermission;
+        case Op::ClientBindMany: return OpSpec<Op::ClientBindMany>::kPermission;
+        case Op::ClientBoundActions: return OpSpec<Op::ClientBoundActions>::kPermission;
+        case Op::WidgetStylesSet: return OpSpec<Op::WidgetStylesSet>::kPermission;
+        case Op::WidgetThemeGet: return OpSpec<Op::WidgetThemeGet>::kPermission;
+        case Op::BookDraftRead: return OpSpec<Op::BookDraftRead>::kPermission;
+        case Op::BookSign: return OpSpec<Op::BookSign>::kPermission;
+        case Op::FormFieldOptions: return OpSpec<Op::FormFieldOptions>::kPermission;
+        case Op::ActorVariablesSet: return OpSpec<Op::ActorVariablesSet>::kPermission;
+        case Op::ActorVariablesGet: return OpSpec<Op::ActorVariablesGet>::kPermission;
+        case Op::ActorClipStop: return OpSpec<Op::ActorClipStop>::kPermission;
+        case Op::AudioVoiceInspect: return OpSpec<Op::AudioVoiceInspect>::kPermission;
+        case Op::AudioListenerGet: return OpSpec<Op::AudioListenerGet>::kPermission;
+        case Op::RecipeInventoryMatch: return OpSpec<Op::RecipeInventoryMatch>::kPermission;
+        case Op::UpdateStatusGet: return OpSpec<Op::UpdateStatusGet>::kPermission;
+        case Op::UpdateChoicesGet: return OpSpec<Op::UpdateChoicesGet>::kPermission;
+        case Op::GpuFrameTrace: return OpSpec<Op::GpuFrameTrace>::kPermission;
+        case Op::SceneStateGet: return OpSpec<Op::SceneStateGet>::kPermission;
+        case Op::RuntimeAssetsPatch: return OpSpec<Op::RuntimeAssetsPatch>::kPermission;
+        case Op::RuntimeAssetRead: return OpSpec<Op::RuntimeAssetRead>::kPermission;
+        case Op::WorldClockGet: return OpSpec<Op::WorldClockGet>::kPermission;
+        case Op::ClientAlternatesGet: return OpSpec<Op::ClientAlternatesGet>::kPermission;
+        case Op::ClientAlternatesSet: return OpSpec<Op::ClientAlternatesSet>::kPermission;
+        case Op::ClientMapList: return OpSpec<Op::ClientMapList>::kPermission;
+        case Op::ClientMapRegion: return OpSpec<Op::ClientMapRegion>::kPermission;
+        case Op::ActorWatchSet: return OpSpec<Op::ActorWatchSet>::kPermission;
+        case Op::ActorWatchGet: return OpSpec<Op::ActorWatchGet>::kPermission;
+        case Op::MixerMonitorRead: return OpSpec<Op::MixerMonitorRead>::kPermission;
+        case Op::ClientEventTrace: return OpSpec<Op::ClientEventTrace>::kPermission;
+        case Op::FormFocus: return OpSpec<Op::FormFocus>::kPermission;
+        case Op::FormFieldText: return OpSpec<Op::FormFieldText>::kPermission;
+        case Op::BookDraftReplace: return OpSpec<Op::BookDraftReplace>::kPermission;
+        case Op::ClientPackExport: return OpSpec<Op::ClientPackExport>::kPermission;
         }
         return 0;
     }
@@ -5849,6 +7133,113 @@ namespace perlin::abi {
         case Op::MachineWrite: return Hosts::Server;
         case Op::ChunkFeatureRegister: return Hosts::Server;
         case Op::ContentDimensionRegister: return Hosts::Server;
+        case Op::ClientSessionGet: return Hosts::Client;
+        case Op::ClientWaypoints: return Hosts::Client;
+        case Op::ClientCommandResult: return Hosts::Client;
+        case Op::ClientMapRead: return Hosts::Client;
+        case Op::ClientMapRequest: return Hosts::Client;
+        case Op::ClientChunkStatus: return Hosts::Client;
+        case Op::ClientHeldState: return Hosts::Client;
+        case Op::ClientContainerGet: return Hosts::Client;
+        case Op::ClientRecipes: return Hosts::Client;
+        case Op::ClientCreativeList: return Hosts::Client;
+        case Op::ClientFillRecipe: return Hosts::Client;
+        case Op::ClientHotbarKey: return Hosts::Client;
+        case Op::ClientSwapOffhand: return Hosts::Client;
+        case Op::ClientSpread: return Hosts::Client;
+        case Op::ClientDropSlot: return Hosts::Client;
+        case Op::ClientDropCursor: return Hosts::Client;
+        case Op::ClientOpenMount: return Hosts::Client;
+        case Op::ClientCreativeClone: return Hosts::Client;
+        case Op::ClientCreativeTake: return Hosts::Client;
+        case Op::ClientReleaseItem: return Hosts::Client;
+        case Op::ClientLeaveVehicle: return Hosts::Client;
+        case Op::ClientStopSleeping: return Hosts::Client;
+        case Op::ClientPickBlock: return Hosts::Client;
+        case Op::ClientPickEntity: return Hosts::Client;
+        case Op::ClientOpenHeldBook: return Hosts::Client;
+        case Op::ClientSignWrite: return Hosts::Client;
+        case Op::ClientBindings: return Hosts::Client;
+        case Op::ClientBind: return Hosts::Client;
+        case Op::ClientEmotes: return Hosts::Client;
+        case Op::ClientEmotePlay: return Hosts::Client;
+        case Op::ClientEmoteAssign: return Hosts::Client;
+        case Op::ClientAnimationGet: return Hosts::Client;
+        case Op::ClientPackOptionsGet: return Hosts::Client;
+        case Op::ClientSubpackSet: return Hosts::Client;
+        case Op::ClientPackFieldSet: return Hosts::Client;
+        case Op::ClientPackReset: return Hosts::Client;
+        case Op::ClientFormGet: return Hosts::Client;
+        case Op::ClientFormChoose: return Hosts::Client;
+        case Op::ClientBookGet: return Hosts::Client;
+        case Op::TouchLayoutGet: return Hosts::Client;
+        case Op::TouchLayoutSet: return Hosts::Client;
+        case Op::InventoryReceipts: return Hosts::Client;
+        case Op::RecipeInspect: return Hosts::Client;
+        case Op::FormValues: return Hosts::Client;
+        case Op::FormEditField: return Hosts::Client;
+        case Op::FormSubmit: return Hosts::Client;
+        case Op::FormPress: return Hosts::Client;
+        case Op::BookEditState: return Hosts::Client;
+        case Op::BookPageSet: return Hosts::Client;
+        case Op::BookSave: return Hosts::Client;
+        case Op::BookStep: return Hosts::Client;
+        case Op::FrameTraceRead: return Hosts::Client;
+        case Op::BenchmarkStart: return Hosts::Client;
+        case Op::BenchmarkGet: return Hosts::Client;
+        case Op::LocalWorldStatus: return Hosts::Client;
+        case Op::LocalWorldPause: return Hosts::Client;
+        case Op::LocalWorldCommand: return Hosts::Client;
+        case Op::InstalledPacks: return Hosts::Client;
+        case Op::PackStackSet: return Hosts::Client;
+        case Op::ActorClips: return Hosts::Client;
+        case Op::ActorClipPlay: return Hosts::Client;
+        case Op::AudioDeviceGet: return Hosts::Client;
+        case Op::AudioPlaying: return Hosts::Client;
+        case Op::AudioVoiceFade: return Hosts::Client;
+        case Op::AudioVoicePause: return Hosts::Client;
+        case Op::WidgetTreeGet: return Hosts::Client;
+        case Op::MolangEvaluate: return Hosts::Client;
+        case Op::GpuLayerOrder: return Hosts::Client;
+        case Op::GameRuntimeGet: return Hosts::Client;
+        case Op::FramePolicyGet: return Hosts::Client;
+        case Op::BenchmarkPresets: return Hosts::Client;
+        case Op::GpuLayerVisibility: return Hosts::Client;
+        case Op::GpuHiddenLayers: return Hosts::Client;
+        case Op::GpuLayerMove: return Hosts::Client;
+        case Op::PackStackGet: return Hosts::Client;
+        case Op::ClientBindMany: return Hosts::Client;
+        case Op::ClientBoundActions: return Hosts::Client;
+        case Op::WidgetStylesSet: return Hosts::Client;
+        case Op::WidgetThemeGet: return Hosts::Client;
+        case Op::BookDraftRead: return Hosts::Client;
+        case Op::BookSign: return Hosts::Client;
+        case Op::FormFieldOptions: return Hosts::Client;
+        case Op::ActorVariablesSet: return Hosts::Client;
+        case Op::ActorVariablesGet: return Hosts::Client;
+        case Op::ActorClipStop: return Hosts::Client;
+        case Op::AudioVoiceInspect: return Hosts::Client;
+        case Op::AudioListenerGet: return Hosts::Client;
+        case Op::RecipeInventoryMatch: return Hosts::Client;
+        case Op::UpdateStatusGet: return Hosts::Client;
+        case Op::UpdateChoicesGet: return Hosts::Client;
+        case Op::GpuFrameTrace: return Hosts::Client;
+        case Op::SceneStateGet: return Hosts::Client;
+        case Op::RuntimeAssetsPatch: return Hosts::Client;
+        case Op::RuntimeAssetRead: return Hosts::Client;
+        case Op::WorldClockGet: return Hosts::Client;
+        case Op::ClientAlternatesGet: return Hosts::Client;
+        case Op::ClientAlternatesSet: return Hosts::Client;
+        case Op::ClientMapList: return Hosts::Client;
+        case Op::ClientMapRegion: return Hosts::Client;
+        case Op::ActorWatchSet: return Hosts::Client;
+        case Op::ActorWatchGet: return Hosts::Client;
+        case Op::MixerMonitorRead: return Hosts::Client;
+        case Op::ClientEventTrace: return Hosts::Client;
+        case Op::FormFocus: return Hosts::Client;
+        case Op::FormFieldText: return Hosts::Client;
+        case Op::BookDraftReplace: return Hosts::Client;
+        case Op::ClientPackExport: return Hosts::Client;
         }
         return Hosts::Both;
     }
@@ -6328,6 +7719,113 @@ namespace perlin::abi {
         case Op::MachineWrite: return "MachineWrite";
         case Op::ChunkFeatureRegister: return "ChunkFeatureRegister";
         case Op::ContentDimensionRegister: return "ContentDimensionRegister";
+        case Op::ClientSessionGet: return "ClientSessionGet";
+        case Op::ClientWaypoints: return "ClientWaypoints";
+        case Op::ClientCommandResult: return "ClientCommandResult";
+        case Op::ClientMapRead: return "ClientMapRead";
+        case Op::ClientMapRequest: return "ClientMapRequest";
+        case Op::ClientChunkStatus: return "ClientChunkStatus";
+        case Op::ClientHeldState: return "ClientHeldState";
+        case Op::ClientContainerGet: return "ClientContainerGet";
+        case Op::ClientRecipes: return "ClientRecipes";
+        case Op::ClientCreativeList: return "ClientCreativeList";
+        case Op::ClientFillRecipe: return "ClientFillRecipe";
+        case Op::ClientHotbarKey: return "ClientHotbarKey";
+        case Op::ClientSwapOffhand: return "ClientSwapOffhand";
+        case Op::ClientSpread: return "ClientSpread";
+        case Op::ClientDropSlot: return "ClientDropSlot";
+        case Op::ClientDropCursor: return "ClientDropCursor";
+        case Op::ClientOpenMount: return "ClientOpenMount";
+        case Op::ClientCreativeClone: return "ClientCreativeClone";
+        case Op::ClientCreativeTake: return "ClientCreativeTake";
+        case Op::ClientReleaseItem: return "ClientReleaseItem";
+        case Op::ClientLeaveVehicle: return "ClientLeaveVehicle";
+        case Op::ClientStopSleeping: return "ClientStopSleeping";
+        case Op::ClientPickBlock: return "ClientPickBlock";
+        case Op::ClientPickEntity: return "ClientPickEntity";
+        case Op::ClientOpenHeldBook: return "ClientOpenHeldBook";
+        case Op::ClientSignWrite: return "ClientSignWrite";
+        case Op::ClientBindings: return "ClientBindings";
+        case Op::ClientBind: return "ClientBind";
+        case Op::ClientEmotes: return "ClientEmotes";
+        case Op::ClientEmotePlay: return "ClientEmotePlay";
+        case Op::ClientEmoteAssign: return "ClientEmoteAssign";
+        case Op::ClientAnimationGet: return "ClientAnimationGet";
+        case Op::ClientPackOptionsGet: return "ClientPackOptionsGet";
+        case Op::ClientSubpackSet: return "ClientSubpackSet";
+        case Op::ClientPackFieldSet: return "ClientPackFieldSet";
+        case Op::ClientPackReset: return "ClientPackReset";
+        case Op::ClientFormGet: return "ClientFormGet";
+        case Op::ClientFormChoose: return "ClientFormChoose";
+        case Op::ClientBookGet: return "ClientBookGet";
+        case Op::TouchLayoutGet: return "TouchLayoutGet";
+        case Op::TouchLayoutSet: return "TouchLayoutSet";
+        case Op::InventoryReceipts: return "InventoryReceipts";
+        case Op::RecipeInspect: return "RecipeInspect";
+        case Op::FormValues: return "FormValues";
+        case Op::FormEditField: return "FormEditField";
+        case Op::FormSubmit: return "FormSubmit";
+        case Op::FormPress: return "FormPress";
+        case Op::BookEditState: return "BookEditState";
+        case Op::BookPageSet: return "BookPageSet";
+        case Op::BookSave: return "BookSave";
+        case Op::BookStep: return "BookStep";
+        case Op::FrameTraceRead: return "FrameTraceRead";
+        case Op::BenchmarkStart: return "BenchmarkStart";
+        case Op::BenchmarkGet: return "BenchmarkGet";
+        case Op::LocalWorldStatus: return "LocalWorldStatus";
+        case Op::LocalWorldPause: return "LocalWorldPause";
+        case Op::LocalWorldCommand: return "LocalWorldCommand";
+        case Op::InstalledPacks: return "InstalledPacks";
+        case Op::PackStackSet: return "PackStackSet";
+        case Op::ActorClips: return "ActorClips";
+        case Op::ActorClipPlay: return "ActorClipPlay";
+        case Op::AudioDeviceGet: return "AudioDeviceGet";
+        case Op::AudioPlaying: return "AudioPlaying";
+        case Op::AudioVoiceFade: return "AudioVoiceFade";
+        case Op::AudioVoicePause: return "AudioVoicePause";
+        case Op::WidgetTreeGet: return "WidgetTreeGet";
+        case Op::MolangEvaluate: return "MolangEvaluate";
+        case Op::GpuLayerOrder: return "GpuLayerOrder";
+        case Op::GameRuntimeGet: return "GameRuntimeGet";
+        case Op::FramePolicyGet: return "FramePolicyGet";
+        case Op::BenchmarkPresets: return "BenchmarkPresets";
+        case Op::GpuLayerVisibility: return "GpuLayerVisibility";
+        case Op::GpuHiddenLayers: return "GpuHiddenLayers";
+        case Op::GpuLayerMove: return "GpuLayerMove";
+        case Op::PackStackGet: return "PackStackGet";
+        case Op::ClientBindMany: return "ClientBindMany";
+        case Op::ClientBoundActions: return "ClientBoundActions";
+        case Op::WidgetStylesSet: return "WidgetStylesSet";
+        case Op::WidgetThemeGet: return "WidgetThemeGet";
+        case Op::BookDraftRead: return "BookDraftRead";
+        case Op::BookSign: return "BookSign";
+        case Op::FormFieldOptions: return "FormFieldOptions";
+        case Op::ActorVariablesSet: return "ActorVariablesSet";
+        case Op::ActorVariablesGet: return "ActorVariablesGet";
+        case Op::ActorClipStop: return "ActorClipStop";
+        case Op::AudioVoiceInspect: return "AudioVoiceInspect";
+        case Op::AudioListenerGet: return "AudioListenerGet";
+        case Op::RecipeInventoryMatch: return "RecipeInventoryMatch";
+        case Op::UpdateStatusGet: return "UpdateStatusGet";
+        case Op::UpdateChoicesGet: return "UpdateChoicesGet";
+        case Op::GpuFrameTrace: return "GpuFrameTrace";
+        case Op::SceneStateGet: return "SceneStateGet";
+        case Op::RuntimeAssetsPatch: return "RuntimeAssetsPatch";
+        case Op::RuntimeAssetRead: return "RuntimeAssetRead";
+        case Op::WorldClockGet: return "WorldClockGet";
+        case Op::ClientAlternatesGet: return "ClientAlternatesGet";
+        case Op::ClientAlternatesSet: return "ClientAlternatesSet";
+        case Op::ClientMapList: return "ClientMapList";
+        case Op::ClientMapRegion: return "ClientMapRegion";
+        case Op::ActorWatchSet: return "ActorWatchSet";
+        case Op::ActorWatchGet: return "ActorWatchGet";
+        case Op::MixerMonitorRead: return "MixerMonitorRead";
+        case Op::ClientEventTrace: return "ClientEventTrace";
+        case Op::FormFocus: return "FormFocus";
+        case Op::FormFieldText: return "FormFieldText";
+        case Op::BookDraftReplace: return "BookDraftReplace";
+        case Op::ClientPackExport: return "ClientPackExport";
         }
         return "?";
     }
@@ -6898,6 +8396,113 @@ namespace perlin::abi {
         case Op::MachineWrite: return "machine_write";
         case Op::ChunkFeatureRegister: return "chunk_feature_register";
         case Op::ContentDimensionRegister: return "content_dimension_register";
+        case Op::ClientSessionGet: return "client_session_get";
+        case Op::ClientWaypoints: return "client_waypoints";
+        case Op::ClientCommandResult: return "client_command_result";
+        case Op::ClientMapRead: return "client_map_read";
+        case Op::ClientMapRequest: return "client_map_request";
+        case Op::ClientChunkStatus: return "client_chunk_status";
+        case Op::ClientHeldState: return "client_held_state";
+        case Op::ClientContainerGet: return "client_container_get";
+        case Op::ClientRecipes: return "client_recipes";
+        case Op::ClientCreativeList: return "client_creative_list";
+        case Op::ClientFillRecipe: return "client_fill_recipe";
+        case Op::ClientHotbarKey: return "client_hotbar_key";
+        case Op::ClientSwapOffhand: return "client_swap_offhand";
+        case Op::ClientSpread: return "client_spread";
+        case Op::ClientDropSlot: return "client_drop_slot";
+        case Op::ClientDropCursor: return "client_drop_cursor";
+        case Op::ClientOpenMount: return "client_open_mount";
+        case Op::ClientCreativeClone: return "client_creative_clone";
+        case Op::ClientCreativeTake: return "client_creative_take";
+        case Op::ClientReleaseItem: return "client_release_item";
+        case Op::ClientLeaveVehicle: return "client_leave_vehicle";
+        case Op::ClientStopSleeping: return "client_stop_sleeping";
+        case Op::ClientPickBlock: return "client_pick_block";
+        case Op::ClientPickEntity: return "client_pick_entity";
+        case Op::ClientOpenHeldBook: return "client_open_held_book";
+        case Op::ClientSignWrite: return "client_sign_write";
+        case Op::ClientBindings: return "client_bindings";
+        case Op::ClientBind: return "client_bind";
+        case Op::ClientEmotes: return "client_emotes";
+        case Op::ClientEmotePlay: return "client_emote_play";
+        case Op::ClientEmoteAssign: return "client_emote_assign";
+        case Op::ClientAnimationGet: return "client_animation_get";
+        case Op::ClientPackOptionsGet: return "client_pack_options_get";
+        case Op::ClientSubpackSet: return "client_subpack_set";
+        case Op::ClientPackFieldSet: return "client_pack_field_set";
+        case Op::ClientPackReset: return "client_pack_reset";
+        case Op::ClientFormGet: return "client_form_get";
+        case Op::ClientFormChoose: return "client_form_choose";
+        case Op::ClientBookGet: return "client_book_get";
+        case Op::TouchLayoutGet: return "touch_layout_get";
+        case Op::TouchLayoutSet: return "touch_layout_set";
+        case Op::InventoryReceipts: return "inventory_receipts";
+        case Op::RecipeInspect: return "recipe_inspect";
+        case Op::FormValues: return "form_values";
+        case Op::FormEditField: return "form_edit_field";
+        case Op::FormSubmit: return "form_submit";
+        case Op::FormPress: return "form_press";
+        case Op::BookEditState: return "book_edit_state";
+        case Op::BookPageSet: return "book_page_set";
+        case Op::BookSave: return "book_save";
+        case Op::BookStep: return "book_step";
+        case Op::FrameTraceRead: return "frame_trace_read";
+        case Op::BenchmarkStart: return "benchmark_start";
+        case Op::BenchmarkGet: return "benchmark_get";
+        case Op::LocalWorldStatus: return "local_world_status";
+        case Op::LocalWorldPause: return "local_world_pause";
+        case Op::LocalWorldCommand: return "local_world_command";
+        case Op::InstalledPacks: return "installed_packs";
+        case Op::PackStackSet: return "pack_stack_set";
+        case Op::ActorClips: return "actor_clips";
+        case Op::ActorClipPlay: return "actor_clip_play";
+        case Op::AudioDeviceGet: return "audio_device_get";
+        case Op::AudioPlaying: return "audio_playing";
+        case Op::AudioVoiceFade: return "audio_voice_fade";
+        case Op::AudioVoicePause: return "audio_voice_pause";
+        case Op::WidgetTreeGet: return "widget_tree_get";
+        case Op::MolangEvaluate: return "molang_evaluate";
+        case Op::GpuLayerOrder: return "gpu_layer_order";
+        case Op::GameRuntimeGet: return "game_runtime_get";
+        case Op::FramePolicyGet: return "frame_policy_get";
+        case Op::BenchmarkPresets: return "benchmark_presets";
+        case Op::GpuLayerVisibility: return "gpu_layer_visibility";
+        case Op::GpuHiddenLayers: return "gpu_hidden_layers";
+        case Op::GpuLayerMove: return "gpu_layer_move";
+        case Op::PackStackGet: return "pack_stack_get";
+        case Op::ClientBindMany: return "client_bind_many";
+        case Op::ClientBoundActions: return "client_bound_actions";
+        case Op::WidgetStylesSet: return "widget_styles_set";
+        case Op::WidgetThemeGet: return "widget_theme_get";
+        case Op::BookDraftRead: return "book_draft_read";
+        case Op::BookSign: return "book_sign";
+        case Op::FormFieldOptions: return "form_field_options";
+        case Op::ActorVariablesSet: return "actor_variables_set";
+        case Op::ActorVariablesGet: return "actor_variables_get";
+        case Op::ActorClipStop: return "actor_clip_stop";
+        case Op::AudioVoiceInspect: return "audio_voice_inspect";
+        case Op::AudioListenerGet: return "audio_listener_get";
+        case Op::RecipeInventoryMatch: return "recipe_inventory_match";
+        case Op::UpdateStatusGet: return "update_status_get";
+        case Op::UpdateChoicesGet: return "update_choices_get";
+        case Op::GpuFrameTrace: return "gpu_frame_trace";
+        case Op::SceneStateGet: return "scene_state_get";
+        case Op::RuntimeAssetsPatch: return "runtime_assets_patch";
+        case Op::RuntimeAssetRead: return "runtime_asset_read";
+        case Op::WorldClockGet: return "world_clock_get";
+        case Op::ClientAlternatesGet: return "client_alternates_get";
+        case Op::ClientAlternatesSet: return "client_alternates_set";
+        case Op::ClientMapList: return "client_map_list";
+        case Op::ClientMapRegion: return "client_map_region";
+        case Op::ActorWatchSet: return "actor_watch_set";
+        case Op::ActorWatchGet: return "actor_watch_get";
+        case Op::MixerMonitorRead: return "mixer_monitor_read";
+        case Op::ClientEventTrace: return "client_event_trace";
+        case Op::FormFocus: return "form_focus";
+        case Op::FormFieldText: return "form_field_text";
+        case Op::BookDraftReplace: return "book_draft_replace";
+        case Op::ClientPackExport: return "client_pack_export";
         }
         return {};
     }
@@ -6993,7 +8598,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 382> kAllOps = {
+    inline constexpr std::array<Op, 489> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -7376,6 +8981,113 @@ namespace perlin::abi {
         Op::MachineWrite,
         Op::ChunkFeatureRegister,
         Op::ContentDimensionRegister,
+        Op::ClientSessionGet,
+        Op::ClientWaypoints,
+        Op::ClientCommandResult,
+        Op::ClientMapRead,
+        Op::ClientMapRequest,
+        Op::ClientChunkStatus,
+        Op::ClientHeldState,
+        Op::ClientContainerGet,
+        Op::ClientRecipes,
+        Op::ClientCreativeList,
+        Op::ClientFillRecipe,
+        Op::ClientHotbarKey,
+        Op::ClientSwapOffhand,
+        Op::ClientSpread,
+        Op::ClientDropSlot,
+        Op::ClientDropCursor,
+        Op::ClientOpenMount,
+        Op::ClientCreativeClone,
+        Op::ClientCreativeTake,
+        Op::ClientReleaseItem,
+        Op::ClientLeaveVehicle,
+        Op::ClientStopSleeping,
+        Op::ClientPickBlock,
+        Op::ClientPickEntity,
+        Op::ClientOpenHeldBook,
+        Op::ClientSignWrite,
+        Op::ClientBindings,
+        Op::ClientBind,
+        Op::ClientEmotes,
+        Op::ClientEmotePlay,
+        Op::ClientEmoteAssign,
+        Op::ClientAnimationGet,
+        Op::ClientPackOptionsGet,
+        Op::ClientSubpackSet,
+        Op::ClientPackFieldSet,
+        Op::ClientPackReset,
+        Op::ClientFormGet,
+        Op::ClientFormChoose,
+        Op::ClientBookGet,
+        Op::TouchLayoutGet,
+        Op::TouchLayoutSet,
+        Op::InventoryReceipts,
+        Op::RecipeInspect,
+        Op::FormValues,
+        Op::FormEditField,
+        Op::FormSubmit,
+        Op::FormPress,
+        Op::BookEditState,
+        Op::BookPageSet,
+        Op::BookSave,
+        Op::BookStep,
+        Op::FrameTraceRead,
+        Op::BenchmarkStart,
+        Op::BenchmarkGet,
+        Op::LocalWorldStatus,
+        Op::LocalWorldPause,
+        Op::LocalWorldCommand,
+        Op::InstalledPacks,
+        Op::PackStackSet,
+        Op::ActorClips,
+        Op::ActorClipPlay,
+        Op::AudioDeviceGet,
+        Op::AudioPlaying,
+        Op::AudioVoiceFade,
+        Op::AudioVoicePause,
+        Op::WidgetTreeGet,
+        Op::MolangEvaluate,
+        Op::GpuLayerOrder,
+        Op::GameRuntimeGet,
+        Op::FramePolicyGet,
+        Op::BenchmarkPresets,
+        Op::GpuLayerVisibility,
+        Op::GpuHiddenLayers,
+        Op::GpuLayerMove,
+        Op::PackStackGet,
+        Op::ClientBindMany,
+        Op::ClientBoundActions,
+        Op::WidgetStylesSet,
+        Op::WidgetThemeGet,
+        Op::BookDraftRead,
+        Op::BookSign,
+        Op::FormFieldOptions,
+        Op::ActorVariablesSet,
+        Op::ActorVariablesGet,
+        Op::ActorClipStop,
+        Op::AudioVoiceInspect,
+        Op::AudioListenerGet,
+        Op::RecipeInventoryMatch,
+        Op::UpdateStatusGet,
+        Op::UpdateChoicesGet,
+        Op::GpuFrameTrace,
+        Op::SceneStateGet,
+        Op::RuntimeAssetsPatch,
+        Op::RuntimeAssetRead,
+        Op::WorldClockGet,
+        Op::ClientAlternatesGet,
+        Op::ClientAlternatesSet,
+        Op::ClientMapList,
+        Op::ClientMapRegion,
+        Op::ActorWatchSet,
+        Op::ActorWatchGet,
+        Op::MixerMonitorRead,
+        Op::ClientEventTrace,
+        Op::FormFocus,
+        Op::FormFieldText,
+        Op::BookDraftReplace,
+        Op::ClientPackExport,
     };
     inline constexpr std::array<Event, 85> kAllEvents = {
         Event::Load,

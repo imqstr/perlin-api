@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 16;
+    inline constexpr uint32_t kSchemaVersion = 21;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 16;
+    inline constexpr uint32_t kApiRevision = 21;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -4185,6 +4185,949 @@ namespace perlin::abi {
 
     struct ServerClientApiGetRequest {
         uint64_t player{};
+    };
+
+    struct ClientSessionInfo {
+        bool java{};
+        int32_t protocol{};
+        std::string version;
+        std::string brand;
+        bool inGame{};
+        bool replay{};
+        uint64_t watchedActor{};
+        uint32_t hiddenHud{};
+        bool offhand{};
+        bool authoritativeBreaking{};
+        bool borderActive{};
+        double minX{};
+        double minZ{};
+        double maxX{};
+        double maxZ{};
+        uint64_t packsTotal{};
+        uint64_t packsDone{};
+        uint64_t bytesDone{};
+        uint64_t bytesTotal{};
+    };
+
+    struct ClientWaypoint {
+        std::vector<uint8_t> id;
+        bool visible{};
+        bool hasPosition{};
+        double x{};
+        double y{};
+        double z{};
+        int32_t dimension{};
+        bool hasColor{};
+        int32_t color{};
+        bool hasActor{};
+        int64_t actorId{};
+    };
+
+    struct ClientContainer {
+        bool open{};
+        bool workbench{};
+        bool chest{};
+        bool horse{};
+        bool virtualContainer{};
+        bool busy{};
+        bool needsStandstill{};
+        std::string title;
+        std::string customName;
+        int32_t furnaceKind{};
+        float cook{};
+        float burn{};
+        int64_t horseEntity{};
+        std::vector<Item> craft;
+        Item output;
+        std::vector<Item> work;
+        std::vector<Item> horseItems;
+        std::vector<Item> chestItems;
+    };
+
+    struct ClientRecipe {
+        int32_t index{};
+        bool craftable{};
+        Item output;
+    };
+
+    struct ClientCreativeEntry {
+        uint32_t entryId{};
+        int32_t group{};
+        Item item;
+    };
+
+    struct ClientBinding {
+        std::string action;
+        std::string primary;
+        std::string gamepad;
+        bool down{};
+    };
+
+    struct ClientEmote {
+        std::string key;
+        std::string name;
+        uint32_t ticks{};
+    };
+
+    struct ClientSubpack {
+        std::string folder;
+        std::string name;
+        float memoryTier{};
+    };
+
+    struct ClientPackField {
+        std::string key;
+        std::string label;
+        uint32_t kind{};
+        float low{};
+        float high{};
+        float step{};
+        std::vector<std::string> names;
+        std::vector<std::string> labels;
+        float number{};
+        bool enabled{};
+        std::vector<std::string> selected;
+    };
+
+    struct ClientPackOptions {
+        std::string id;
+        int32_t chosen{};
+        std::vector<ClientSubpack> variants;
+        std::vector<ClientPackField> fields;
+    };
+
+    struct ClientWaypointsResponse {
+        std::vector<ClientWaypoint> entries;
+    };
+
+    struct ClientCommandResultResponse {
+        uint64_t received{};
+        int32_t success{};
+        std::string output;
+    };
+
+    struct ClientMapReadRequest {
+        int64_t id{};
+    };
+
+    struct ClientMapReadResponse {
+        int32_t width{};
+        int32_t height{};
+        bool locked{};
+        uint64_t revision{};
+        std::vector<uint32_t> pixels;
+    };
+
+    struct ClientMapRequestRequest {
+        int64_t id{};
+    };
+
+    struct ClientChunkStatusRequest {
+        int32_t x{};
+        int32_t z{};
+    };
+
+    struct ClientChunkStatusResponse {
+        bool settled{};
+        bool idle{};
+    };
+
+    struct ClientHeldStateRequest {
+        int32_t enchantment{};
+    };
+
+    struct ClientHeldStateResponse {
+        bool cooldown{};
+        bool charged{};
+        int32_t level{};
+        bool usingOffhand{};
+        bool attackingOffhand{};
+    };
+
+    struct ClientRecipesRequest {
+        int32_t side{};
+    };
+
+    struct ClientRecipesResponse {
+        std::vector<ClientRecipe> entries;
+    };
+
+    struct ClientCreativeListRequest {
+        uint32_t offset{};
+        uint32_t limit{};
+    };
+
+    struct ClientCreativeListResponse {
+        uint32_t version{};
+        uint32_t total{};
+        std::vector<ClientCreativeEntry> entries;
+    };
+
+    struct ClientFillRecipeRequest {
+        int32_t index{};
+    };
+
+    struct ClientHotbarKeyRequest {
+        int32_t slot{};
+        int32_t hotbar{};
+    };
+
+    struct ClientSwapOffhandRequest {
+        int32_t slot{};
+    };
+
+    struct ClientSpreadRequest {
+        std::vector<int32_t> slots;
+        bool right{};
+    };
+
+    struct ClientDropSlotRequest {
+        int32_t slot{};
+        bool whole{};
+    };
+
+    struct ClientDropCursorRequest {
+        bool whole{};
+    };
+
+    struct ClientCreativeCloneRequest {
+        int32_t slot{};
+    };
+
+    struct ClientCreativeTakeRequest {
+        uint32_t entryId{};
+        int32_t mode{};
+    };
+
+    struct ClientPickBlockRequest {
+        int32_t x{};
+        int32_t y{};
+        int32_t z{};
+    };
+
+    struct ClientPickEntityRequest {
+        uint64_t actor{};
+    };
+
+    struct ClientSignWriteRequest {
+        int32_t x{};
+        int32_t y{};
+        int32_t z{};
+        bool front{};
+        std::string text;
+    };
+
+    struct ClientBindingsResponse {
+        std::vector<ClientBinding> entries;
+    };
+
+    struct ClientBindRequest {
+        std::string action;
+        bool gamepad{};
+        std::string binding;
+    };
+
+    struct ClientEmotesResponse {
+        bool available{};
+        std::vector<ClientEmote> entries;
+        std::vector<std::string> slots;
+    };
+
+    struct ClientEmotePlayRequest {
+        std::string key;
+    };
+
+    struct ClientEmoteAssignRequest {
+        uint32_t page{};
+        uint32_t slot{};
+        std::string key;
+    };
+
+    struct ClientAnimationGetResponse {
+        bool bedrockDefault{};
+        bool javaFirst{};
+        bool javaThird{};
+    };
+
+    struct ClientPackOptionsGetResponse {
+        std::vector<ClientPackOptions> packs;
+    };
+
+    struct ClientSubpackSetRequest {
+        std::string pack;
+        std::string folder;
+    };
+
+    struct ClientPackFieldSetRequest {
+        std::string pack;
+        std::string key;
+        float number{};
+        bool enabled{};
+        std::vector<std::string> selected;
+    };
+
+    struct ClientPackResetRequest {
+        std::string pack;
+    };
+
+    struct ClientFormRow {
+        std::string text;
+        bool selectable{};
+    };
+
+    struct ClientFormElement {
+        uint32_t kind{};
+        std::string label;
+        bool visible{};
+        bool disabled{};
+        std::vector<std::string> options;
+    };
+
+    struct ClientFormState {
+        uint64_t token{};
+        uint32_t id{};
+        uint32_t kind{};
+        bool ddui{};
+        std::string title;
+        std::string content;
+        bool canClose{};
+        std::vector<ClientFormRow> rows;
+        std::vector<ClientFormElement> elements;
+    };
+
+    struct ClientBookState {
+        uint64_t token{};
+        std::string title;
+        std::string author;
+        uint32_t page{};
+        std::vector<std::string> pages;
+    };
+
+    struct ClientFormChooseRequest {
+        uint64_t token{};
+        int32_t row{};
+    };
+
+    struct TouchPlacement {
+        std::string name;
+        float x{};
+        float y{};
+        float scale = 1.0f;
+        bool hidden{};
+    };
+
+    struct InventoryReceipt {
+        uint64_t sequence{};
+        int32_t transaction{};
+        int32_t window{};
+        bool accepted{};
+        int32_t status{};
+    };
+
+    struct RecipeChoice {
+        std::string name;
+        std::string tag;
+        int32_t meta{};
+        int32_t count{};
+    };
+
+    struct RecipeCell {
+        std::vector<RecipeChoice> choices;
+    };
+
+    struct RecipeDetail {
+        std::string id;
+        std::string kind;
+        uint32_t width{};
+        uint32_t height{};
+        std::vector<RecipeCell> cells;
+    };
+
+    struct FormValue {
+        uint32_t kind{};
+        double low{};
+        double high{};
+        double step{};
+        double number{};
+        int32_t index{};
+        bool enabled{};
+    };
+
+    struct FrameRecord {
+        uint64_t sequence{};
+        double frameMs{};
+        bool measured{};
+        std::vector<double> exclusiveMs;
+    };
+
+    struct ClientTrace {
+        std::vector<std::string> stages;
+        std::vector<FrameRecord> frames;
+    };
+
+    struct BenchmarkState {
+        uint32_t phase{};
+        double elapsed{};
+        uint64_t frames{};
+        double fps{};
+        double low1{};
+        double low01{};
+        double p95{};
+        double p99{};
+        double worst{};
+    };
+
+    struct InstalledPack {
+        std::string name;
+        bool active{};
+    };
+
+    struct ActorClip {
+        std::string animation;
+        std::string controller;
+        std::string nextState;
+        float blendOut{};
+    };
+
+    struct AudioChannelInfo {
+        std::string name;
+        float volume{};
+    };
+
+    struct LocalWorldInfo {
+        bool running{};
+        bool starting{};
+        std::string message;
+        float progress{};
+        bool pauseLease{};
+    };
+
+    struct TouchLayoutGetResponse {
+        std::vector<TouchPlacement> entries;
+    };
+
+    struct TouchLayoutSetRequest {
+        std::vector<TouchPlacement> entries;
+    };
+
+    struct InventoryReceiptsRequest {
+        uint64_t after{};
+    };
+
+    struct InventoryReceiptsResponse {
+        std::vector<InventoryReceipt> entries;
+    };
+
+    struct RecipeInspectRequest {
+        int32_t index{};
+    };
+
+    struct FormValuesRequest {
+        uint64_t token{};
+    };
+
+    struct FormValuesResponse {
+        std::vector<FormValue> entries;
+    };
+
+    struct FormEditFieldRequest {
+        uint64_t token{};
+        uint32_t field{};
+        std::string text;
+        double number{};
+        int32_t index{};
+        bool enabled{};
+    };
+
+    struct FormSubmitRequest {
+        uint64_t token{};
+    };
+
+    struct FormPressRequest {
+        uint64_t token{};
+        uint32_t field{};
+    };
+
+    struct BookEditStateResponse {
+        uint64_t token{};
+        uint32_t page{};
+        uint32_t count{};
+        uint32_t limit{};
+    };
+
+    struct BookPageSetRequest {
+        uint64_t token{};
+        uint32_t page{};
+        std::string text;
+    };
+
+    struct BookSaveRequest {
+        uint64_t token{};
+    };
+
+    struct BookStepRequest {
+        uint64_t token{};
+        int32_t direction{};
+    };
+
+    struct FrameTraceReadRequest {
+        uint64_t after{};
+        uint32_t limit{};
+    };
+
+    struct BenchmarkStartRequest {
+        std::string scene;
+        uint32_t seconds{};
+        uint32_t warmup{};
+        uint64_t seed{};
+        uint32_t distance{};
+        uint32_t actors{};
+    };
+
+    struct LocalWorldPauseRequest {
+        uint32_t ticks{};
+    };
+
+    struct LocalWorldCommandRequest {
+        std::string command;
+    };
+
+    struct InstalledPacksResponse {
+        std::vector<InstalledPack> packs;
+    };
+
+    struct PackStackSetRequest {
+        std::vector<std::string> names;
+    };
+
+    struct ActorClipsRequest {
+        uint64_t actor{};
+    };
+
+    struct ActorClipsResponse {
+        std::vector<ActorClip> clips;
+    };
+
+    struct ActorClipPlayRequest {
+        uint64_t actor{};
+        ActorClip clip;
+        std::string stopExpression;
+    };
+
+    struct AudioDeviceGetResponse {
+        bool open{};
+        int32_t sampleRate{};
+        uint64_t active{};
+        std::vector<AudioChannelInfo> channels;
+    };
+
+    struct AudioPlayingRequest {
+        std::string name;
+    };
+
+    struct AudioPlayingResponse {
+        bool playing{};
+    };
+
+    struct AudioVoiceFadeRequest {
+        uint64_t id{};
+        float seconds{};
+        float target{};
+    };
+
+    struct AudioVoicePauseRequest {
+        uint64_t id{};
+        bool paused{};
+    };
+
+    struct SceneWidget {
+        int32_t parent{};
+        int32_t kind{};
+        std::string id;
+        std::string group;
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+    };
+
+    struct MolangNumeric {
+        std::string name;
+        double value{};
+    };
+
+    struct WidgetTreeGetRequest {
+        bool overlay{};
+        uint32_t offset{};
+        uint32_t limit{};
+    };
+
+    struct WidgetTreeGetResponse {
+        uint32_t total{};
+        std::vector<SceneWidget> nodes;
+    };
+
+    struct MolangEvaluateRequest {
+        std::string source;
+        uint64_t seed{};
+        std::vector<MolangNumeric> inputs;
+        std::vector<std::string> outputs;
+    };
+
+    struct MolangEvaluateResponse {
+        double value{};
+        std::vector<MolangNumeric> variables;
+    };
+
+    struct GpuLayerOrderRequest {
+        std::vector<std::string> layers;
+        int32_t firstZ{};
+    };
+
+    struct BenchmarkPreset {
+        std::string name;
+        int32_t distance{};
+        int32_t actors{};
+    };
+
+    struct GameRuntimeGetResponse {
+        uint32_t phase{};
+        uint32_t androidSdk{};
+        uint32_t gameMode{};
+        bool stateReported{};
+        bool batterySaver{};
+        int32_t thermal{};
+    };
+
+    struct FramePolicyGetResponse {
+        int32_t configured{};
+        int32_t effective{};
+        bool vsync{};
+        double refreshHz{};
+        bool batteryLimit{};
+    };
+
+    struct BenchmarkPresetsResponse {
+        std::vector<BenchmarkPreset> entries;
+        bool supported{};
+    };
+
+    struct GpuLayerVisibilityRequest {
+        std::vector<std::string> layers;
+        bool visible{};
+    };
+
+    struct GpuHiddenLayersResponse {
+        std::vector<std::string> layers;
+    };
+
+    struct GpuLayerMoveRequest {
+        std::string layer;
+        GpuStage stage{};
+        int32_t z{};
+    };
+
+    struct PackStackGetResponse {
+        std::vector<std::string> names;
+    };
+
+    struct WidgetStyle {
+        std::string theme;
+        std::string id;
+        bool hidden{};
+        float dx{};
+        float dy{};
+        std::string text;
+        float width{};
+        float height{};
+        std::string color;
+        float fontSize{};
+        std::string align;
+    };
+
+    struct UpdateChoice {
+        int32_t id{};
+        std::string label;
+    };
+
+    struct GpuFrameSample {
+        uint64_t sequence{};
+        double frameMs{};
+        double gpuMs{};
+    };
+
+    struct ClientBindManyRequest {
+        std::string binding;
+        std::vector<std::string> actions;
+    };
+
+    struct ClientBoundActionsRequest {
+        std::string binding;
+    };
+
+    struct ClientBoundActionsResponse {
+        std::vector<std::string> actions;
+    };
+
+    struct WidgetStylesSetRequest {
+        std::vector<WidgetStyle> styles;
+    };
+
+    struct WidgetThemeGetRequest {
+        bool overlay{};
+    };
+
+    struct WidgetThemeGetResponse {
+        std::string theme;
+    };
+
+    struct BookDraftReadRequest {
+        uint64_t token{};
+    };
+
+    struct BookDraftReadResponse {
+        std::vector<std::string> pages;
+        std::string title;
+    };
+
+    struct BookSignRequest {
+        uint64_t token{};
+        std::string title;
+    };
+
+    struct FormFieldOptionsRequest {
+        uint64_t token{};
+        uint32_t field{};
+    };
+
+    struct FormFieldOptionsResponse {
+        std::vector<std::string> choices;
+        bool visible{};
+        bool disabled{};
+        std::string placeholder;
+    };
+
+    struct ActorVariablesSetRequest {
+        uint64_t actor{};
+        uint32_t ticks{};
+        std::vector<MolangNumeric> variables;
+    };
+
+    struct ActorVariablesGetRequest {
+        uint64_t actor{};
+    };
+
+    struct ActorVariablesGetResponse {
+        std::vector<MolangNumeric> variables;
+    };
+
+    struct ActorClipStopRequest {
+        uint64_t actor{};
+        std::string animation;
+        std::string controller;
+    };
+
+    struct ActorClipStopResponse {
+        uint32_t removed{};
+    };
+
+    struct AudioVoiceInspectRequest {
+        uint64_t id{};
+    };
+
+    struct AudioVoiceInspectResponse {
+        double seconds{};
+        double duration{};
+        float volume{};
+        float pitch{};
+        bool paused{};
+        bool looping{};
+        bool positional{};
+        double x{};
+        double y{};
+        double z{};
+        float range{};
+        bool fading{};
+    };
+
+    struct AudioListenerGetResponse {
+        double x{};
+        double y{};
+        double z{};
+        float yaw{};
+    };
+
+    struct RecipeInventoryMatchRequest {
+        int32_t index{};
+        uint32_t cell{};
+    };
+
+    struct RecipeInventoryMatchResponse {
+        std::vector<int32_t> slots;
+    };
+
+    struct UpdateStatusGetResponse {
+        bool supported{};
+        std::string build;
+        int32_t number{};
+        uint32_t state{};
+        float progress{};
+        std::string latest;
+        bool manual{};
+        bool pending{};
+    };
+
+    struct UpdateChoicesGetResponse {
+        std::vector<UpdateChoice> choices;
+    };
+
+    struct GpuFrameTraceRequest {
+        uint64_t after{};
+        uint32_t limit{};
+    };
+
+    struct GpuFrameTraceResponse {
+        std::vector<GpuFrameSample> samples;
+    };
+
+    struct SceneStateGetResponse {
+        uint64_t serial{};
+        bool local{};
+        bool replay{};
+        bool initialized{};
+        bool paused{};
+        bool connected{};
+    };
+
+    struct RuntimeAssetsPatchRequest {
+        std::vector<RuntimeAsset> writes;
+        std::vector<std::string> removes;
+    };
+
+    struct RuntimeAssetReadRequest {
+        std::string path;
+        uint32_t offset{};
+        uint32_t limit{};
+    };
+
+    struct RuntimeAssetReadResponse {
+        uint32_t total{};
+        std::vector<uint8_t> data;
+    };
+
+    struct WorldClockGetResponse {
+        bool timeKnown{};
+        int64_t day{};
+        int32_t dayTicks{};
+        bool totalKnown{};
+        double ticks{};
+        bool transitioning{};
+        bool flat{};
+        bool hardcore{};
+        float rain{};
+        float thunder{};
+    };
+
+    struct ClientMapInfo {
+        int64_t id{};
+        int32_t width{};
+        int32_t height{};
+        uint64_t revision{};
+        bool locked{};
+    };
+
+    struct ClientEventRecord {
+        uint64_t sequence{};
+        uint32_t eventId{};
+        uint32_t bytes{};
+        uint64_t timeUs{};
+    };
+
+    struct ClientAlternatesGetRequest {
+        std::string action;
+    };
+
+    struct ClientAlternatesGetResponse {
+        std::vector<std::string> bindings;
+    };
+
+    struct ClientAlternatesSetRequest {
+        std::string action;
+        std::vector<std::string> bindings;
+    };
+
+    struct ClientMapListResponse {
+        std::vector<ClientMapInfo> maps;
+    };
+
+    struct ClientMapRegionRequest {
+        int64_t id{};
+        int32_t x{};
+        int32_t y{};
+        int32_t width{};
+        int32_t height{};
+    };
+
+    struct ClientMapRegionResponse {
+        uint64_t revision{};
+        std::vector<uint32_t> pixels;
+    };
+
+    struct ActorWatchSetRequest {
+        uint64_t actor{};
+        std::vector<std::string> names;
+    };
+
+    struct ActorWatchGetResponse {
+        uint64_t actor{};
+        uint64_t sequence{};
+        std::vector<MolangNumeric> variables;
+    };
+
+    struct MixerMonitorReadRequest {
+        uint32_t frames{};
+    };
+
+    struct MixerMonitorReadResponse {
+        int32_t rate{};
+        uint64_t sequence{};
+        std::vector<float> stereo;
+    };
+
+    struct ClientEventTraceRequest {
+        uint64_t after{};
+        uint32_t limit{};
+    };
+
+    struct ClientEventTraceResponse {
+        std::vector<ClientEventRecord> entries;
+    };
+
+    struct FormFocusRequest {
+        uint64_t token{};
+        int32_t field{};
+    };
+
+    struct FormFieldTextRequest {
+        uint64_t token{};
+        uint32_t field{};
+    };
+
+    struct FormFieldTextResponse {
+        std::string text;
+    };
+
+    struct BookDraftReplaceRequest {
+        uint64_t token{};
+        std::vector<std::string> pages;
+    };
+
+    struct ClientPackExportRequest {
+        std::string name;
+    };
+
+    struct ClientPackExportResponse {
+        std::vector<uint8_t> data;
     };
 
     struct TimerSpec {

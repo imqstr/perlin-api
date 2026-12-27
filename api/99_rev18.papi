@@ -1,0 +1,44 @@
+struct TouchPlacement @since(18) { name: string; x: f32; y: f32; scale: f32 = 1; hidden: bool; }
+struct InventoryReceipt @since(18) { sequence: u64; transaction: i32; window: i32; accepted: bool; status: i32; }
+struct RecipeChoice @since(18) { name: string; tag: string; meta: i32; count: i32; }
+struct RecipeCell @since(18) { choices: list<RecipeChoice>; }
+struct RecipeDetail @since(18) { id: string; kind: string; width: u32; height: u32; cells: list<RecipeCell>; }
+struct FormValue @since(18) { kind: u32; low: f64; high: f64; step: f64; number: f64; index: i32; enabled: bool; }
+struct FrameRecord @since(18) { sequence: u64; frameMs: f64; measured: bool; exclusiveMs: list<f64>; }
+struct ClientTrace @since(18) { stages: list<string>; frames: list<FrameRecord>; }
+struct BenchmarkState @since(18) { phase: u32; elapsed: f64; frames: u64; fps: f64; low1: f64; low01: f64; p95: f64; p99: f64; worst: f64; }
+struct InstalledPack @since(18) { name: string; active: bool; }
+struct ActorClip @since(18) { animation: string; controller: string; nextState: string; blendOut: f32; }
+struct AudioChannelInfo @since(18) { name: string; volume: f32; }
+struct LocalWorldInfo @since(18) { running: bool; starting: bool; message: string; progress: f32; pauseLease: bool; }
+op TouchLayoutGet = 0x9500 @since(18) @hosts(client) @category(input) -> (entries: list<TouchPlacement>);
+op TouchLayoutSet = 0x9501 @since(18) @hosts(client) @permission(Control) @category(input) (entries: list<TouchPlacement>) @doc("Replace layout atomically. Empty restores defaults");
+op InventoryReceipts = 0x9502 @since(18) @hosts(client) @category(inventory) (after: u64) -> (entries: list<InventoryReceipt>) @doc("Up to 128 recent wire acknowledgements in this session");
+op RecipeInspect = 0x9503 @since(18) @hosts(client) @category(inventory) (index: i32) -> RecipeDetail @doc("Native recipe index from ClientRecipes");
+op FormValues = 0x9504 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64) -> (entries: list<FormValue>);
+op FormEditField = 0x9505 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32, text: string, number: f64, index: i32, enabled: bool);
+op FormSubmit = 0x9506 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64);
+op FormPress = 0x9507 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32);
+op BookEditState = 0x9508 @since(18) @hosts(client) @permission(Control) @category(ui) -> (token: u64, page: u32, count: u32, limit: u32);
+op BookPageSet = 0x9509 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, page: u32, text: string) @doc("Set or append one page in the visible editor. Saving is separate");
+op BookSave = 0x950A @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64);
+op BookStep = 0x950B @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, direction: i32);
+op FrameTraceRead = 0x950C @since(18) @hosts(client) @category(core) (after: u64, limit: u32) -> ClientTrace @doc("Last 256 completed frames with exclusive stage timings when available");
+op BenchmarkStart = 0x950D @since(18) @hosts(client) @permission(Control) @category(core) (scene: string, seconds: u32, warmup: u32, seed: u64, distance: u32, actors: u32);
+op BenchmarkGet = 0x950E @since(18) @hosts(client) @category(core) -> BenchmarkState;
+op LocalWorldStatus = 0x950F @since(18) @hosts(client) @category(world) -> LocalWorldInfo;
+op LocalWorldPause = 0x9510 @since(18) @hosts(client) @permission(Control) @category(world) (ticks: u32) @doc("Lease a pause for up to 200 ticks. Zero releases the lease");
+op LocalWorldCommand = 0x9511 @since(18) @hosts(client) @permission(Control) @category(world) (command: string) @doc("Run through the connected local player with normal server permissions");
+op InstalledPacks = 0x9512 @since(18) @hosts(client) @permission(Files) @category(resources) -> (packs: list<InstalledPack>);
+op PackStackSet = 0x9513 @since(18) @hosts(client) @permission(Files, Control) @category(resources) (names: list<string>);
+op ActorClips = 0x9514 @since(18) @hosts(client) @category(actors) (actor: u64) -> (clips: list<ActorClip>);
+op ActorClipPlay = 0x9515 @since(18) @hosts(client) @permission(Control) @category(actors) (actor: u64, clip: ActorClip, stopExpression: string);
+op AudioDeviceGet = 0x9516 @since(18) @hosts(client) @category(audio) -> (open: bool, sampleRate: i32, active: u64, channels: list<AudioChannelInfo>);
+op AudioPlaying = 0x9517 @since(18) @hosts(client) @category(audio) (name: string) -> (playing: bool);
+op AudioVoiceFade = 0x9518 @since(18) @hosts(client) @category(audio) (id: u64, seconds: f32, target: f32) @doc("Fade one voice owned by the calling plugin");
+op AudioVoicePause = 0x9519 @since(18) @hosts(client) @category(audio) (id: u64, paused: bool) @doc("Pause or resume one voice owned by the calling plugin");
+struct SceneWidget @since(18) { parent: i32; kind: i32; id: string; group: string; x: f32; y: f32; width: f32; height: f32; }
+struct MolangNumeric @since(18) { name: string; value: f64; }
+op WidgetTreeGet = 0x951A @since(18) @hosts(client) @permission(Control) @category(ui) (overlay: bool, offset: u32, limit: u32) -> (total: u32, nodes: list<SceneWidget>) @doc("Page the rendered scene hierarchy without reading text inputs. Parent is an absolute index or -1.");
+op MolangEvaluate = 0x951B @since(18) @hosts(client) @permission(Control) @category(actors) (source: string, seed: u64, inputs: list<MolangNumeric>, outputs: list<string>) -> (value: f64, variables: list<MolangNumeric>) @doc("Evaluate a numeric expression in a fresh scope and return named variable values.");
+op GpuLayerOrder = 0x951C @since(18) @hosts(client) @permission(Gpu) @category(gpu) (layers: list<string>, firstZ: i32) @doc("Atomically reorder up to 16 of the caller's layers in a single render stage.");

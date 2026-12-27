@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 16,
+ "version": 21,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 16,
-    "text": "16"
+    "value": 21,
+    "text": "21"
    },
    "tags": [
     {
@@ -26189,6 +26189,4505 @@
    ]
   },
   {
+   "name": "ClientSessionInfo",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "java",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "protocol",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "brand",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "inGame",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "replay",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "watchedActor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hiddenHud",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "offhand",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "authoritativeBreaking",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "borderActive",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "minX",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "minZ",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxX",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxZ",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "packsTotal",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "packsDone",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "bytesDone",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "bytesTotal",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientWaypoint",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "visible",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hasPosition",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "dimension",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hasColor",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "color",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hasActor",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "actorId",
+     "type": "i64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientContainer",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "open",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "workbench",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "chest",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "horse",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "virtualContainer",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "busy",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "needsStandstill",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "customName",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "furnaceKind",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "cook",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "burn",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "horseEntity",
+     "type": "i64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "craft",
+     "type": {
+      "generic": "list",
+      "args": [
+       "Item"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "output",
+     "type": "Item",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "work",
+     "type": {
+      "generic": "list",
+      "args": [
+       "Item"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "horseItems",
+     "type": {
+      "generic": "list",
+      "args": [
+       "Item"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "chestItems",
+     "type": {
+      "generic": "list",
+      "args": [
+       "Item"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientRecipe",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "index",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "craftable",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "output",
+     "type": "Item",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientCreativeEntry",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "entryId",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "group",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "item",
+     "type": "Item",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBinding",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "action",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "primary",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "gamepad",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "down",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientEmote",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "key",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "ticks",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientSubpack",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "folder",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "memoryTier",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPackField",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "key",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "kind",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "low",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "high",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "step",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "names",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "labels",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "number",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "selected",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPackOptions",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "chosen",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "variants",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientSubpack"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "fields",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientPackField"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientWaypointsResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientWaypoint"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientCommandResultResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "received",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "success",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "output",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientMapReadRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "i64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientMapReadResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "width",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "locked",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "revision",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pixels",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientMapRequestRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "i64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientChunkStatusRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "x",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientChunkStatusResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "settled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "idle",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientHeldStateRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "enchantment",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientHeldStateResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "cooldown",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "charged",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "level",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "usingOffhand",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "attackingOffhand",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientRecipesRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "side",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientRecipesResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientRecipe"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientCreativeListRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "offset",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientCreativeListResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "version",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "total",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientCreativeEntry"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientFillRecipeRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "index",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientHotbarKeyRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "slot",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hotbar",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientSwapOffhandRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "slot",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientSpreadRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "slots",
+     "type": {
+      "generic": "list",
+      "args": [
+       "i32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "right",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientDropSlotRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "slot",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "whole",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientDropCursorRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "whole",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientCreativeCloneRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "slot",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientCreativeTakeRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entryId",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "mode",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPickBlockRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "x",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPickEntityRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientSignWriteRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "x",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "front",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBindingsResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientBinding"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBindRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "action",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "gamepad",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "binding",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientEmotesResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "available",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientEmote"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "slots",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientEmotePlayRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "key",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientEmoteAssignRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "page",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "slot",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "key",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientAnimationGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "bedrockDefault",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "javaFirst",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "javaThird",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPackOptionsGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "packs",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientPackOptions"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientSubpackSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "pack",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "folder",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPackFieldSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "pack",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "key",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "number",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "selected",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPackResetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "pack",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientFormRow",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "selectable",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientFormElement",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "kind",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "visible",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "options",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientFormState",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "id",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "kind",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "ddui",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "content",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "canClose",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "rows",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientFormRow"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "elements",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientFormElement"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBookState",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "author",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "page",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pages",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientFormChooseRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "row",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "TouchPlacement",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "scale",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "hidden",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "InventoryReceipt",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "sequence",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "transaction",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "window",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "accepted",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "status",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RecipeChoice",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "tag",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "meta",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "count",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RecipeCell",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "choices",
+     "type": {
+      "generic": "list",
+      "args": [
+       "RecipeChoice"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RecipeDetail",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "kind",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "cells",
+     "type": {
+      "generic": "list",
+      "args": [
+       "RecipeCell"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormValue",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "kind",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "low",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "high",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "step",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "number",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "index",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FrameRecord",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "sequence",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "frameMs",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "measured",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "exclusiveMs",
+     "type": {
+      "generic": "list",
+      "args": [
+       "f64"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientTrace",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "stages",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "frames",
+     "type": {
+      "generic": "list",
+      "args": [
+       "FrameRecord"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BenchmarkState",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "phase",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "elapsed",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "frames",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "fps",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "low1",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "low01",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "p95",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "p99",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "worst",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "InstalledPack",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "active",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorClip",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "animation",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "controller",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "nextState",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "blendOut",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioChannelInfo",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "volume",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalWorldInfo",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "running",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "starting",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "progress",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pauseLease",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "TouchLayoutGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "TouchPlacement"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "TouchLayoutSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "TouchPlacement"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "InventoryReceiptsRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "after",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "InventoryReceiptsResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "InventoryReceipt"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RecipeInspectRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "index",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormValuesRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormValuesResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "FormValue"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormEditFieldRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "field",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "number",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "index",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormSubmitRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormPressRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "field",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BookEditStateResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "page",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "count",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BookPageSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "page",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BookSaveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BookStepRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "direction",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FrameTraceReadRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "after",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BenchmarkStartRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "scene",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "seconds",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "warmup",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "seed",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "distance",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "actors",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalWorldPauseRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "ticks",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalWorldCommandRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "command",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "InstalledPacksResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "packs",
+     "type": {
+      "generic": "list",
+      "args": [
+       "InstalledPack"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "PackStackSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "names",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorClipsRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorClipsResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "clips",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ActorClip"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorClipPlayRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "clip",
+     "type": "ActorClip",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "stopExpression",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioDeviceGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "open",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sampleRate",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "active",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "channels",
+     "type": {
+      "generic": "list",
+      "args": [
+       "AudioChannelInfo"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioPlayingRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioPlayingResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "playing",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceFadeRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "seconds",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "target",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoicePauseRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "paused",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "SceneWidget",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "parent",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "kind",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "group",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "MolangNumeric",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "value",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WidgetTreeGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "overlay",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "offset",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WidgetTreeGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "total",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "nodes",
+     "type": {
+      "generic": "list",
+      "args": [
+       "SceneWidget"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "MolangEvaluateRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "source",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "seed",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "inputs",
+     "type": {
+      "generic": "list",
+      "args": [
+       "MolangNumeric"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "outputs",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "MolangEvaluateResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "value",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "variables",
+     "type": {
+      "generic": "list",
+      "args": [
+       "MolangNumeric"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuLayerOrderRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "layers",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "firstZ",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BenchmarkPreset",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      19
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "distance",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "actors",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GameRuntimeGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "phase",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "androidSdk",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "gameMode",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "stateReported",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "batterySaver",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "thermal",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FramePolicyGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "configured",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "effective",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "vsync",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "refreshHz",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "batteryLimit",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BenchmarkPresetsResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "BenchmarkPreset"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "supported",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuLayerVisibilityRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "layers",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "visible",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuHiddenLayersResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "layers",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuLayerMoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "layer",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "stage",
+     "type": "GpuStage",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "PackStackGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "names",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WidgetStyle",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "theme",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hidden",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "dx",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "dy",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "fontSize",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "align",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "UpdateChoice",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuFrameSample",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "sequence",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "frameMs",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "gpuMs",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBindManyRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "binding",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "actions",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBoundActionsRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "binding",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBoundActionsResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actions",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WidgetStylesSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "styles",
+     "type": {
+      "generic": "list",
+      "args": [
+       "WidgetStyle"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WidgetThemeGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "overlay",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WidgetThemeGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "theme",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BookDraftReadRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BookDraftReadResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "pages",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BookSignRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormFieldOptionsRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "field",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormFieldOptionsResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "choices",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "visible",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorVariablesSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "ticks",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "variables",
+     "type": {
+      "generic": "list",
+      "args": [
+       "MolangNumeric"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorVariablesGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorVariablesGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "variables",
+     "type": {
+      "generic": "list",
+      "args": [
+       "MolangNumeric"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorClipStopRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "animation",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "controller",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorClipStopResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "removed",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceInspectRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceInspectResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "seconds",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "duration",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "volume",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pitch",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "paused",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "looping",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "positional",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "range",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "fading",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioListenerGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "yaw",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RecipeInventoryMatchRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "index",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "cell",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RecipeInventoryMatchResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "slots",
+     "type": {
+      "generic": "list",
+      "args": [
+       "i32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "UpdateStatusGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "supported",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "build",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "number",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "state",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "progress",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "latest",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "manual",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pending",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "UpdateChoicesGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "choices",
+     "type": {
+      "generic": "list",
+      "args": [
+       "UpdateChoice"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuFrameTraceRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "after",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuFrameTraceResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "samples",
+     "type": {
+      "generic": "list",
+      "args": [
+       "GpuFrameSample"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "SceneStateGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "serial",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "local",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "replay",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "initialized",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "paused",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "connected",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetsPatchRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "writes",
+     "type": {
+      "generic": "list",
+      "args": [
+       "RuntimeAsset"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "removes",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetReadRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "path",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "offset",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetReadResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "total",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "data",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WorldClockGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "timeKnown",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "day",
+     "type": "i64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "dayTicks",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "totalKnown",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "ticks",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "transitioning",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "flat",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hardcore",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "rain",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "thunder",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientMapInfo",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "i64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "revision",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "locked",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientEventRecord",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "sequence",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "eventId",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "bytes",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "timeUs",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientAlternatesGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "action",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientAlternatesGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "bindings",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientAlternatesSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "action",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "bindings",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientMapListResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "maps",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientMapInfo"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientMapRegionRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "i64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientMapRegionResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "revision",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pixels",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorWatchSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "names",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorWatchGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sequence",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "variables",
+     "type": {
+      "generic": "list",
+      "args": [
+       "MolangNumeric"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "MixerMonitorReadRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "frames",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "MixerMonitorReadResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "rate",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sequence",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "stereo",
+     "type": {
+      "generic": "list",
+      "args": [
+       "f32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientEventTraceRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "after",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientEventTraceResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ClientEventRecord"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormFocusRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "field",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormFieldTextRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "field",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "FormFieldTextResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BookDraftReplaceRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "token",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pages",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPackExportRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientPackExportResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "data",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
    "name": "TimerSpec",
    "synthetic": false,
    "tags": [
@@ -38861,6 +43360,3958 @@
      "name": "doc",
      "args": [
       "Register the fourth world during startup. Layers stack from Y -64, up to 384 blocks, followed by air. One namespaced dimension per save"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientSessionGet",
+   "id": 37888,
+   "request": null,
+   "response": "ClientSessionInfo",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Active protocol, server, gameplay, world border and pack download status"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientWaypoints",
+   "id": 37889,
+   "request": null,
+   "response": "ClientWaypointsResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientCommandResult",
+   "id": 37890,
+   "request": null,
+   "response": "ClientCommandResultResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientMapRead",
+   "id": 37891,
+   "request": "ClientMapReadRequest",
+   "response": "ClientMapReadResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Map item pixels in client storage order"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientMapRequest",
+   "id": 37892,
+   "request": "ClientMapRequestRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Request missing Bedrock map data"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientChunkStatus",
+   "id": 37893,
+   "request": "ClientChunkStatusRequest",
+   "response": "ClientChunkStatusResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Chunk coordinates and global chunk work status"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientHeldState",
+   "id": 37894,
+   "request": "ClientHeldStateRequest",
+   "response": "ClientHeldStateResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "player"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientContainerGet",
+   "id": 37895,
+   "request": null,
+   "response": "ClientContainer",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Craft slots start at 41, output 45, workbench 47, horse 56, chest 73"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientRecipes",
+   "id": 37896,
+   "request": "ClientRecipesRequest",
+   "response": "ClientRecipesResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Crafting side 2 or 3"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientCreativeList",
+   "id": 37897,
+   "request": "ClientCreativeListRequest",
+   "response": "ClientCreativeListResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Page size 1 to 256"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientFillRecipe",
+   "id": 37898,
+   "request": "ClientFillRecipeRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientHotbarKey",
+   "id": 37899,
+   "request": "ClientHotbarKeyRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientSwapOffhand",
+   "id": 37900,
+   "request": "ClientSwapOffhandRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Uses native inventory actions. Slot -1 on SwapOffhand means the selected item"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientSpread",
+   "id": 37901,
+   "request": "ClientSpreadRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientDropSlot",
+   "id": 37902,
+   "request": "ClientDropSlotRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientDropCursor",
+   "id": 37903,
+   "request": "ClientDropCursorRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientOpenMount",
+   "id": 37904,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientCreativeClone",
+   "id": 37905,
+   "request": "ClientCreativeCloneRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientCreativeTake",
+   "id": 37906,
+   "request": "ClientCreativeTakeRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientReleaseItem",
+   "id": 37907,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "action"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientLeaveVehicle",
+   "id": 37908,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "action"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientStopSleeping",
+   "id": 37909,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "action"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientPickBlock",
+   "id": 37910,
+   "request": "ClientPickBlockRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "action"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientPickEntity",
+   "id": 37911,
+   "request": "ClientPickEntityRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "action"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientOpenHeldBook",
+   "id": 37912,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "action"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientSignWrite",
+   "id": 37913,
+   "request": "ClientSignWriteRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "action"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientBindings",
+   "id": 37914,
+   "request": null,
+   "response": "ClientBindingsResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "input"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientBind",
+   "id": 37915,
+   "request": "ClientBindRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Persist a native binding. Empty clears the selected device slot"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientEmotes",
+   "id": 37916,
+   "request": null,
+   "response": "ClientEmotesResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "player"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientEmotePlay",
+   "id": 37917,
+   "request": "ClientEmotePlayRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "player"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Start a catalog emote when supported"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientEmoteAssign",
+   "id": 37918,
+   "request": "ClientEmoteAssignRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "player"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Zero based wheel and slot. Empty clears the slot"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientAnimationGet",
+   "id": 37919,
+   "request": null,
+   "response": "ClientAnimationGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientPackOptionsGet",
+   "id": 37920,
+   "request": null,
+   "response": "ClientPackOptionsGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "options"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Active pack manifest options and selected subpacks"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientSubpackSet",
+   "id": 37921,
+   "request": "ClientSubpackSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "options"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Select a declared subpack by folder"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientPackFieldSet",
+   "id": 37922,
+   "request": "ClientPackFieldSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "options"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Write the field matching the manifest kind"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientPackReset",
+   "id": 37923,
+   "request": "ClientPackResetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "options"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Restore the selected pack defaults"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientFormGet",
+   "id": 37924,
+   "request": null,
+   "response": "ClientFormState",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Inspect the active server form without reading typed input. Kind 0 simple, 1 modal, 2 custom."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientFormChoose",
+   "id": 37925,
+   "request": "ClientFormChooseRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Queue a selectable simple or modal row. Minus one closes a dismissible form. DDUI is read only."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientBookGet",
+   "id": 37926,
+   "request": null,
+   "response": "ClientBookState",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      17
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read the displayed published book. Editable drafts are unavailable."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TouchLayoutGet",
+   "id": 38144,
+   "request": null,
+   "response": "TouchLayoutGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "input"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TouchLayoutSet",
+   "id": 38145,
+   "request": "TouchLayoutSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace layout atomically. Empty restores defaults"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "InventoryReceipts",
+   "id": 38146,
+   "request": "InventoryReceiptsRequest",
+   "response": "InventoryReceiptsResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Up to 128 recent wire acknowledgements in this session"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RecipeInspect",
+   "id": 38147,
+   "request": "RecipeInspectRequest",
+   "response": "RecipeDetail",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Native recipe index from ClientRecipes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FormValues",
+   "id": 38148,
+   "request": "FormValuesRequest",
+   "response": "FormValuesResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FormEditField",
+   "id": 38149,
+   "request": "FormEditFieldRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FormSubmit",
+   "id": 38150,
+   "request": "FormSubmitRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FormPress",
+   "id": 38151,
+   "request": "FormPressRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BookEditState",
+   "id": 38152,
+   "request": null,
+   "response": "BookEditStateResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BookPageSet",
+   "id": 38153,
+   "request": "BookPageSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set or append one page in the visible editor. Saving is separate"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BookSave",
+   "id": 38154,
+   "request": "BookSaveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BookStep",
+   "id": 38155,
+   "request": "BookStepRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FrameTraceRead",
+   "id": 38156,
+   "request": "FrameTraceReadRequest",
+   "response": "ClientTrace",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Last 256 completed frames with exclusive stage timings when available"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BenchmarkStart",
+   "id": 38157,
+   "request": "BenchmarkStartRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BenchmarkGet",
+   "id": 38158,
+   "request": null,
+   "response": "BenchmarkState",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalWorldStatus",
+   "id": 38159,
+   "request": null,
+   "response": "LocalWorldInfo",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalWorldPause",
+   "id": 38160,
+   "request": "LocalWorldPauseRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Lease a pause for up to 200 ticks. Zero releases the lease"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalWorldCommand",
+   "id": 38161,
+   "request": "LocalWorldCommandRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Run through the connected local player with normal server permissions"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "InstalledPacks",
+   "id": 38162,
+   "request": null,
+   "response": "InstalledPacksResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PackStackSet",
+   "id": 38163,
+   "request": "PackStackSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files",
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files",
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorClips",
+   "id": 38164,
+   "request": "ActorClipsRequest",
+   "response": "ActorClipsResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorClipPlay",
+   "id": 38165,
+   "request": "ActorClipPlayRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioDeviceGet",
+   "id": 38166,
+   "request": null,
+   "response": "AudioDeviceGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioPlaying",
+   "id": 38167,
+   "request": "AudioPlayingRequest",
+   "response": "AudioPlayingResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceFade",
+   "id": 38168,
+   "request": "AudioVoiceFadeRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Fade one voice owned by the calling plugin"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioVoicePause",
+   "id": 38169,
+   "request": "AudioVoicePauseRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pause or resume one voice owned by the calling plugin"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "WidgetTreeGet",
+   "id": 38170,
+   "request": "WidgetTreeGetRequest",
+   "response": "WidgetTreeGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Page the rendered scene hierarchy without reading text inputs. Parent is an absolute index or -1."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MolangEvaluate",
+   "id": 38171,
+   "request": "MolangEvaluateRequest",
+   "response": "MolangEvaluateResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Evaluate a numeric expression in a fresh scope and return named variable values."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GpuLayerOrder",
+   "id": 38172,
+   "request": "GpuLayerOrderRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      18
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Atomically reorder up to 16 of the caller's layers in a single render stage."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GameRuntimeGet",
+   "id": 38400,
+   "request": null,
+   "response": "GameRuntimeGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      19
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FramePolicyGet",
+   "id": 38401,
+   "request": null,
+   "response": "FramePolicyGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      19
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BenchmarkPresets",
+   "id": 38402,
+   "request": null,
+   "response": "BenchmarkPresetsResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      19
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GpuLayerVisibility",
+   "id": 38403,
+   "request": "GpuLayerVisibilityRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      19
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gpu"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GpuHiddenLayers",
+   "id": 38404,
+   "request": null,
+   "response": "GpuHiddenLayersResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      19
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gpu"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GpuLayerMove",
+   "id": 38405,
+   "request": "GpuLayerMoveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      19
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gpu"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PackStackGet",
+   "id": 38406,
+   "request": null,
+   "response": "PackStackGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      19
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientBindMany",
+   "id": 38656,
+   "request": "ClientBindManyRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "input"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientBoundActions",
+   "id": 38657,
+   "request": "ClientBoundActionsRequest",
+   "response": "ClientBoundActionsResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "input"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "WidgetStylesSet",
+   "id": 38658,
+   "request": "WidgetStylesSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "WidgetThemeGet",
+   "id": 38659,
+   "request": "WidgetThemeGetRequest",
+   "response": "WidgetThemeGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BookDraftRead",
+   "id": 38660,
+   "request": "BookDraftReadRequest",
+   "response": "BookDraftReadResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BookSign",
+   "id": 38661,
+   "request": "BookSignRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FormFieldOptions",
+   "id": 38662,
+   "request": "FormFieldOptionsRequest",
+   "response": "FormFieldOptionsResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorVariablesSet",
+   "id": 38663,
+   "request": "ActorVariablesSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorVariablesGet",
+   "id": 38664,
+   "request": "ActorVariablesGetRequest",
+   "response": "ActorVariablesGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorClipStop",
+   "id": 38665,
+   "request": "ActorClipStopRequest",
+   "response": "ActorClipStopResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceInspect",
+   "id": 38666,
+   "request": "AudioVoiceInspectRequest",
+   "response": "AudioVoiceInspectResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioListenerGet",
+   "id": 38667,
+   "request": null,
+   "response": "AudioListenerGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RecipeInventoryMatch",
+   "id": 38668,
+   "request": "RecipeInventoryMatchRequest",
+   "response": "RecipeInventoryMatchResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "inventory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "UpdateStatusGet",
+   "id": 38669,
+   "request": null,
+   "response": "UpdateStatusGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "UpdateChoicesGet",
+   "id": 38670,
+   "request": null,
+   "response": "UpdateChoicesGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GpuFrameTrace",
+   "id": 38671,
+   "request": "GpuFrameTraceRequest",
+   "response": "GpuFrameTraceResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SceneStateGet",
+   "id": 38672,
+   "request": null,
+   "response": "SceneStateGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetsPatch",
+   "id": 38673,
+   "request": "RuntimeAssetsPatchRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetRead",
+   "id": 38674,
+   "request": "RuntimeAssetReadRequest",
+   "response": "RuntimeAssetReadResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "WorldClockGet",
+   "id": 38675,
+   "request": null,
+   "response": "WorldClockGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      20
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientAlternatesGet",
+   "id": 38912,
+   "request": "ClientAlternatesGetRequest",
+   "response": "ClientAlternatesGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "input"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientAlternatesSet",
+   "id": 38913,
+   "request": "ClientAlternatesSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "input"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientMapList",
+   "id": 38914,
+   "request": null,
+   "response": "ClientMapListResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientMapRegion",
+   "id": 38915,
+   "request": "ClientMapRegionRequest",
+   "response": "ClientMapRegionResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorWatchSet",
+   "id": 38916,
+   "request": "ActorWatchSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorWatchGet",
+   "id": 38917,
+   "request": null,
+   "response": "ActorWatchGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MixerMonitorRead",
+   "id": 38918,
+   "request": "MixerMonitorReadRequest",
+   "response": "MixerMonitorReadResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientEventTrace",
+   "id": 38919,
+   "request": "ClientEventTraceRequest",
+   "response": "ClientEventTraceResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FormFocus",
+   "id": 38920,
+   "request": "FormFocusRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FormFieldText",
+   "id": 38921,
+   "request": "FormFieldTextRequest",
+   "response": "FormFieldTextResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BookDraftReplace",
+   "id": 38922,
+   "request": "BookDraftReplaceRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientPackExport",
+   "id": 38923,
+   "request": "ClientPackExportRequest",
+   "response": "ClientPackExportResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      21
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
      ]
     }
    ]

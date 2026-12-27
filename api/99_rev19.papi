@@ -1,0 +1,8 @@
+struct BenchmarkPreset @since(19) { name: string; distance: i32; actors: i32; }
+op GameRuntimeGet = 0x9600 @since(19) @hosts(client) @category(core) -> (phase: u32, androidSdk: u32, gameMode: u32, stateReported: bool, batterySaver: bool, thermal: i32);
+op FramePolicyGet = 0x9601 @since(19) @hosts(client) @category(render) -> (configured: i32, effective: i32, vsync: bool, refreshHz: f64, batteryLimit: bool);
+op BenchmarkPresets = 0x9602 @since(19) @hosts(client) @category(core) -> (entries: list<BenchmarkPreset>, supported: bool);
+op GpuLayerVisibility = 0x9603 @since(19) @hosts(client) @permission(Gpu) @category(gpu) (layers: list<string>, visible: bool);
+op GpuHiddenLayers = 0x9604 @since(19) @hosts(client) @permission(Gpu) @category(gpu) -> (layers: list<string>);
+op GpuLayerMove = 0x9605 @since(19) @hosts(client) @permission(Gpu) @category(gpu) (layer: string, stage: GpuStage, z: i32);
+op PackStackGet = 0x9606 @since(19) @hosts(client) @permission(Files) @category(resources) -> (names: list<string>);
