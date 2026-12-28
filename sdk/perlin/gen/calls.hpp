@@ -485,6 +485,9 @@ namespace perlin::api {
     inline ::perlin::Result<void> discord_presence_set(const ::perlin::abi::DiscordPresenceData& request) {
         return ::perlin::call<::perlin::abi::Op::DiscordPresenceSet>(request);
     }
+    inline ::perlin::Result<void> glint_override(const ::perlin::abi::GlintOverrideData& request) {
+        return ::perlin::call<::perlin::abi::Op::GlintOverride>(request);
+    }
     inline ::perlin::Result<void> socket_open(const ::perlin::abi::SocketOpenRequest& request) {
         return ::perlin::call<::perlin::abi::Op::SocketOpen>(request);
     }

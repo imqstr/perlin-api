@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v23)
+# Perlin mod API reference (schema v24)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -187,6 +187,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x10B8 | HudElementTransform | `perlin_hud_element_transform` | [HudTransform](#hudtransform) | - | client | - | Per-element HUD transform: visibility, offset, scale and alpha for vanilla HUD elements and HotbarSelection. Cleared when the plugin unloads. `@since(14)` `@category(ui)` |
 | 0x10B9 | HotbarSelectionOverride | `perlin_hotbar_selection_override` | [HotbarSelectionData](#hotbarselectiondata) | - | client | - | Smooth hotbar selection frame override: continuous slot position, offset, scale and alpha. Replaces the vanilla selection highlight while active. `@since(14)` `@category(render)` |
 | 0x10BA | DiscordPresenceSet | `perlin_discord_presence_set` | [DiscordPresenceData](#discordpresencedata) | - | client | - | Custom Discord Rich Presence override via the host IPC client. Clears when disabled or expired. `@since(15)` `@category(ui)` |
+| 0x10BB | GlintOverride | `perlin_glint_override` | [GlintOverrideData](#glintoverridedata) | - | client | Control | Override item and armor enchantment glint tint, opacity, scroll speed, UV scale, and optional custom texture. Released when ticks is 0, expired, or on plugin unload. `@since(24)` `@category(render)` |
 | 0x1100 | SocketOpen | `perlin_socket_open` | [SocketOpenRequest](#socketopenrequest) | - | client, server | Sockets | the result arrives as the SocketOpen or SocketClose event with the same id `@category(network)` |
 | 0x1101 | SocketSend | `perlin_socket_send` | [SocketSendRequest](#socketsendrequest) | - | client, server | Sockets | `@category(network)` `@hot` |
 | 0x1102 | SocketClose | `perlin_socket_close` | [SocketCloseRequest](#socketcloserequest) | - | client, server | Sockets | `@category(network)` |
@@ -3160,6 +3161,20 @@ Full-screen colour adjustments applied after the world and before the hud
 | button2Label | `string` |  | Label for the second Discord RPC button (max 32 chars) |
 | button2Url | `string` |  | URL for the second Discord RPC button (http:// or https://) |
 | ticks | `i32` | 2 | Ticks before the override expires; refresh each frame to hold it |
+
+### GlintOverrideData
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| enabled | `bool` | false |  |
+| color | `u32` | 0 | 0xAARRGGBB glint tint; 0 uses default texture color |
+| opacity | `f32` | 1.0 | Glint opacity multiplier, 0.0..1.0 |
+| speed | `f32` | 1.0 | UV scroll speed multiplier, 0.0..10.0 |
+| scale | `f32` | 1.0 | UV tiling scale multiplier, 0.1..10.0 |
+| applyItems | `bool` | true | Apply override to item enchantment glints |
+| applyArmor | `bool` | true | Apply override to armor enchantment glints |
+| texture | `string` |  | Optional resource-pack texture path for custom glint pattern; empty uses default glint |
+| ticks | `i32` | 0 | Ticks before the override expires (1..200); 0 clears/releases immediately. Also released on plugin unload |
 
 ### ApiInfoResponse
 
