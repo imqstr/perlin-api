@@ -12,11 +12,37 @@
   "author": "You",
   "website": "https://example.com",
   "target": ["client"],
-  "permissions": ["network", "files", "packets", "control", "native", "sockets", "microphone", "clipboard", "window", "gpu"]
+  "permissions": ["network", "files", "packets", "control", "native", "sockets", "microphone", "clipboard", "window", "gpu"],
+  "update_url": "https://api.github.com/repos/owner/repo/releases/latest"
 }
 ```
 
 `name.png` is the icon in the Mods screen.
+
+### Auto-update (`update_url` / `update`)
+
+Mods never get direct write access to `mods/`. Instead, a mod may opt into host-managed updates using either the
+shorthand `update_url` string or an `update` object:
+
+```json
+{
+  "update": {
+    "url": "https://api.github.com/repos/owner/repo/releases/latest",
+    "asset": "my-mod.perlinmod"
+  }
+}
+```
+
+- **`url` / `update_url`**: Must be a valid `https://` URL (no whitespace, control characters, userinfo, or
+  loopback/private IP hosts). GitHub Releases JSON endpoints (`/repos/<owner>/<repo>/releases/latest`) are supported
+  natively.
+- **`asset`** *(optional)*: Exact release asset filename to download. When omitted, the host matches
+  `<id>.perlinmod`, `<id>-*.perlinmod`, or `<id>_*.perlinmod`.
+- **Verification**: The host compares the release `tag_name` (semver, optional leading `v`) against the manifest
+  `version`, verifies the downloaded file is a valid `.perlinmod` archive (and checks `digest` when provided as
+  `sha256:<hex>`), stages it, and atomically replaces it in `mods/` (or swaps on next restart if locked).
+- **Backwards compatibility**: Both `update_url` and `update` are optional. Existing manifests without them load and
+  run unchanged.
 
 ### Target
 
