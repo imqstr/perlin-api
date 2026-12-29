@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v24)
+# Perlin mod API reference (schema v25)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -188,6 +188,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x10B9 | HotbarSelectionOverride | `perlin_hotbar_selection_override` | [HotbarSelectionData](#hotbarselectiondata) | - | client | - | Smooth hotbar selection frame override: continuous slot position, offset, scale and alpha. Replaces the vanilla selection highlight while active. `@since(14)` `@category(render)` |
 | 0x10BA | DiscordPresenceSet | `perlin_discord_presence_set` | [DiscordPresenceData](#discordpresencedata) | - | client | - | Custom Discord Rich Presence override via the host IPC client. Clears when disabled or expired. `@since(15)` `@category(ui)` |
 | 0x10BB | GlintOverride | `perlin_glint_override` | [GlintOverrideData](#glintoverridedata) | - | client | Control | Override item and armor enchantment glint tint, opacity, scroll speed, UV scale, and optional custom texture. Released when ticks is 0, expired, or on plugin unload. `@since(24)` `@category(render)` |
+| 0x10BC | ClientPrecipitation | `perlin_client_precipitation` | [ClientPrecipitationData](#clientprecipitationdata) | - | client | - | Override client-side precipitation type and intensity regardless of biome. Existing ClientWeather remains unchanged. `@since(25)` `@category(render)` |
 | 0x1100 | SocketOpen | `perlin_socket_open` | [SocketOpenRequest](#socketopenrequest) | - | client, server | Sockets | the result arrives as the SocketOpen or SocketClose event with the same id `@category(network)` |
 | 0x1101 | SocketSend | `perlin_socket_send` | [SocketSendRequest](#socketsendrequest) | - | client, server | Sockets | `@category(network)` `@hot` |
 | 0x1102 | SocketClose | `perlin_socket_close` | [SocketCloseRequest](#socketcloserequest) | - | client, server | Sockets | `@category(network)` |
@@ -850,6 +851,12 @@ Which volume slider scales a stream (enum over `i32`)
 Which values of WindowControlData are applied (flags over `u32`)
 
 `Fullscreen`=1<<0, `Title`=1<<1
+
+### PrecipitationKind
+
+Client-side precipitation override mode (enum over `i32`)
+
+`Default`=0, `Clear`=1, `Rain`=2, `Snow`=3
 
 ### GpuFormat
 
@@ -3175,6 +3182,15 @@ Full-screen colour adjustments applied after the world and before the hud
 | applyArmor | `bool` | true | Apply override to armor enchantment glints |
 | texture | `string` |  | Optional resource-pack texture path for custom glint pattern; empty uses default glint |
 | ticks | `i32` | 0 | Ticks before the override expires (1..200); 0 clears/releases immediately. Also released on plugin unload |
+
+### ClientPrecipitationData
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| enabled | `bool` | false |  |
+| kind | [PrecipitationKind](#precipitationkind) | Default | Which precipitation to render regardless of biome |
+| intensity | `f32` | 1.0 | Precipitation intensity multiplier, 0.0..1.0 |
+| ticks | `i32` | 2 | `@unit(ticks)` Ticks before the override expires; refresh each frame to hold it |
 
 ### ApiInfoResponse
 
