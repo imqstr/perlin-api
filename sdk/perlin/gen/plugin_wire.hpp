@@ -305,6 +305,106 @@ template <class T> void wire_events(T& self, Context& ctx) {
         ctx.on<event::ScreenReplaceFrame>([&self](const typename event::ScreenReplaceFrame::Payload& p) { return self.onScreenReplaceFrame(p); });
     else if constexpr (requires(T& t) { t.onScreenReplaceFrame(); })
         ctx.on<event::ScreenReplaceFrame>([&self]() { return self.onScreenReplaceFrame(); });
+    if constexpr (requires(T& t, const typename event::GamepadInput::Payload& p) { t.onGamepadInput(p); })
+        ctx.on<event::GamepadInput>([&self](const typename event::GamepadInput::Payload& p) { return self.onGamepadInput(p); });
+    else if constexpr (requires(T& t) { t.onGamepadInput(); })
+        ctx.on<event::GamepadInput>([&self]() { return self.onGamepadInput(); });
+    if constexpr (requires(T& t, const typename event::TouchInput::Payload& p) { t.onTouchInput(p); })
+        ctx.on<event::TouchInput>([&self](const typename event::TouchInput::Payload& p) { return self.onTouchInput(p); });
+    else if constexpr (requires(T& t) { t.onTouchInput(); })
+        ctx.on<event::TouchInput>([&self]() { return self.onTouchInput(); });
+    if constexpr (requires(T& t, const typename event::ContainerContent::Payload& p) { t.onContainerContent(p); })
+        ctx.on<event::ContainerContent>([&self](const typename event::ContainerContent::Payload& p) { return self.onContainerContent(p); });
+    else if constexpr (requires(T& t) { t.onContainerContent(); })
+        ctx.on<event::ContainerContent>([&self]() { return self.onContainerContent(); });
+    if constexpr (requires(T& t, const typename event::ChatLineAdded::Payload& p) { t.onChatLineAdded(p); })
+        ctx.on<event::ChatLineAdded>([&self](const typename event::ChatLineAdded::Payload& p) { return self.onChatLineAdded(p); });
+    else if constexpr (requires(T& t) { t.onChatLineAdded(); })
+        ctx.on<event::ChatLineAdded>([&self]() { return self.onChatLineAdded(); });
+    if constexpr (requires(T& t, const typename event::ChatClicked::Payload& p) { t.onChatClicked(p); })
+        ctx.on<event::ChatClicked>([&self](const typename event::ChatClicked::Payload& p) { return self.onChatClicked(p); });
+    else if constexpr (requires(T& t) { t.onChatClicked(); })
+        ctx.on<event::ChatClicked>([&self]() { return self.onChatClicked(); });
+    if constexpr (requires(T& t, const typename event::ChatInputChanged::Payload& p) { t.onChatInputChanged(p); })
+        ctx.on<event::ChatInputChanged>([&self](const typename event::ChatInputChanged::Payload& p) { return self.onChatInputChanged(p); });
+    else if constexpr (requires(T& t) { t.onChatInputChanged(); })
+        ctx.on<event::ChatInputChanged>([&self]() { return self.onChatInputChanged(); });
+    if constexpr (requires(T& t, const typename event::CommandSuggest::Payload& p) { t.onCommandSuggest(p); })
+        ctx.on<event::CommandSuggest>([&self](const typename event::CommandSuggest::Payload& p) { return self.onCommandSuggest(p); });
+    else if constexpr (requires(T& t) { t.onCommandSuggest(); })
+        ctx.on<event::CommandSuggest>([&self]() { return self.onCommandSuggest(); });
+    if constexpr (requires(T& t, const typename event::FrameCaptured::Payload& p) { t.onFrameCaptured(p); })
+        ctx.on<event::FrameCaptured>([&self](const typename event::FrameCaptured::Payload& p) { return self.onFrameCaptured(p); });
+    else if constexpr (requires(T& t) { t.onFrameCaptured(); })
+        ctx.on<event::FrameCaptured>([&self]() { return self.onFrameCaptured(); });
+    if constexpr (requires(T& t, const typename event::ScreenTransitioned::Payload& p) { t.onScreenTransitioned(p); })
+        ctx.on<event::ScreenTransitioned>([&self](const typename event::ScreenTransitioned::Payload& p) { return self.onScreenTransitioned(p); });
+    else if constexpr (requires(T& t) { t.onScreenTransitioned(); })
+        ctx.on<event::ScreenTransitioned>([&self]() { return self.onScreenTransitioned(); });
+    if constexpr (requires(T& t, const typename event::ActorHurt::Payload& p) { t.onActorHurt(p); })
+        ctx.on<event::ActorHurt>([&self](const typename event::ActorHurt::Payload& p) { return self.onActorHurt(p); });
+    else if constexpr (requires(T& t) { t.onActorHurt(); })
+        ctx.on<event::ActorHurt>([&self]() { return self.onActorHurt(); });
+    if constexpr (requires(T& t, const typename event::ActorEffectStart::Payload& p) { t.onActorEffectStart(p); })
+        ctx.on<event::ActorEffectStart>([&self](const typename event::ActorEffectStart::Payload& p) { return self.onActorEffectStart(p); });
+    else if constexpr (requires(T& t) { t.onActorEffectStart(); })
+        ctx.on<event::ActorEffectStart>([&self]() { return self.onActorEffectStart(); });
+    if constexpr (requires(T& t, const typename event::SoundStarting::Payload& p) { t.onSoundStarting(p); })
+        ctx.on<event::SoundStarting>([&self](const typename event::SoundStarting::Payload& p) { return self.onSoundStarting(p); });
+    else if constexpr (requires(T& t) { t.onSoundStarting(); })
+        ctx.on<event::SoundStarting>([&self]() { return self.onSoundStarting(); });
+    if constexpr (requires(T& t, const typename event::LocalAttack::Payload& p) { t.onLocalAttack(p); })
+        ctx.on<event::LocalAttack>([&self](const typename event::LocalAttack::Payload& p) { return self.onLocalAttack(p); });
+    else if constexpr (requires(T& t) { t.onLocalAttack(); })
+        ctx.on<event::LocalAttack>([&self]() { return self.onLocalAttack(); });
+    if constexpr (requires(T& t, const typename event::PotionChanged::Payload& p) { t.onPotionChanged(p); })
+        ctx.on<event::PotionChanged>([&self](const typename event::PotionChanged::Payload& p) { return self.onPotionChanged(p); });
+    else if constexpr (requires(T& t) { t.onPotionChanged(); })
+        ctx.on<event::PotionChanged>([&self]() { return self.onPotionChanged(); });
+    if constexpr (requires(T& t, const typename event::TotemUsed::Payload& p) { t.onTotemUsed(p); })
+        ctx.on<event::TotemUsed>([&self](const typename event::TotemUsed::Payload& p) { return self.onTotemUsed(p); });
+    else if constexpr (requires(T& t) { t.onTotemUsed(); })
+        ctx.on<event::TotemUsed>([&self]() { return self.onTotemUsed(); });
+    if constexpr (requires(T& t, const typename event::LocalBlockBroken::Payload& p) { t.onLocalBlockBroken(p); })
+        ctx.on<event::LocalBlockBroken>([&self](const typename event::LocalBlockBroken::Payload& p) { return self.onLocalBlockBroken(p); });
+    else if constexpr (requires(T& t) { t.onLocalBlockBroken(); })
+        ctx.on<event::LocalBlockBroken>([&self]() { return self.onLocalBlockBroken(); });
+    if constexpr (requires(T& t, const typename event::LocalBlockPlaced::Payload& p) { t.onLocalBlockPlaced(p); })
+        ctx.on<event::LocalBlockPlaced>([&self](const typename event::LocalBlockPlaced::Payload& p) { return self.onLocalBlockPlaced(p); });
+    else if constexpr (requires(T& t) { t.onLocalBlockPlaced(); })
+        ctx.on<event::LocalBlockPlaced>([&self]() { return self.onLocalBlockPlaced(); });
+    if constexpr (requires(T& t, const typename event::EquipmentChanged::Payload& p) { t.onEquipmentChanged(p); })
+        ctx.on<event::EquipmentChanged>([&self](const typename event::EquipmentChanged::Payload& p) { return self.onEquipmentChanged(p); });
+    else if constexpr (requires(T& t) { t.onEquipmentChanged(); })
+        ctx.on<event::EquipmentChanged>([&self]() { return self.onEquipmentChanged(); });
+    if constexpr (requires(T& t, const typename event::PlayerListed::Payload& p) { t.onPlayerListed(p); })
+        ctx.on<event::PlayerListed>([&self](const typename event::PlayerListed::Payload& p) { return self.onPlayerListed(p); });
+    else if constexpr (requires(T& t) { t.onPlayerListed(); })
+        ctx.on<event::PlayerListed>([&self]() { return self.onPlayerListed(); });
+    if constexpr (requires(T& t, const typename event::BossbarChanged::Payload& p) { t.onBossbarChanged(p); })
+        ctx.on<event::BossbarChanged>([&self](const typename event::BossbarChanged::Payload& p) { return self.onBossbarChanged(p); });
+    else if constexpr (requires(T& t) { t.onBossbarChanged(); })
+        ctx.on<event::BossbarChanged>([&self]() { return self.onBossbarChanged(); });
+    if constexpr (requires(T& t, const typename event::ScoreboardChanged::Payload& p) { t.onScoreboardChanged(p); })
+        ctx.on<event::ScoreboardChanged>([&self](const typename event::ScoreboardChanged::Payload& p) { return self.onScoreboardChanged(p); });
+    else if constexpr (requires(T& t) { t.onScoreboardChanged(); })
+        ctx.on<event::ScoreboardChanged>([&self]() { return self.onScoreboardChanged(); });
+    if constexpr (requires(T& t, const typename event::ServerCorrection::Payload& p) { t.onServerCorrection(p); })
+        ctx.on<event::ServerCorrection>([&self](const typename event::ServerCorrection::Payload& p) { return self.onServerCorrection(p); });
+    else if constexpr (requires(T& t) { t.onServerCorrection(); })
+        ctx.on<event::ServerCorrection>([&self]() { return self.onServerCorrection(); });
+    if constexpr (requires(T& t, const typename event::KnockbackReceived::Payload& p) { t.onKnockbackReceived(p); })
+        ctx.on<event::KnockbackReceived>([&self](const typename event::KnockbackReceived::Payload& p) { return self.onKnockbackReceived(p); });
+    else if constexpr (requires(T& t) { t.onKnockbackReceived(); })
+        ctx.on<event::KnockbackReceived>([&self]() { return self.onKnockbackReceived(); });
+    if constexpr (requires(T& t, const typename event::OptionChanged::Payload& p) { t.onOptionChanged(p); })
+        ctx.on<event::OptionChanged>([&self](const typename event::OptionChanged::Payload& p) { return self.onOptionChanged(p); });
+    else if constexpr (requires(T& t) { t.onOptionChanged(); })
+        ctx.on<event::OptionChanged>([&self]() { return self.onOptionChanged(); });
+    if constexpr (requires(T& t, const typename event::MediaChanged::Payload& p) { t.onMediaChanged(p); })
+        ctx.on<event::MediaChanged>([&self](const typename event::MediaChanged::Payload& p) { return self.onMediaChanged(p); });
+    else if constexpr (requires(T& t) { t.onMediaChanged(); })
+        ctx.on<event::MediaChanged>([&self]() { return self.onMediaChanged(); });
     if constexpr (requires(T& t, const typename event::BeforeHandTick::Payload& p) { t.onBeforeHandTick(p); })
         ctx.on<event::BeforeHandTick>([&self](const typename event::BeforeHandTick::Payload& p) { return self.onBeforeHandTick(p); });
     else if constexpr (requires(T& t) { t.onBeforeHandTick(); })
@@ -333,4 +433,32 @@ template <class T> void wire_events(T& self, Context& ctx) {
         ctx.on<event::ProjectileHit>([&self](const typename event::ProjectileHit::Payload& p) { return self.onProjectileHit(p); });
     else if constexpr (requires(T& t) { t.onProjectileHit(); })
         ctx.on<event::ProjectileHit>([&self]() { return self.onProjectileHit(); });
+    if constexpr (requires(T& t, const typename event::PacketIntercept::Payload& p) { t.onPacketIntercept(p); })
+        ctx.on<event::PacketIntercept>([&self](const typename event::PacketIntercept::Payload& p) { return self.onPacketIntercept(p); });
+    else if constexpr (requires(T& t) { t.onPacketIntercept(); })
+        ctx.on<event::PacketIntercept>([&self]() { return self.onPacketIntercept(); });
+    if constexpr (requires(T& t, const typename event::PacketRuleHit::Payload& p) { t.onPacketRuleHit(p); })
+        ctx.on<event::PacketRuleHit>([&self](const typename event::PacketRuleHit::Payload& p) { return self.onPacketRuleHit(p); });
+    else if constexpr (requires(T& t) { t.onPacketRuleHit(); })
+        ctx.on<event::PacketRuleHit>([&self]() { return self.onPacketRuleHit(); });
+    if constexpr (requires(T& t, const typename event::LocalFormAnswer::Payload& p) { t.onLocalFormAnswer(p); })
+        ctx.on<event::LocalFormAnswer>([&self](const typename event::LocalFormAnswer::Payload& p) { return self.onLocalFormAnswer(p); });
+    else if constexpr (requires(T& t) { t.onLocalFormAnswer(); })
+        ctx.on<event::LocalFormAnswer>([&self]() { return self.onLocalFormAnswer(); });
+    if constexpr (requires(T& t, const typename event::FormShown::Payload& p) { t.onFormShown(p); })
+        ctx.on<event::FormShown>([&self](const typename event::FormShown::Payload& p) { return self.onFormShown(p); });
+    else if constexpr (requires(T& t) { t.onFormShown(); })
+        ctx.on<event::FormShown>([&self]() { return self.onFormShown(); });
+    if constexpr (requires(T& t, const typename event::ActionPressed::Payload& p) { t.onActionPressed(p); })
+        ctx.on<event::ActionPressed>([&self](const typename event::ActionPressed::Payload& p) { return self.onActionPressed(p); });
+    else if constexpr (requires(T& t) { t.onActionPressed(); })
+        ctx.on<event::ActionPressed>([&self]() { return self.onActionPressed(); });
+    if constexpr (requires(T& t, const typename event::WheelInput::Payload& p) { t.onWheelInput(p); })
+        ctx.on<event::WheelInput>([&self](const typename event::WheelInput::Payload& p) { return self.onWheelInput(p); });
+    else if constexpr (requires(T& t) { t.onWheelInput(); })
+        ctx.on<event::WheelInput>([&self]() { return self.onWheelInput(); });
+    if constexpr (requires(T& t, const typename event::ScreenKey::Payload& p) { t.onScreenKey(p); })
+        ctx.on<event::ScreenKey>([&self](const typename event::ScreenKey::Payload& p) { return self.onScreenKey(p); });
+    else if constexpr (requires(T& t) { t.onScreenKey(); })
+        ctx.on<event::ScreenKey>([&self]() { return self.onScreenKey(); });
 }

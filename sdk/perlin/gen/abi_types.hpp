@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 24;
+    inline constexpr uint32_t kSchemaVersion = 26;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 24;
+    inline constexpr uint32_t kApiRevision = 26;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -669,6 +669,94 @@ namespace perlin::abi {
         Firework = 11,
     };
 
+    enum class PacketDirection : uint8_t {
+        Incoming = 0,
+        Outgoing = 1,
+    };
+
+    enum class PacketRuleAction : uint8_t {
+        Pass = 0,
+        Drop = 1,
+        Delay = 2,
+        Patch = 3,
+        Hold = 4,
+        Duplicate = 5,
+    };
+
+    enum class LocalFormKind : uint8_t {
+        Menu = 0,
+        Message = 1,
+        Custom = 2,
+        Chest = 3,
+    };
+
+    enum class ChatClick : uint8_t {
+        None = 0,
+        Run = 1,
+        Suggest = 2,
+        Url = 3,
+        Copy = 4,
+        Plugin = 5,
+    };
+
+    enum class CommandArgKind : uint8_t {
+        Word = 0,
+        Choice = 1,
+        Player = 2,
+        Number = 3,
+        Position = 4,
+        Item = 5,
+        Block = 6,
+        Asked = 7,
+        Rest = 8,
+    };
+
+    enum class LayerBlend : uint8_t {
+        Alpha = 0,
+        Add = 1,
+        Invert = 2,
+        Multiply = 3,
+        Screen = 4,
+        Difference = 5,
+        Replace = 6,
+    };
+
+    enum class SkyField : uint32_t {
+        None = 0,
+        Sky = uint32_t{1} << 0,
+        Horizon = uint32_t{1} << 1,
+        Sunset = uint32_t{1} << 2,
+        Sun = uint32_t{1} << 3,
+        Moon = uint32_t{1} << 4,
+        Stars = uint32_t{1} << 5,
+        MoonPhase = uint32_t{1} << 6,
+        SunSize = uint32_t{1} << 7,
+        MoonSize = uint32_t{1} << 8,
+        CelestialAngle = uint32_t{1} << 9,
+        CloudColor = uint32_t{1} << 10,
+        CloudHeight = uint32_t{1} << 11,
+        CloudOpacity = uint32_t{1} << 12,
+        CloudSpeed = uint32_t{1} << 13,
+        CloudThickness = uint32_t{1} << 14,
+    };
+
+    enum class HandUsePose : uint8_t {
+        Default = 0,
+        SwordBlock = 1,
+        Eat = 2,
+        Bow = 3,
+        None = 4,
+    };
+
+    enum class MediaAction : uint8_t {
+        Play = 0,
+        Pause = 1,
+        Toggle = 2,
+        Next = 3,
+        Previous = 4,
+        Seek = 5,
+    };
+
     enum class DataJobKind : uint8_t {
         Deflate = 0,
         Inflate = 1,
@@ -698,6 +786,7 @@ template <> struct perlin::meta::enable_flags<perlin::abi::ViewModelField> : std
 template <> struct perlin::meta::enable_flags<perlin::abi::WindowField> : std::true_type {};
 template <> struct perlin::meta::enable_flags<perlin::abi::GpuBufferUsage> : std::true_type {};
 template <> struct perlin::meta::enable_flags<perlin::abi::GpuTextureUsage> : std::true_type {};
+template <> struct perlin::meta::enable_flags<perlin::abi::SkyField> : std::true_type {};
 
 namespace perlin::abi {
     template <class E>
@@ -730,6 +819,7 @@ namespace perlin::abi {
     using EntityFlags = meta::IndexSet<EntityFlag, uint64_t>;
     using ViewModelFields = meta::Flags<ViewModelField>;
     using WindowFields = meta::Flags<WindowField>;
+    using SkyFields = meta::Flags<SkyField>;
 
     struct Item {
         std::string name;
@@ -5557,6 +5647,1925 @@ namespace perlin::abi {
 
     struct ClientWaypointRemoveRequest {
         std::string id;
+    };
+
+    struct PacketMatch {
+        int32_t offset = 0;
+        std::vector<uint8_t> value;
+        std::vector<uint8_t> mask;
+    };
+
+    struct PacketPatch {
+        int32_t offset = 0;
+        uint32_t remove = 0;
+        std::vector<uint8_t> insert;
+    };
+
+    struct PacketRule {
+        std::string id;
+        PacketDirection direction = PacketDirection::Outgoing;
+        std::vector<uint32_t> packets;
+        std::vector<PacketMatch> matches;
+        PacketRuleAction action = PacketRuleAction::Pass;
+        uint32_t delayMs = 0;
+        uint32_t copies = 0;
+        std::vector<PacketPatch> patches;
+        float chance = 1.0f;
+        uint32_t limit = 0;
+        int32_t order = 0;
+        int32_t ticks = 0;
+    };
+
+    struct PacketRuleState {
+        std::string id;
+        uint64_t hits{};
+        uint32_t queued{};
+        uint32_t queuedBytes{};
+    };
+
+    struct PacketHeldEntry {
+        uint64_t token{};
+        std::string rule;
+        PacketDirection direction{};
+        uint32_t id{};
+        uint32_t size{};
+        uint64_t ageUs{};
+    };
+
+    struct PacketField {
+        std::string path;
+        std::string type;
+        std::string value;
+    };
+
+    struct PacketTypeInfo {
+        uint32_t id{};
+        std::string name;
+        PacketDirection direction{};
+        bool decodable{};
+        bool encodable{};
+    };
+
+    struct EventPacketIntercept {
+        uint64_t token{};
+        PacketDirection direction{};
+        uint32_t id{};
+        std::string name;
+        std::vector<uint8_t> body;
+        uint64_t sequence{};
+    };
+
+    struct EventPacketRuleHit {
+        std::string rule;
+        PacketDirection direction{};
+        uint32_t id{};
+        uint64_t hits{};
+    };
+
+    struct PacketInterceptSetRequest {
+        std::vector<uint32_t> incoming;
+        std::vector<uint32_t> outgoing;
+    };
+
+    struct PacketInterceptReplaceRequest {
+        uint64_t token{};
+        uint32_t id{};
+        std::vector<uint8_t> body;
+    };
+
+    struct PacketInterceptAppendRequest {
+        uint64_t token{};
+        bool before{};
+        uint32_t id{};
+        std::vector<uint8_t> body;
+    };
+
+    struct PacketRuleSetRequest {
+        PacketRule rule;
+    };
+
+    struct PacketRuleRemoveRequest {
+        std::string id;
+        bool flush{};
+    };
+
+    struct PacketRuleListResponse {
+        std::vector<PacketRuleState> rules;
+    };
+
+    struct PacketHeldListRequest {
+        std::string rule;
+        uint32_t limit{};
+    };
+
+    struct PacketHeldListResponse {
+        std::vector<PacketHeldEntry> entries;
+    };
+
+    struct PacketHeldReadRequest {
+        uint64_t token{};
+    };
+
+    struct PacketHeldReadResponse {
+        uint32_t id{};
+        std::vector<uint8_t> body;
+    };
+
+    struct PacketHeldReplaceRequest {
+        uint64_t token{};
+        uint32_t id{};
+        std::vector<uint8_t> body;
+    };
+
+    struct PacketHeldReleaseRequest {
+        std::vector<uint64_t> tokens;
+        bool deliver{};
+    };
+
+    struct PacketHeldFlushRequest {
+        std::string rule;
+        uint32_t count{};
+        bool deliver{};
+    };
+
+    struct PacketHeldFlushResponse {
+        uint32_t done{};
+    };
+
+    struct PacketDecodeRequest {
+        PacketDirection direction{};
+        uint32_t id{};
+        std::vector<uint8_t> body;
+    };
+
+    struct PacketDecodeResponse {
+        std::string name;
+        std::vector<PacketField> fields;
+    };
+
+    struct PacketEncodeRequest {
+        PacketDirection direction{};
+        std::string name;
+        std::vector<PacketField> fields;
+    };
+
+    struct PacketEncodeResponse {
+        uint32_t id{};
+        std::vector<uint8_t> body;
+    };
+
+    struct PacketFieldsSetRequest {
+        PacketDirection direction{};
+        uint32_t id{};
+        std::vector<uint8_t> body;
+        std::vector<PacketField> fields;
+    };
+
+    struct PacketFieldsSetResponse {
+        std::vector<uint8_t> body;
+    };
+
+    struct PacketTypesResponse {
+        std::vector<PacketTypeInfo> types;
+    };
+
+    struct PacketSendManyRequest {
+        std::vector<EventPacket> packets;
+    };
+
+    struct LocalFormButton {
+        std::string text;
+        std::string image;
+        bool enabled = true;
+        std::string tooltip;
+    };
+
+    struct LocalFormField {
+        FormElement kind = FormElement::Label;
+        std::string label;
+        std::string placeholder;
+        std::string text;
+        std::vector<std::string> choices;
+        double low = 0;
+        double high = 0;
+        double step = 0;
+        double number = 0;
+        bool enabled = false;
+        std::string tooltip;
+    };
+
+    struct LocalFormSlot {
+        int32_t slot{};
+        Item item;
+        std::string image;
+    };
+
+    struct LocalForm {
+        std::string id;
+        LocalFormKind kind = LocalFormKind::Menu;
+        std::string title;
+        std::string body;
+        std::vector<LocalFormButton> buttons;
+        std::vector<LocalFormField> fields;
+        int32_t rows = 0;
+        std::vector<LocalFormSlot> slots;
+        bool canClose = true;
+        bool packLayout = true;
+    };
+
+    struct EventLocalForm {
+        std::string id;
+        bool closed{};
+        int32_t button = -1;
+        bool right{};
+        bool shift{};
+        std::vector<LocalFormField> fields;
+    };
+
+    struct EventFormShown {
+        uint64_t token{};
+        uint32_t id{};
+        uint32_t kind{};
+        std::string title;
+    };
+
+    struct FormButtonDetail {
+        std::string text;
+        std::string image;
+        std::string imageKind;
+        bool loaded{};
+    };
+
+    struct LocalFormShowRequest {
+        LocalForm form;
+    };
+
+    struct LocalFormCloseRequest {
+        std::string id;
+    };
+
+    struct FormButtonsGetRequest {
+        uint64_t token{};
+    };
+
+    struct FormButtonsGetResponse {
+        std::vector<FormButtonDetail> buttons;
+    };
+
+    struct FormTextSetRequest {
+        uint64_t token{};
+        std::string title;
+        std::string body;
+        std::vector<std::string> buttons;
+    };
+
+    struct FormReopenRequest {
+    };
+
+    struct FormReopenResponse {
+        uint64_t token{};
+    };
+
+    struct GamepadState {
+        int32_t index{};
+        std::string name;
+        bool connected{};
+        uint32_t buttons{};
+        float leftX{};
+        float leftY{};
+        float rightX{};
+        float rightY{};
+        float leftTrigger{};
+        float rightTrigger{};
+        bool gyro{};
+        bool accelerometer{};
+        int32_t battery = -1;
+    };
+
+    struct EventGamepadInput {
+        int32_t index{};
+        int32_t button = -1;
+        int32_t axis = -1;
+        bool down{};
+        float value{};
+    };
+
+    struct TouchPoint {
+        uint64_t id{};
+        float x{};
+        float y{};
+        float pressure{};
+    };
+
+    struct EventTouchInput {
+        TouchPoint point;
+        int32_t phase{};
+    };
+
+    struct EventActionPressed {
+        std::string action;
+        bool down{};
+        bool inScreen{};
+        std::string binding;
+    };
+
+    struct EventWheelInput {
+        bool inScreen{};
+        Screen screen = Screen::None;
+        float dx{};
+        float dy{};
+        float x{};
+        float y{};
+    };
+
+    struct EventScreenKey {
+        Screen screen = Screen::None;
+        int32_t key{};
+        int32_t button = -1;
+        bool down{};
+        bool repeat{};
+        bool ctrl{};
+        bool shift{};
+        bool alt{};
+        float x{};
+        float y{};
+    };
+
+    struct MoveInput {
+        bool active{};
+        float forward{};
+        float strafe{};
+        bool jump{};
+        bool sneak{};
+        bool sprint{};
+    };
+
+    struct GamepadListResponse {
+        std::vector<GamepadState> pads;
+    };
+
+    struct GamepadRumbleRequest {
+        int32_t index{};
+        float low{};
+        float high{};
+        uint32_t durationMs{};
+    };
+
+    struct GamepadLightRequest {
+        int32_t index{};
+        uint32_t color{};
+    };
+
+    struct MotionSensorGetResponse {
+        bool available{};
+        float gyroX{};
+        float gyroY{};
+        float gyroZ{};
+        float accelX{};
+        float accelY{};
+        float accelZ{};
+    };
+
+    struct TouchPointsGetResponse {
+        std::vector<TouchPoint> points;
+    };
+
+    struct KeyboardShowRequest {
+        bool show{};
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+    };
+
+    struct KeyboardStateGetResponse {
+        bool supported{};
+        bool visible{};
+        float height{};
+        std::string composing;
+    };
+
+    struct ActionConsumeRequest {
+        std::string action;
+        int32_t ticks{};
+    };
+
+    struct ActionPressRequest {
+        std::string action;
+        int32_t ticks{};
+    };
+
+    struct MoveInputSetRequest {
+        MoveInput input;
+        int32_t ticks{};
+    };
+
+    struct MoveInputGetResponse {
+        MoveInput input;
+    };
+
+    struct ScreenMovementSetRequest {
+        std::vector<Screen> screens;
+        bool enabled{};
+    };
+
+    struct CursorSetRequest {
+        std::string shape;
+        bool visible{};
+    };
+
+    struct PointerMoveRequest {
+        float x{};
+        float y{};
+    };
+
+    struct PointerSlot {
+        bool found{};
+        int32_t slot = -1;
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        Item item;
+    };
+
+    struct SlotRect {
+        int32_t slot{};
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        Item item;
+    };
+
+    struct EnchantmentDetail {
+        int32_t id{};
+        std::string name;
+        int32_t level{};
+        std::string label;
+    };
+
+    struct BannerLayer {
+        std::string pattern;
+        int32_t color{};
+    };
+
+    struct ContainerStack {
+        int32_t slot{};
+        Item item;
+    };
+
+    struct ItemDetails {
+        Item item;
+        int32_t numericId{};
+        int32_t blockRuntimeId{};
+        int32_t maxCount{};
+        int32_t maxDurability{};
+        int32_t repairCost{};
+        bool unbreakable{};
+        bool colored{};
+        uint32_t color{};
+        std::string trimPattern;
+        std::string trimMaterial;
+        std::vector<EnchantmentDetail> enchantments;
+        std::vector<BannerLayer> banner;
+        std::vector<ContainerStack> contents;
+        int32_t bees = -1;
+        int32_t honey = -1;
+        int32_t potion = -1;
+        int64_t mapId = -1;
+        int32_t bookPages = -1;
+        std::vector<std::string> canDestroy;
+        std::vector<std::string> canPlaceOn;
+        uint32_t nbtTags{};
+        std::vector<std::string> components;
+    };
+
+    struct ItemTraits {
+        Tool tool = Tool::None;
+        std::string material;
+        int32_t armorSlot = -1;
+        int32_t armor{};
+        float toughness{};
+        float attack{};
+        std::string use;
+        int32_t useTicks{};
+        int32_t nutrition{};
+        float saturation{};
+        int32_t rarity{};
+        bool offhand{};
+        int32_t fuelTicks{};
+        std::vector<std::string> tags;
+    };
+
+    struct BlockEntityDetails {
+        bool found{};
+        std::string type;
+        std::string customName;
+        std::vector<ContainerStack> items;
+        bool itemsKnown{};
+        std::string command;
+        std::string commandOutput;
+        std::vector<std::string> text;
+        int32_t bees = -1;
+        std::vector<BannerLayer> banner;
+        int32_t note = -1;
+        std::vector<uint8_t> nbt;
+    };
+
+    struct EventContainerContent {
+        std::string title;
+        std::string type;
+        bool hasPosition{};
+        int32_t x{};
+        int32_t y{};
+        int32_t z{};
+        std::vector<ContainerStack> items;
+    };
+
+    struct SlotRectsGetResponse {
+        std::vector<SlotRect> slots;
+    };
+
+    struct ItemDetailsGetRequest {
+        int32_t slot{};
+    };
+
+    struct ItemNbtGetRequest {
+        int32_t slot{};
+        bool json{};
+    };
+
+    struct ItemNbtGetResponse {
+        std::vector<uint8_t> data;
+    };
+
+    struct ActorItemDetailsRequest {
+        uint64_t actor{};
+        int32_t slot{};
+    };
+
+    struct ItemTraitsGetRequest {
+        std::string name;
+    };
+
+    struct BlockEntityDetailsGetRequest {
+        int32_t x{};
+        int32_t y{};
+        int32_t z{};
+    };
+
+    struct LastContainerGetRequest {
+        bool ender{};
+    };
+
+    struct SlotMoveManyRequest {
+        std::vector<std::pair<int32_t, int32_t>> moves;
+        uint32_t perTick{};
+    };
+
+    struct SlotMoveManyResponse {
+        uint32_t queued{};
+    };
+
+    struct SlotLockSetRequest {
+        std::vector<int32_t> slots;
+    };
+
+    struct RecipeBookSetRequest {
+        bool open{};
+        std::string tab;
+        std::string search;
+        bool craftableOnly{};
+    };
+
+    struct RecipeBookGetResponse {
+        bool available{};
+        bool open{};
+        std::string tab;
+        std::string search;
+        bool craftableOnly{};
+    };
+
+    struct TooltipStyle {
+        float scale = 1.0f;
+        float scrollX{};
+        float scrollY{};
+        float wrapWidth{};
+        uint32_t background{};
+        uint32_t border{};
+        uint32_t borderEnd{};
+        bool custom{};
+        float alpha = 1.0f;
+    };
+
+    struct TooltipImage {
+        uint32_t texture{};
+        float width{};
+        float height{};
+        bool above{};
+    };
+
+    struct TooltipStyleSetRequest {
+        TooltipStyle style;
+    };
+
+    struct TooltipReplaceRequest {
+        std::vector<std::string> lines;
+    };
+
+    struct TooltipItemsRequest {
+        std::vector<ContainerStack> items;
+        int32_t columns{};
+        int32_t rows{};
+    };
+
+    struct TooltipImageAddRequest {
+        TooltipImage image;
+    };
+
+    struct TooltipRectGetResponse {
+        bool visible{};
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+    };
+
+    struct ChatPart {
+        std::string text;
+        ChatClick click = ChatClick::None;
+        std::string value;
+        std::string hover;
+        uint32_t color = 0xFFFFFFFFu;
+    };
+
+    struct ChatLineInfo {
+        uint64_t id{};
+        std::string text;
+        std::string sender;
+        uint32_t ageMs{};
+        bool visible{};
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+    };
+
+    struct ChatLineStyle {
+        uint64_t id{};
+        float dx{};
+        float dy{};
+        float scale = 1.0f;
+        float alpha = 1.0f;
+        uint32_t background{};
+        bool customBackground{};
+    };
+
+    struct ChatView {
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        int32_t visibleLines{};
+        float scroll{};
+        bool open{};
+    };
+
+    struct EventChatLine {
+        uint64_t id{};
+        std::string text;
+        std::string sender;
+    };
+
+    struct EventChatClicked {
+        uint64_t id{};
+        std::string value;
+        bool right{};
+    };
+
+    struct EventChatInput {
+        std::string text;
+        int32_t caret{};
+    };
+
+    struct ChatShowRequest {
+        std::vector<ChatPart> parts;
+    };
+
+    struct ChatShowResponse {
+        uint64_t id{};
+    };
+
+    struct ChatLinesGetRequest {
+        uint32_t count{};
+    };
+
+    struct ChatLinesGetResponse {
+        std::vector<ChatLineInfo> lines;
+    };
+
+    struct ChatLineEditRequest {
+        uint64_t id{};
+        std::vector<ChatPart> parts;
+    };
+
+    struct ChatLineRemoveRequest {
+        std::vector<uint64_t> ids;
+    };
+
+    struct ChatLineStylesSetRequest {
+        std::vector<ChatLineStyle> styles;
+    };
+
+    struct ChatInputGetResponse {
+        bool open{};
+        std::string text;
+        int32_t caret{};
+        int32_t selection{};
+    };
+
+    struct ChatInputSetRequest {
+        std::string text;
+        int32_t caret{};
+        bool open{};
+    };
+
+    struct ChatScrollSetRequest {
+        float lines{};
+        uint32_t smoothMs{};
+    };
+
+    struct ChatSuggestionsSetRequest {
+        std::vector<std::string> entries;
+        int32_t replaceFrom{};
+    };
+
+    struct CommandArg {
+        std::string name;
+        CommandArgKind kind = CommandArgKind::Word;
+        bool optional{};
+        std::vector<std::string> choices;
+    };
+
+    struct CommandForm {
+        std::vector<CommandArg> args;
+    };
+
+    struct EventCommandSuggest {
+        uint64_t token{};
+        std::string name;
+        std::string args;
+        int32_t index{};
+        std::string word;
+    };
+
+    struct CommandArgumentsRequest {
+        std::string name;
+        std::vector<CommandForm> forms;
+    };
+
+    struct CommandSuggestReplyRequest {
+        uint64_t token{};
+        std::vector<std::string> entries;
+    };
+
+    struct HudControl {
+        std::string control;
+        bool hidden{};
+        float dx{};
+        float dy{};
+        float scale = 1.0f;
+        float scaleY = 0.0f;
+        float alpha = 1.0f;
+        float rotation{};
+        uint32_t tint = 0xFFFFFFFFu;
+        int32_t layer{};
+    };
+
+    struct HudControlInfo {
+        std::string control;
+        int32_t element = -1;
+        bool drawn{};
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        std::string text;
+    };
+
+    struct HotbarView {
+        float selected{};
+        float scroll{};
+        float itemScale{};
+        float bob{};
+    };
+
+    struct BarStyle {
+        float value = -1.0f;
+        uint32_t color = 0xFFFFFFFFu;
+        uint32_t background = 0xFFFFFFFFu;
+        bool hideText{};
+    };
+
+    struct HudControlsSetRequest {
+        std::vector<HudControl> controls;
+    };
+
+    struct HudControlsGetResponse {
+        std::vector<HudControlInfo> controls;
+    };
+
+    struct HotbarViewSetRequest {
+        HotbarView view;
+        int32_t ticks{};
+    };
+
+    struct HudBarSetRequest {
+        std::string bar;
+        BarStyle style;
+        int32_t ticks{};
+    };
+
+    struct HudTextSetRequest {
+        std::string control;
+        std::string text;
+        int32_t ticks{};
+    };
+
+    struct ScoreboardStyleSetRequest {
+        bool hideNumbers{};
+        uint32_t background{};
+        uint32_t header{};
+        bool custom{};
+        int32_t maxLines{};
+    };
+
+    struct ActionBarSetRequest {
+        std::string text;
+        uint32_t stayMs{};
+        bool background{};
+    };
+
+    struct BossbarAddRequest {
+        std::string id;
+        std::string title;
+        float progress{};
+        int32_t color{};
+        int32_t notches{};
+    };
+
+    struct BossbarDropRequest {
+        std::string id;
+    };
+
+    struct BlurRegion {
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        float radius{};
+        float strength{};
+        uint32_t tint{};
+        float saturation = 1.0f;
+        float alpha = 1.0f;
+    };
+
+    struct FontGlyph {
+        uint32_t codepoint{};
+        float u0{};
+        float v0{};
+        float u1{};
+        float v1{};
+        float width{};
+        float height{};
+        float bearingX{};
+        float bearingY{};
+        float advance{};
+        uint32_t page{};
+    };
+
+    struct GameTextRun {
+        std::string text;
+        float x{};
+        float y{};
+        float scale = 1.0f;
+        uint32_t color = 0xFFFFFFFFu;
+        bool shadow = true;
+        float align{};
+        std::string font;
+    };
+
+    struct DollView {
+        std::string id;
+        uint64_t actor{};
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        float zoom = 1.0f;
+        float yaw{};
+        float pitch{};
+        float headYaw{};
+        float headPitch{};
+        bool followPointer{};
+        bool items = true;
+        bool armor = true;
+        bool animate = true;
+        float alpha = 1.0f;
+        int32_t ticks = 2;
+    };
+
+    struct ItemIconRequest {
+        Item item;
+        float x{};
+        float y{};
+        float size{};
+        float rotation{};
+        float alpha = 1.0f;
+        bool count = true;
+        bool durability = true;
+        bool cooldown = true;
+    };
+
+    struct LayerBlendSetRequest {
+        std::string layer;
+        LayerBlend blend{};
+    };
+
+    struct LayerClipSetRequest {
+        std::string layer;
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        float radius{};
+    };
+
+    struct LayerTransformSetRequest {
+        std::string layer;
+        std::vector<float> matrix;
+        float alpha{};
+    };
+
+    struct LayerBlurSetRequest {
+        std::string layer;
+        std::vector<BlurRegion> regions;
+    };
+
+    struct GameTextDrawRequest {
+        std::string layer;
+        int32_t z{};
+        std::vector<GameTextRun> runs;
+    };
+
+    struct GameTextMeasureRequest {
+        std::vector<GameTextRun> runs;
+        float wrapWidth{};
+    };
+
+    struct GameTextMeasureResponse {
+        std::vector<std::pair<float, float>> sizes;
+    };
+
+    struct FontLoadRequest {
+        std::string name;
+        std::string path;
+        float size{};
+    };
+
+    struct FontGlyphsGetRequest {
+        std::string font;
+        std::string text;
+    };
+
+    struct FontGlyphsGetResponse {
+        std::vector<FontGlyph> glyphs;
+        float lineHeight{};
+    };
+
+    struct PackTextureUseRequest {
+        std::string path;
+    };
+
+    struct PackTextureUseResponse {
+        uint32_t texture{};
+        int32_t width{};
+        int32_t height{};
+        int32_t frames{};
+    };
+
+    struct ItemIconsDrawRequest {
+        std::string layer;
+        int32_t z{};
+        std::vector<ItemIconRequest> icons;
+    };
+
+    struct DollSetRequest {
+        DollView doll;
+    };
+
+    struct DollClearRequest {
+        std::string id;
+    };
+
+    struct NativeDollSetRequest {
+        bool hidden{};
+        float dx{};
+        float dy{};
+        float scale{};
+        float yaw{};
+        int32_t ticks{};
+    };
+
+    struct FrameCaptureRequest {
+        uint32_t id{};
+        int32_t stage{};
+        int32_t width{};
+        int32_t height{};
+    };
+
+    struct EventFrameCaptured {
+        uint32_t id{};
+        int32_t width{};
+        int32_t height{};
+        std::vector<uint8_t> rgba;
+    };
+
+    struct ScreenTransition {
+        uint32_t openMs{};
+        uint32_t closeMs{};
+        bool fade = true;
+        float scaleFrom = 1.0f;
+        float offsetX{};
+        float offsetY{};
+        std::string easing;
+        bool fadeBackground = true;
+    };
+
+    struct ScreenView {
+        float alpha = 1.0f;
+        float scale = 1.0f;
+        float dx{};
+        float dy{};
+        float dim = -1.0f;
+        float blur = -1.0f;
+    };
+
+    struct EventScreenTransition {
+        Screen screen = Screen::None;
+        std::string route;
+        bool opening{};
+        bool server{};
+    };
+
+    struct ScreenWidgetRect {
+        std::string id;
+        int32_t kind{};
+        std::string text;
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        bool enabled{};
+        bool hovered{};
+        bool focused{};
+    };
+
+    struct ScreenTransitionSetRequest {
+        std::vector<Screen> screens;
+        ScreenTransition transition;
+    };
+
+    struct ScreenViewSetRequest {
+        ScreenView view;
+        int32_t ticks{};
+    };
+
+    struct ScreenWidgetsGetResponse {
+        std::vector<ScreenWidgetRect> widgets;
+    };
+
+    struct ScreenWidgetPressRequest {
+        std::string id;
+    };
+
+    struct ScreenRouteOpenRequest {
+        std::string route;
+    };
+
+    struct ScreenRouteOpenResponse {
+        bool opened{};
+    };
+
+    struct ScreenRoutesResponse {
+        std::vector<std::string> routes;
+    };
+
+    struct WindowDragRequest {
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+        std::string id;
+    };
+
+    struct WindowDragGetRequest {
+        std::string id;
+    };
+
+    struct WindowDragGetResponse {
+        bool active{};
+        float dx{};
+        float dy{};
+    };
+
+    struct JsonUiPatchRequest {
+        std::string id;
+        std::string file;
+        std::string json;
+        int32_t ticks{};
+    };
+
+    struct JsonUiBindingSetRequest {
+        std::string name;
+        std::string value;
+    };
+
+    struct SkyStyle {
+        SkyFields fields;
+        uint32_t sky{};
+        uint32_t horizon{};
+        uint32_t sunset{};
+        uint32_t sun{};
+        uint32_t moon{};
+        float stars = 1.0f;
+        int32_t moonPhase = -1;
+        float sunSize = 1.0f;
+        float moonSize = 1.0f;
+        float celestialAngle{};
+        uint32_t cloudColor{};
+        float cloudHeight{};
+        float cloudOpacity = 1.0f;
+        float cloudSpeed = 1.0f;
+        float cloudThickness = 1.0f;
+    };
+
+    struct LiquidStyle {
+        uint32_t color{};
+        bool customColor{};
+        float opacity = 1.0f;
+        uint32_t fogColor{};
+        bool customFog{};
+        float fogStart = -1.0f;
+        float fogEnd = -1.0f;
+        bool clear{};
+    };
+
+    struct FoliageStyle {
+        uint32_t grass{};
+        uint32_t foliage{};
+        bool customGrass{};
+        bool customFoliage{};
+        float snow{};
+        float sway = 1.0f;
+    };
+
+    struct AmbientDust {
+        float ash{};
+        float whiteAsh{};
+        float crimsonSpores{};
+        float warpedSpores{};
+        float blossom{};
+    };
+
+    struct FogState {
+        int32_t medium{};
+        uint32_t color{};
+        float start{};
+        float end{};
+        float density{};
+    };
+
+    struct ColorGrade {
+        float hue{};
+        float hueSpeed{};
+        float saturation = 1.0f;
+        float brightness = 1.0f;
+        float contrast = 1.0f;
+        float gamma = 1.0f;
+        float temperature{};
+        uint32_t tint = 0xFFFFFFFFu;
+        float vignette{};
+        uint32_t vignetteColor{};
+        float vignetteSoftness = 0.5f;
+        float bloom{};
+        float sharpen{};
+        float grain{};
+        float chromatic{};
+        float pixelate{};
+        float motionBlur{};
+        bool includeUi{};
+        bool includeHand = true;
+    };
+
+    struct SkyStyleSetRequest {
+        SkyStyle style;
+        int32_t ticks{};
+    };
+
+    struct LiquidStyleSetRequest {
+        bool lava{};
+        LiquidStyle style;
+        int32_t ticks{};
+    };
+
+    struct FoliageStyleSetRequest {
+        FoliageStyle style;
+        int32_t ticks{};
+    };
+
+    struct AmbientDustSetRequest {
+        AmbientDust dust;
+        int32_t ticks{};
+    };
+
+    struct FogDensitySetRequest {
+        float factor{};
+        float height{};
+        int32_t ticks{};
+    };
+
+    struct ColorGradeSetRequest {
+        ColorGrade grade;
+        int32_t ticks{};
+    };
+
+    struct BlockTintSetRequest {
+        std::vector<std::pair<std::string, uint32_t>> tints;
+    };
+
+    struct LightmapSetRequest {
+        std::vector<uint8_t> rgba;
+        int32_t ticks{};
+    };
+
+    struct RenderSwitches {
+        bool blockEntities = true;
+        bool particles = true;
+        bool vignette = true;
+        bool clouds = true;
+        bool sky = true;
+        bool weather = true;
+        bool entityShadows = true;
+        bool nameTags = true;
+        bool fireOverlay = true;
+        bool pumpkinOverlay = true;
+        bool liquidOverlay = true;
+        bool portalOverlay = true;
+        bool totemEffect = true;
+        bool hand = true;
+        bool enchantGlint = true;
+        bool armor = true;
+        bool itemFrames = true;
+        bool signsText = true;
+        bool beaconBeams = true;
+        bool breakParticles = true;
+        bool droppedItems = true;
+        bool arrowsInPlayers = true;
+    };
+
+    struct RenderLimits {
+        float entityDistance = -1.0f;
+        float blockEntityDistance = -1.0f;
+        float nameTagDistance = -1.0f;
+        int32_t particles = -1;
+        float textureFps = -1.0f;
+        float fireHeight = -1.0f;
+        float overlayAlpha = -1.0f;
+    };
+
+    struct HandAxes {
+        float scaleX = 1.0f;
+        float scaleY = 1.0f;
+        float scaleZ = 1.0f;
+        float offX = 1.0f;
+        float offY = 1.0f;
+        float offZ = 1.0f;
+        float swingSpeed = 1.0f;
+        float swingAngle = 1.0f;
+        bool equip = true;
+        float bob = 1.0f;
+        float sway = 1.0f;
+    };
+
+    struct GlintStyle {
+        uint32_t color{};
+        uint32_t uiColor{};
+        uint32_t armorColor{};
+        float speed = 1.0f;
+        float scale = 1.0f;
+        float strength = 1.0f;
+        std::string texture;
+    };
+
+    struct ActorMaterial {
+        uint64_t actor{};
+        std::string type;
+        uint32_t overlay{};
+        float overlayAmount{};
+        bool outline{};
+        uint32_t outlineColor{};
+        float outlineWidth = 1.0f;
+        bool throughWalls{};
+        float alpha = 1.0f;
+        bool fullbright{};
+        bool wireframe{};
+        uint32_t texture{};
+        int32_t ticks{};
+    };
+
+    struct NameTagStyle {
+        uint64_t actor{};
+        std::string text;
+        bool hidden{};
+        bool self{};
+        float scale = 1.0f;
+        uint32_t background{};
+        bool customBackground{};
+        float dy{};
+        int32_t ticks{};
+    };
+
+    struct WorldText {
+        std::string id;
+        std::string text;
+        double x{};
+        double y{};
+        double z{};
+        uint64_t actor{};
+        float scale = 1.0f;
+        uint32_t color = 0xFFFFFFFFu;
+        uint32_t background{};
+        bool billboard = true;
+        float yaw{};
+        float pitch{};
+        bool throughWalls{};
+        float maxDistance{};
+        int32_t ticks{};
+    };
+
+    struct WorldItem {
+        std::string id;
+        Item item;
+        double x{};
+        double y{};
+        double z{};
+        float yaw{};
+        float pitch{};
+        float roll{};
+        float scale = 1.0f;
+        int32_t light = -1;
+        int32_t ticks{};
+    };
+
+    struct GhostBlock {
+        int32_t x{};
+        int32_t y{};
+        int32_t z{};
+        std::string name;
+        uint32_t color = 0x80FFFFFFu;
+    };
+
+    struct RenderSwitchesSetRequest {
+        RenderSwitches switches;
+    };
+
+    struct RenderLimitsSetRequest {
+        RenderLimits limits;
+    };
+
+    struct ParticleFilterSetRequest {
+        std::vector<std::string> hidden;
+        std::vector<std::pair<std::string, float>> multipliers;
+    };
+
+    struct ActorFilterSetRequest {
+        std::vector<std::string> hiddenTypes;
+        std::vector<uint64_t> hiddenActors;
+    };
+
+    struct HandAxesSetRequest {
+        HandAxes axes;
+        int32_t ticks{};
+    };
+
+    struct HandUsePoseSetRequest {
+        std::string item;
+        HandUsePose pose{};
+        bool active{};
+    };
+
+    struct GlintStyleSetRequest {
+        GlintStyle style;
+        int32_t ticks{};
+    };
+
+    struct ActorMaterialSetRequest {
+        ActorMaterial material;
+    };
+
+    struct ActorMaterialClearRequest {
+        uint64_t actor{};
+        std::string type;
+    };
+
+    struct NameTagSetRequest {
+        NameTagStyle style;
+    };
+
+    struct WorldTextSetRequest {
+        WorldText text;
+    };
+
+    struct WorldItemSetRequest {
+        WorldItem item;
+    };
+
+    struct WorldPieceClearRequest {
+        std::string id;
+    };
+
+    struct GhostBlocksSetRequest {
+        std::string id;
+        std::vector<GhostBlock> blocks;
+    };
+
+    struct BlockHighlightSetRequest {
+        std::string id;
+        std::vector<std::string> names;
+        int32_t radius{};
+        uint32_t color{};
+        bool fill{};
+        bool throughWalls{};
+    };
+
+    struct ItemPhysicsTuneRequest {
+        float speed{};
+        float scale{};
+        float bounce{};
+        int32_t ticks{};
+    };
+
+    struct ActorCapeSetRequest {
+        uint64_t actor{};
+        uint32_t texture{};
+        bool elytra{};
+    };
+
+    struct ActorArmorSetRequest {
+        uint64_t actor{};
+        uint32_t hidden{};
+        float alpha{};
+        int32_t ticks{};
+    };
+
+    struct EventActorHurt {
+        uint64_t actor{};
+        uint64_t attacker{};
+        bool own{};
+        bool critical{};
+        double x{};
+        double y{};
+        double z{};
+    };
+
+    struct EventActorEffect {
+        std::string name;
+        int32_t levelEvent{};
+        int32_t data{};
+        double x{};
+        double y{};
+        double z{};
+        uint64_t actor{};
+        int32_t count{};
+        bool fromServer{};
+    };
+
+    struct EventSoundStarting {
+        uint64_t id{};
+        std::string name;
+        double x{};
+        double y{};
+        double z{};
+        float volume{};
+        float pitch{};
+        uint64_t actor{};
+        AudioCategory category{};
+        bool fromServer{};
+    };
+
+    struct EventLocalAttack {
+        uint64_t actor{};
+        double x{};
+        double y{};
+        double z{};
+        float reach{};
+        bool critical{};
+        bool sprinting{};
+    };
+
+    struct EventPotion {
+        uint64_t actor{};
+        EffectId effect{};
+        int32_t amplifier{};
+        int32_t ticks{};
+        bool added{};
+    };
+
+    struct EventTotem {
+        uint64_t actor{};
+        bool self{};
+    };
+
+    struct EventLocalBlock {
+        int32_t x{};
+        int32_t y{};
+        int32_t z{};
+        std::string name;
+        Face face{};
+    };
+
+    struct EventEquipment {
+        uint64_t actor{};
+        int32_t slot{};
+        Item item;
+    };
+
+    struct EventPlayerListed {
+        std::string uuid;
+        std::string name;
+        bool joined{};
+    };
+
+    struct EventBossbar {
+        int64_t id{};
+        std::string title;
+        float progress{};
+        bool removed{};
+    };
+
+    struct EventScoreboard {
+        std::string objective;
+        std::string title;
+    };
+
+    struct ActorDetails {
+        bool found{};
+        std::string type;
+        std::string name;
+        std::string nameTag;
+        std::string uuid;
+        uint64_t owner{};
+        uint64_t vehicle{};
+        std::vector<uint64_t> passengers;
+        float health{};
+        float maxHealth{};
+        int32_t armor{};
+        float absorption{};
+        std::vector<Effect> effects;
+        float width{};
+        float height{};
+        float eyeHeight{};
+        bool age{};
+        bool tamed{};
+        int32_t variant{};
+        float walkSpeed{};
+        float jumpStrength{};
+        int32_t hurtTicks{};
+        int32_t deathTicks{};
+        int32_t useTicks{};
+        bool usingItem{};
+        bool blocking{};
+        int32_t latencyMs = -1;
+    };
+
+    struct ActorPast {
+        uint32_t ageMs{};
+        double x{};
+        double y{};
+        double z{};
+        float yaw{};
+        bool onGround{};
+    };
+
+    struct ActorDetailsGetRequest {
+        uint64_t actor{};
+    };
+
+    struct ActorHistoryGetRequest {
+        uint64_t actor{};
+        uint32_t count{};
+    };
+
+    struct ActorHistoryGetResponse {
+        std::vector<ActorPast> positions;
+    };
+
+    struct ActorHurtShowRequest {
+        uint64_t actor{};
+        bool sound{};
+    };
+
+    struct ActorCritShowRequest {
+        uint64_t actor{};
+        bool enchanted{};
+    };
+
+    struct HurtFlashTuneRequest {
+        uint32_t durationMs{};
+        float shake{};
+        bool armor{};
+    };
+
+    struct SoundStartingEditRequest {
+        uint64_t id{};
+        std::string name;
+        float volume{};
+        float pitch{};
+    };
+
+    struct MovementRules {
+        bool java{};
+        float walkSpeed{};
+        float flySpeed{};
+        float gravity{};
+        float jumpVelocity{};
+        float stepHeight{};
+        float slipperiness{};
+        float itemSlowdown{};
+        float sneakFactor{};
+        float sprintFactor{};
+        float airControl{};
+    };
+
+    struct PredictedStep {
+        uint64_t tick{};
+        double x{};
+        double y{};
+        double z{};
+        double vx{};
+        double vy{};
+        double vz{};
+        bool onGround{};
+    };
+
+    struct EventCorrection {
+        uint64_t tick{};
+        double x{};
+        double y{};
+        double z{};
+        double dx{};
+        double dy{};
+        double dz{};
+        bool teleport{};
+    };
+
+    struct EventKnockback {
+        double vx{};
+        double vy{};
+        double vz{};
+        bool explosion{};
+    };
+
+    struct MovementRulesSetRequest {
+        MovementRules rules;
+        int32_t ticks{};
+    };
+
+    struct MovementPredictRequest {
+        MoveInput input;
+        float yaw{};
+        uint32_t steps{};
+    };
+
+    struct MovementPredictResponse {
+        std::vector<PredictedStep> path;
+    };
+
+    struct TrajectoryPredictRequest {
+        std::string item;
+        float charge{};
+    };
+
+    struct TrajectoryPredictResponse {
+        std::vector<PredictedStep> points;
+        RaycastHit hit;
+    };
+
+    struct InteractionStateGetResponse {
+        float attackCooldown{};
+        int32_t useCooldownTicks{};
+        int32_t breakCooldownTicks{};
+        float reach{};
+        float entityReach{};
+        bool usingItem{};
+        int32_t useTicks{};
+    };
+
+    struct ItemCooldownGetRequest {
+        std::string item;
+    };
+
+    struct ItemCooldownGetResponse {
+        uint32_t remainingMs{};
+        uint32_t totalMs{};
+    };
+
+    struct PixelImage {
+        int32_t width{};
+        int32_t height{};
+        std::vector<uint8_t> rgba;
+    };
+
+    struct PackDetails {
+        std::string id;
+        std::string name;
+        std::string description;
+        std::string version;
+        std::string uuid;
+        std::string subpack;
+        bool active{};
+        bool server{};
+        bool icon{};
+        uint64_t bytes{};
+    };
+
+    struct ServerListEntry {
+        std::string id;
+        std::string name;
+        std::string address;
+        int32_t port{};
+        bool java{};
+    };
+
+    struct OptionInfo {
+        std::string key;
+        std::string label;
+        SettingKind kind{};
+        double low{};
+        double high{};
+        double step{};
+        std::vector<std::string> choices;
+        std::string value;
+        std::string fallback;
+    };
+
+    struct SkinDetails {
+        bool found{};
+        bool slim{};
+        bool cape{};
+        bool persona{};
+        int32_t width{};
+        int32_t height{};
+        std::string geometry;
+    };
+
+    struct EventOptionChanged {
+        std::string key;
+        std::string from;
+        std::string to;
+    };
+
+    struct PackDetailsGetRequest {
+        bool installed{};
+    };
+
+    struct PackDetailsGetResponse {
+        std::vector<PackDetails> packs;
+    };
+
+    struct PackIconGetRequest {
+        std::string id;
+    };
+
+    struct PackFileReadRequest {
+        std::string path;
+    };
+
+    struct PackFileReadResponse {
+        bool found{};
+        std::string pack;
+        std::vector<uint8_t> data;
+    };
+
+    struct PackScreenOpenRequest {
+        std::string pack;
+    };
+
+    struct OptionInfoGetResponse {
+        std::vector<OptionInfo> options;
+    };
+
+    struct OptionOverrideRequest {
+        std::string key;
+        std::string value;
+        int32_t ticks{};
+    };
+
+    struct ServerListGetResponse {
+        std::vector<ServerListEntry> servers;
+    };
+
+    struct ServerListSetRequest {
+        ServerListEntry entry;
+        bool remove{};
+    };
+
+    struct ServerListSetResponse {
+        std::string id;
+    };
+
+    struct SkinDetailsGetRequest {
+        uint64_t actor{};
+    };
+
+    struct SkinImageGetRequest {
+        std::string uuid;
+        std::string part;
+    };
+
+    struct TabListStyleSetRequest {
+        std::string header;
+        std::string footer;
+        int32_t columns{};
+        bool faces{};
+        bool latencyNumbers{};
+    };
+
+    struct SystemInfo {
+        std::string os;
+        std::string cpu;
+        int32_t cpuThreads{};
+        float cpuLoad{};
+        float processCpuLoad{};
+        uint64_t processMemory{};
+        uint64_t usedMemory{};
+        uint64_t totalMemory{};
+        std::string gpu;
+        uint64_t gpuMemory{};
+        uint64_t gpuMemoryUsed{};
+        float gpuLoad{};
+        uint64_t uptimeSeconds{};
+        uint64_t sessionSeconds{};
+        int32_t utcOffsetMinutes{};
+        int32_t battery = -1;
+        bool charging{};
+        std::string locale;
+    };
+
+    struct MediaState {
+        bool available{};
+        std::string player;
+        std::string title;
+        std::string artist;
+        std::string album;
+        bool playing{};
+        uint64_t positionMs{};
+        uint64_t durationMs{};
+        bool hasCover{};
+    };
+
+    struct MediaCoverGetRequest {
+        int32_t size{};
+    };
+
+    struct MediaControlRequest {
+        MediaAction action{};
+        uint64_t positionMs{};
+    };
+
+    struct NarratorSayRequest {
+        std::string text;
+        bool interrupt{};
+    };
+
+    struct NotificationShowRequest {
+        std::string title;
+        std::string body;
+    };
+
+    struct MusicControlRequest {
+        std::string track;
+        uint32_t fadeMs{};
+        bool hold{};
+    };
+
+    struct MusicStateGetResponse {
+        bool playing{};
+        std::string track;
+        uint64_t positionMs{};
+        uint64_t durationMs{};
     };
 
     struct TimerSpec {

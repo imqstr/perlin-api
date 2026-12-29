@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v24)
+# Perlin mod API reference (schema v26)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -552,6 +552,162 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9A0E | ClientWaypointSet | `perlin_client_waypoint_set` | [ClientWaypointSetRequest](#clientwaypointsetrequest) | - | client | Control | Create or update an in-world HUD waypoint marker `@since(23)` `@category(ui)` |
 | 0x9A0F | ClientWaypointRemove | `perlin_client_waypoint_remove` | [ClientWaypointRemoveRequest](#clientwaypointremoverequest) | - | client | Control | Remove an in-world HUD waypoint marker `@since(23)` `@category(ui)` |
 | 0x9A10 | ClientWaypointClear | `perlin_client_waypoint_clear` | - | - | client | Control | Clear all plugin-owned HUD waypoint markers `@since(23)` `@category(ui)` |
+| 0x9B00 | PacketInterceptSet | `perlin_packet_intercept_set` | [PacketInterceptSetRequest](#packetinterceptsetrequest) | - | client | Packets, Control | Choose the play packets that raise PacketIntercept. Empty lists stop it `@since(26)` `@category(network)` |
+| 0x9B01 | PacketInterceptReplace | `perlin_packet_intercept_replace` | [PacketInterceptReplaceRequest](#packetinterceptreplacerequest) | - | client | Packets, Control | Inside PacketIntercept: deliver this in place of the original `@since(26)` `@category(network)` |
+| 0x9B02 | PacketInterceptAppend | `perlin_packet_intercept_append` | [PacketInterceptAppendRequest](#packetinterceptappendrequest) | - | client | Packets, Control | Inside PacketIntercept: deliver another packet of the same direction right before or after it `@since(26)` `@category(network)` |
+| 0x9B03 | PacketRuleSet | `perlin_packet_rule_set` | [PacketRuleSetRequest](#packetrulesetrequest) | - | client | Packets, Control | Create or replace a rule that runs in the client without a call per packet. At most 64 per plugin `@since(26)` `@category(network)` |
+| 0x9B04 | PacketRuleRemove | `perlin_packet_rule_remove` | [PacketRuleRemoveRequest](#packetruleremoverequest) | - | client | Packets, Control | Empty id removes all. flush delivers queued packets, otherwise they are discarded `@since(26)` `@category(network)` |
+| 0x9B05 | PacketRuleList | `perlin_packet_rule_list` | - | [PacketRuleListResponse](#packetrulelistresponse) | client | Packets | `@since(26)` `@category(network)` |
+| 0x9B06 | PacketHeldList | `perlin_packet_held_list` | [PacketHeldListRequest](#packetheldlistrequest) | [PacketHeldListResponse](#packetheldlistresponse) | client | Packets, Control | `@since(26)` `@category(network)` |
+| 0x9B07 | PacketHeldRead | `perlin_packet_held_read` | [PacketHeldReadRequest](#packetheldreadrequest) | [PacketHeldReadResponse](#packetheldreadresponse) | client | Packets, Control | `@since(26)` `@category(network)` |
+| 0x9B08 | PacketHeldReplace | `perlin_packet_held_replace` | [PacketHeldReplaceRequest](#packetheldreplacerequest) | - | client | Packets, Control | Change a held packet. It stays in the queue `@since(26)` `@category(network)` |
+| 0x9B09 | PacketHeldRelease | `perlin_packet_held_release` | [PacketHeldReleaseRequest](#packetheldreleaserequest) | - | client | Packets, Control | Deliver or discard held packets in the given order; any token of the queue is allowed `@since(26)` `@category(network)` |
+| 0x9B0A | PacketHeldFlush | `perlin_packet_held_flush` | [PacketHeldFlushRequest](#packetheldflushrequest) | [PacketHeldFlushResponse](#packetheldflushresponse) | client | Packets, Control | Oldest first. count 0 means all; empty rule means every rule `@since(26)` `@category(network)` |
+| 0x9B0B | PacketDecode | `perlin_packet_decode` | [PacketDecodeRequest](#packetdecoderequest) | [PacketDecodeResponse](#packetdecoderesponse) | client | Packets | Read a packet of the connected protocol version by field names `@since(26)` `@category(network)` |
+| 0x9B0C | PacketEncode | `perlin_packet_encode` | [PacketEncodeRequest](#packetencoderequest) | [PacketEncodeResponse](#packetencoderesponse) | client | Packets | Build a packet of the connected protocol version. Fields left out keep their wire default `@since(26)` `@category(network)` |
+| 0x9B0D | PacketFieldsSet | `perlin_packet_fields_set` | [PacketFieldsSetRequest](#packetfieldssetrequest) | [PacketFieldsSetResponse](#packetfieldssetresponse) | client | Packets | Change only the listed fields of an existing body `@since(26)` `@category(network)` |
+| 0x9B0E | PacketTypes | `perlin_packet_types` | - | [PacketTypesResponse](#packettypesresponse) | client | - | Packets of the connected protocol version `@since(26)` `@category(network)` |
+| 0x9B0F | PacketSendMany | `perlin_packet_send_many` | [PacketSendManyRequest](#packetsendmanyrequest) | - | client | Packets | Send or, with outgoing false and Control, inject up to 256 packets in one flush. Nothing is submitted when an entry is refused `@since(26)` `@category(network)` |
+| 0x9B20 | LocalFormShow | `perlin_local_form_show` | [LocalFormShowRequest](#localformshowrequest) | - | client | - | Open or replace a form of this plugin in the same screen that shows forms of servers. Nothing is sent `@since(26)` `@category(ui)` |
+| 0x9B21 | LocalFormClose | `perlin_local_form_close` | [LocalFormCloseRequest](#localformcloserequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B22 | FormButtonsGet | `perlin_form_buttons_get` | [FormButtonsGetRequest](#formbuttonsgetrequest) | [FormButtonsGetResponse](#formbuttonsgetresponse) | client | Control | Buttons of the open server form with their pictures; press one with ClientFormChoose `@since(26)` `@category(ui)` |
+| 0x9B23 | FormTextSet | `perlin_form_text_set` | [FormTextSetRequest](#formtextsetrequest) | - | client | Control | Change what the open server form shows. The answer keeps the original indices `@since(26)` `@category(ui)` |
+| 0x9B24 | FormReopen | `perlin_form_reopen` | [FormReopenRequest](#formreopenrequest) | [FormReopenResponse](#formreopenresponse) | client | Control | Show the last server form again if it has not been answered `@since(26)` `@category(ui)` |
+| 0x9B30 | GamepadList | `perlin_gamepad_list` | - | [GamepadListResponse](#gamepadlistresponse) | client | - | `@since(26)` `@category(input)` |
+| 0x9B31 | GamepadRumble | `perlin_gamepad_rumble` | [GamepadRumbleRequest](#gamepadrumblerequest) | - | client | - | `@since(26)` `@category(input)` |
+| 0x9B32 | GamepadLight | `perlin_gamepad_light` | [GamepadLightRequest](#gamepadlightrequest) | - | client | - | `@since(26)` `@category(input)` |
+| 0x9B33 | MotionSensorGet | `perlin_motion_sensor_get` | - | [MotionSensorGetResponse](#motionsensorgetresponse) | client | - | Radians per second and metres per second squared, from the gamepad in use or the device `@since(26)` `@category(input)` |
+| 0x9B34 | TouchPointsGet | `perlin_touch_points_get` | - | [TouchPointsGetResponse](#touchpointsgetresponse) | client | - | `@since(26)` `@category(input)` |
+| 0x9B35 | KeyboardShow | `perlin_keyboard_show` | [KeyboardShowRequest](#keyboardshowrequest) | - | client | - | On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle `@since(26)` `@category(input)` |
+| 0x9B36 | KeyboardStateGet | `perlin_keyboard_state_get` | - | [KeyboardStateGetResponse](#keyboardstategetresponse) | client | - | `@since(26)` `@category(input)` |
+| 0x9B37 | ActionConsume | `perlin_action_consume` | [ActionConsumeRequest](#actionconsumerequest) | - | client | Control | Keep an action from the game while the lease lasts, in play and in screens; 0 ends it `@since(26)` `@category(input)` |
+| 0x9B38 | ActionPress | `perlin_action_press` | [ActionPressRequest](#actionpressrequest) | - | client | Control | Hold a native action by name for a number of ticks `@since(26)` `@category(input)` |
+| 0x9B39 | MoveInputSet | `perlin_move_input_set` | [MoveInputSetRequest](#moveinputsetrequest) | - | client | Control | Replace the movement input before the movement step. Collision and speed rules stay those of the server `@since(26)` `@category(input)` |
+| 0x9B3A | MoveInputGet | `perlin_move_input_get` | - | [MoveInputGetResponse](#moveinputgetresponse) | client | - | What the devices ask for, before MoveInputSet `@since(26)` `@category(input)` |
+| 0x9B3B | ScreenMovementSet | `perlin_screen_movement_set` | [ScreenMovementSetRequest](#screenmovementsetrequest) | - | client | Control | Movement keys keep working while one of these screens is open and no text field has the focus `@since(26)` `@category(input)` |
+| 0x9B3C | CursorSet | `perlin_cursor_set` | [CursorSetRequest](#cursorsetrequest) | - | client | Control | arrow, text, hand, move, resize_h, resize_v, wait; empty gives it back to the game `@since(26)` `@category(input)` |
+| 0x9B3D | PointerMove | `perlin_pointer_move` | [PointerMoveRequest](#pointermoverequest) | - | client | Control | Framebuffer pixels, while a screen is open `@since(26)` `@category(input)` |
+| 0x9B40 | PointerSlotGet | `perlin_pointer_slot_get` | - | [PointerSlot](#pointerslot) | client | - | `@since(26)` `@category(inventory)` |
+| 0x9B41 | SlotRectsGet | `perlin_slot_rects_get` | - | [SlotRectsGetResponse](#slotrectsgetresponse) | client | - | Every item slot of the open screen `@since(26)` `@category(inventory)` |
+| 0x9B42 | ItemDetailsGet | `perlin_item_details_get` | [ItemDetailsGetRequest](#itemdetailsgetrequest) | [ItemDetails](#itemdetails) | client | - | `@since(26)` `@category(inventory)` |
+| 0x9B43 | ItemNbtGet | `perlin_item_nbt_get` | [ItemNbtGetRequest](#itemnbtgetrequest) | [ItemNbtGetResponse](#itemnbtgetresponse) | client | - | Raw tag as network little endian NBT, or as JSON text `@since(26)` `@category(inventory)` |
+| 0x9B44 | ActorItemDetails | `perlin_actor_item_details` | [ActorItemDetailsRequest](#actoritemdetailsrequest) | [ItemDetails](#itemdetails) | client | - | `@since(26)` `@category(entity)` |
+| 0x9B45 | ItemTraitsGet | `perlin_item_traits_get` | [ItemTraitsGetRequest](#itemtraitsgetrequest) | [ItemTraits](#itemtraits) | client | - | `@since(26)` `@category(inventory)` |
+| 0x9B46 | BlockEntityDetailsGet | `perlin_block_entity_details_get` | [BlockEntityDetailsGetRequest](#blockentitydetailsgetrequest) | [BlockEntityDetails](#blockentitydetails) | client | - | `@since(26)` `@category(world)` |
+| 0x9B47 | LastContainerGet | `perlin_last_container_get` | [LastContainerGetRequest](#lastcontainergetrequest) | [EventContainerContent](#eventcontainercontent) | client | - | Contents of the container, or of the ender chest, opened last in this session `@since(26)` `@category(inventory)` |
+| 0x9B48 | SlotMoveMany | `perlin_slot_move_many` | [SlotMoveManyRequest](#slotmovemanyrequest) | [SlotMoveManyResponse](#slotmovemanyresponse) | client | Control | Queue swaps between slot addresses through native inventory actions `@since(26)` `@category(inventory)` |
+| 0x9B49 | SlotLockSet | `perlin_slot_lock_set` | [SlotLockSetRequest](#slotlocksetrequest) | - | client | Control | The player cannot move, drop or swap these slots. Replaces the previous list `@since(26)` `@category(inventory)` |
+| 0x9B4A | RecipeBookSet | `perlin_recipe_book_set` | [RecipeBookSetRequest](#recipebooksetrequest) | - | client | Control | `@since(26)` `@category(inventory)` |
+| 0x9B4B | RecipeBookGet | `perlin_recipe_book_get` | - | [RecipeBookGetResponse](#recipebookgetresponse) | client | - | `@since(26)` `@category(inventory)` |
+| 0x9B50 | TooltipStyleSet | `perlin_tooltip_style_set` | [TooltipStyleSetRequest](#tooltipstylesetrequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B51 | TooltipReplace | `perlin_tooltip_replace` | [TooltipReplaceRequest](#tooltipreplacerequest) | - | client | - | Inside the Tooltip event: replace every line `@since(26)` `@category(ui)` |
+| 0x9B52 | TooltipItems | `perlin_tooltip_items` | [TooltipItemsRequest](#tooltipitemsrequest) | - | client | - | Inside the Tooltip event: draw a slot grid under the text, such as a shulker box preview `@since(26)` `@category(ui)` |
+| 0x9B53 | TooltipImageAdd | `perlin_tooltip_image_add` | [TooltipImageAddRequest](#tooltipimageaddrequest) | - | client | - | Inside the Tooltip event `@since(26)` `@category(ui)` |
+| 0x9B54 | TooltipRectGet | `perlin_tooltip_rect_get` | - | [TooltipRectGetResponse](#tooltiprectgetresponse) | client | - | `@since(26)` `@category(ui)` |
+| 0x9B60 | ChatShow | `perlin_chat_show` | [ChatShowRequest](#chatshowrequest) | [ChatShowResponse](#chatshowresponse) | client | - | Local line of up to 64 parts that can be clicked and hovered `@since(26)` `@category(chat)` |
+| 0x9B61 | ChatLinesGet | `perlin_chat_lines_get` | [ChatLinesGetRequest](#chatlinesgetrequest) | [ChatLinesGetResponse](#chatlinesgetresponse) | client | - | Newest first, with stable ids `@since(26)` `@category(chat)` |
+| 0x9B62 | ChatLineEdit | `perlin_chat_line_edit` | [ChatLineEditRequest](#chatlineeditrequest) | - | client | Control | Change a shown line in place `@since(26)` `@category(chat)` |
+| 0x9B63 | ChatLineRemove | `perlin_chat_line_remove` | [ChatLineRemoveRequest](#chatlineremoverequest) | - | client | Control | Empty clears the chat `@since(26)` `@category(chat)` |
+| 0x9B64 | ChatLineStylesSet | `perlin_chat_line_styles_set` | [ChatLineStylesSetRequest](#chatlinestylessetrequest) | - | client | - | Move, fade and scale single lines, for entrance animations. Replaces the previous list `@since(26)` `@category(chat)` `@hot` |
+| 0x9B65 | ChatInputGet | `perlin_chat_input_get` | - | [ChatInputGetResponse](#chatinputgetresponse) | client | Control | `@since(26)` `@category(chat)` |
+| 0x9B66 | ChatInputSet | `perlin_chat_input_set` | [ChatInputSetRequest](#chatinputsetrequest) | - | client | Control | With open the chat screen opens. The text is not sent `@since(26)` `@category(chat)` |
+| 0x9B67 | ChatViewGet | `perlin_chat_view_get` | - | [ChatView](#chatview) | client | - | `@since(26)` `@category(chat)` |
+| 0x9B68 | ChatScrollSet | `perlin_chat_scroll_set` | [ChatScrollSetRequest](#chatscrollsetrequest) | - | client | - | `@since(26)` `@category(chat)` |
+| 0x9B69 | ChatSuggestionsSet | `perlin_chat_suggestions_set` | [ChatSuggestionsSetRequest](#chatsuggestionssetrequest) | - | client | - | Offer completions for the text after replaceFrom while the chat is open `@since(26)` `@category(chat)` |
+| 0x9B70 | CommandArguments | `perlin_command_arguments` | [CommandArgumentsRequest](#commandargumentsrequest) | - | client | - | Arguments of a command this plugin registered, for highlighting and completion `@since(26)` `@category(chat)` |
+| 0x9B71 | CommandSuggestReply | `perlin_command_suggest_reply` | [CommandSuggestReplyRequest](#commandsuggestreplyrequest) | - | client | - | `@since(26)` `@category(chat)` |
+| 0x9B80 | HudControlsSet | `perlin_hud_controls_set` | [HudControlsSetRequest](#hudcontrolssetrequest) | - | client | - | Replaces this plugin's list. Covers coordinates, day counter, boss bars, scoreboard, titles, and controls added by packs `@since(26)` `@category(ui)` |
+| 0x9B81 | HudControlsGet | `perlin_hud_controls_get` | - | [HudControlsGetResponse](#hudcontrolsgetresponse) | client | - | `@since(26)` `@category(ui)` |
+| 0x9B82 | HotbarViewSet | `perlin_hotbar_view_set` | [HotbarViewSetRequest](#hotbarviewsetrequest) | - | client | - | Presentation only; the selected slot of the game stays `@since(26)` `@category(ui)` |
+| 0x9B83 | HudBarSet | `perlin_hud_bar_set` | [HudBarSetRequest](#hudbarsetrequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B84 | HudTextSet | `perlin_hud_text_set` | [HudTextSetRequest](#hudtextsetrequest) | - | client | - | Replace the text of a HUD label. Empty restores it `@since(26)` `@category(ui)` |
+| 0x9B85 | ScoreboardStyleSet | `perlin_scoreboard_style_set` | [ScoreboardStyleSetRequest](#scoreboardstylesetrequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B86 | ActionBarSet | `perlin_action_bar_set` | [ActionBarSetRequest](#actionbarsetrequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B87 | BossbarAdd | `perlin_bossbar_add` | [BossbarAddRequest](#bossbaraddrequest) | - | client | - | Local boss bar. Create or replace `@since(26)` `@category(ui)` |
+| 0x9B88 | BossbarDrop | `perlin_bossbar_drop` | [BossbarDropRequest](#bossbardroprequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B90 | LayerBlendSet | `perlin_layer_blend_set` | [LayerBlendSetRequest](#layerblendsetrequest) | - | client | - | `@since(26)` `@category(gfx)` |
+| 0x9B91 | LayerClipSet | `perlin_layer_clip_set` | [LayerClipSetRequest](#layerclipsetrequest) | - | client | - | Rounded clip of a gfx or ui layer. Zero width removes it `@since(26)` `@category(gfx)` |
+| 0x9B92 | LayerTransformSet | `perlin_layer_transform_set` | [LayerTransformSetRequest](#layertransformsetrequest) | - | client | - | Move, scale, turn or fade a retained layer without sending it again `@since(26)` `@category(gfx)` `@hot` |
+| 0x9B93 | LayerBlurSet | `perlin_layer_blur_set` | [LayerBlurSetRequest](#layerblursetrequest) | - | client | - | Blur what lies below the layer inside these rectangles, before the layer is drawn `@since(26)` `@category(gfx)` `@hot` |
+| 0x9B94 | GameTextDraw | `perlin_game_text_draw` | [GameTextDrawRequest](#gametextdrawrequest) | - | client | - | Text with formatting codes in the font of the game, in GUI pixels `@since(26)` `@category(gfx)` `@hot` |
+| 0x9B95 | GameTextMeasure | `perlin_game_text_measure` | [GameTextMeasureRequest](#gametextmeasurerequest) | [GameTextMeasureResponse](#gametextmeasureresponse) | client | - | `@since(26)` `@category(gfx)` |
+| 0x9B96 | FontLoad | `perlin_font_load` | [FontLoadRequest](#fontloadrequest) | - | client | - | Font file of the plugin for GameTextRun `@since(26)` `@category(gfx)` |
+| 0x9B97 | FontGlyphsGet | `perlin_font_glyphs_get` | [FontGlyphsGetRequest](#fontglyphsgetrequest) | [FontGlyphsGetResponse](#fontglyphsgetresponse) | client | - | `@since(26)` `@category(gfx)` |
+| 0x9B98 | PackTextureUse | `perlin_pack_texture_use` | [PackTextureUseRequest](#packtextureuserequest) | [PackTextureUseResponse](#packtextureuseresponse) | client | - | Texture of the active packs as a gfx texture. It follows pack changes `@since(26)` `@category(gfx)` |
+| 0x9B99 | ItemIconsDraw | `perlin_item_icons_draw` | [ItemIconsDrawRequest](#itemiconsdrawrequest) | - | client | - | Items as the game draws them, 3D blocks and glint included `@since(26)` `@category(gfx)` `@hot` |
+| 0x9B9A | DollSet | `perlin_doll_set` | [DollSetRequest](#dollsetrequest) | - | client | - | Draw an actor into a rectangle of the screen. At most 16 per plugin `@since(26)` `@category(render)` `@hot` |
+| 0x9B9B | DollClear | `perlin_doll_clear` | [DollClearRequest](#dollclearrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9B9C | NativeDollSet | `perlin_native_doll_set` | [NativeDollSetRequest](#nativedollsetrequest) | - | client | - | The paper doll of the HUD `@since(26)` `@category(ui)` |
+| 0x9B9D | FrameCapture | `perlin_frame_capture` | [FrameCaptureRequest](#framecapturerequest) | - | client | Gpu | Copy a coming frame; the FrameCaptured event brings it. Zero size keeps the framebuffer size `@since(26)` `@category(gfx)` |
+| 0x9BA0 | ScreenTransitionSet | `perlin_screen_transition_set` | [ScreenTransitionSetRequest](#screentransitionsetrequest) | - | client | Control | Entrance and exit animation of native screens. Zero times remove it `@since(26)` `@category(ui)` |
+| 0x9BA1 | ScreenViewSet | `perlin_screen_view_set` | [ScreenViewSetRequest](#screenviewsetrequest) | - | client | Control | Opacity and placement of the open screen, player model and items included `@since(26)` `@category(ui)` `@hot` |
+| 0x9BA2 | ScreenWidgetsGet | `perlin_screen_widgets_get` | - | [ScreenWidgetsGetResponse](#screenwidgetsgetresponse) | client | Control | Interactive widgets of the open screen; typed text is left out `@since(26)` `@category(ui)` |
+| 0x9BA3 | ScreenWidgetPress | `perlin_screen_widget_press` | [ScreenWidgetPressRequest](#screenwidgetpressrequest) | - | client | Control | `@since(26)` `@category(ui)` |
+| 0x9BA4 | ScreenClose | `perlin_screen_close` | - | - | client | Control | Close the open native screen the way Escape does `@since(26)` `@category(ui)` |
+| 0x9BA5 | ScreenRouteOpen | `perlin_screen_route_open` | [ScreenRouteOpenRequest](#screenrouteopenrequest) | [ScreenRouteOpenResponse](#screenrouteopenresponse) | client | Control | servers, worlds, settings, settings/video, packs, skins, mods and other pages from ScreenRoutes `@since(26)` `@category(ui)` |
+| 0x9BA6 | ScreenRoutes | `perlin_screen_routes` | - | [ScreenRoutesResponse](#screenroutesresponse) | client | - | `@since(26)` `@category(ui)` |
+| 0x9BA7 | WindowDrag | `perlin_window_drag` | [WindowDragRequest](#windowdragrequest) | - | client | - | Area of a plugin screen that drags the window with this id; releases and touch are followed by the client. Zero width removes it `@since(26)` `@category(ui)` |
+| 0x9BA8 | WindowDragGet | `perlin_window_drag_get` | [WindowDragGetRequest](#windowdraggetrequest) | [WindowDragGetResponse](#windowdraggetresponse) | client | - | `@since(26)` `@category(ui)` |
+| 0x9BA9 | JsonUiPatch | `perlin_json_ui_patch` | [JsonUiPatchRequest](#jsonuipatchrequest) | - | client | Control | Lay a JSON UI definition over the active packs, with the rules of pack UI files. Empty json removes it `@since(26)` `@category(ui)` |
+| 0x9BAA | JsonUiBindingSet | `perlin_json_ui_binding_set` | [JsonUiBindingSetRequest](#jsonuibindingsetrequest) | - | client | Control | Value for a binding name used by JsonUiPatch `@since(26)` `@category(ui)` `@hot` |
+| 0x9BB0 | SkyStyleSet | `perlin_sky_style_set` | [SkyStyleSetRequest](#skystylesetrequest) | - | client | - | Only the chosen fields change `@since(26)` `@category(render)` |
+| 0x9BB1 | LiquidStyleSet | `perlin_liquid_style_set` | [LiquidStyleSetRequest](#liquidstylesetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BB2 | FoliageStyleSet | `perlin_foliage_style_set` | [FoliageStyleSetRequest](#foliagestylesetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BB3 | AmbientDustSet | `perlin_ambient_dust_set` | [AmbientDustSetRequest](#ambientdustsetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BB4 | FogStateGet | `perlin_fog_state_get` | - | [FogState](#fogstate) | client | - | Fog of the last frame before overrides of plugins `@since(26)` `@category(render)` |
+| 0x9BB5 | FogDensitySet | `perlin_fog_density_set` | [FogDensitySetRequest](#fogdensitysetrequest) | - | client | - | Multiply the fog of the game; height adds ground fog up to that level `@since(26)` `@category(render)` |
+| 0x9BB6 | ColorGradeSet | `perlin_color_grade_set` | [ColorGradeSetRequest](#colorgradesetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BB7 | BlockTintSet | `perlin_block_tint_set` | [BlockTintSetRequest](#blocktintsetrequest) | - | client | - | Colour multiplied with blocks by name, custom blocks included. Replaces the previous list `@since(26)` `@category(render)` |
+| 0x9BB8 | LightmapSet | `perlin_lightmap_set` | [LightmapSetRequest](#lightmapsetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BC0 | RenderSwitchesSet | `perlin_render_switches_set` | [RenderSwitchesSetRequest](#renderswitchessetrequest) | - | client | - | Something is drawn only when no plugin turned it off `@since(26)` `@category(render)` |
+| 0x9BC1 | RenderLimitsSet | `perlin_render_limits_set` | [RenderLimitsSetRequest](#renderlimitssetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BC2 | ParticleFilterSet | `perlin_particle_filter_set` | [ParticleFilterSetRequest](#particlefiltersetrequest) | - | client | - | Particle effects by name; * is the default for the rest `@since(26)` `@category(render)` |
+| 0x9BC3 | ActorFilterSet | `perlin_actor_filter_set` | [ActorFilterSetRequest](#actorfiltersetrequest) | - | client | - | Not drawn; they still exist and can be hit `@since(26)` `@category(render)` |
+| 0x9BC4 | HandAxesSet | `perlin_hand_axes_set` | [HandAxesSetRequest](#handaxessetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BC5 | HandUsePoseSet | `perlin_hand_use_pose_set` | [HandUsePoseSetRequest](#handuseposesetrequest) | - | client | - | Pose of a used item in first and third person. active holds the pose without using the item `@since(26)` `@category(render)` |
+| 0x9BC6 | GlintStyleSet | `perlin_glint_style_set` | [GlintStyleSetRequest](#glintstylesetrequest) | - | client | - | Separate glint colours for the world, the UI and armor `@since(26)` `@category(render)` |
+| 0x9BC7 | ActorMaterialSet | `perlin_actor_material_set` | [ActorMaterialSetRequest](#actormaterialsetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BC8 | ActorMaterialClear | `perlin_actor_material_clear` | [ActorMaterialClearRequest](#actormaterialclearrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BC9 | NameTagSet | `perlin_name_tag_set` | [NameTagSetRequest](#nametagsetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BCA | WorldTextSet | `perlin_world_text_set` | [WorldTextSetRequest](#worldtextsetrequest) | - | client | - | `@since(26)` `@category(render)` `@hot` |
+| 0x9BCB | WorldItemSet | `perlin_world_item_set` | [WorldItemSetRequest](#worlditemsetrequest) | - | client | - | `@since(26)` `@category(render)` `@hot` |
+| 0x9BCC | WorldPieceClear | `perlin_world_piece_clear` | [WorldPieceClearRequest](#worldpiececlearrequest) | - | client | - | Remove a WorldText or WorldItem. Empty removes all of this plugin `@since(26)` `@category(render)` |
+| 0x9BCD | GhostBlocksSet | `perlin_ghost_blocks_set` | [GhostBlocksSetRequest](#ghostblockssetrequest) | - | client | - | Translucent block models without collision, for schematics and placement previews. Empty removes them `@since(26)` `@category(render)` |
+| 0x9BCE | BlockHighlightSet | `perlin_block_highlight_set` | [BlockHighlightSetRequest](#blockhighlightsetrequest) | - | client | - | Outline loaded blocks by name; the client keeps the list current. Empty names removes it `@since(26)` `@category(render)` |
+| 0x9BCF | ItemPhysicsTune | `perlin_item_physics_tune` | [ItemPhysicsTuneRequest](#itemphysicstunerequest) | - | client | - | Added to ItemPhysicsOverride `@since(26)` `@category(render)` |
+| 0x9BD0 | ActorCapeSet | `perlin_actor_cape_set` | [ActorCapeSetRequest](#actorcapesetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BD1 | ActorArmorSet | `perlin_actor_armor_set` | [ActorArmorSetRequest](#actorarmorsetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BE0 | ActorDetailsGet | `perlin_actor_details_get` | [ActorDetailsGetRequest](#actordetailsgetrequest) | [ActorDetails](#actordetails) | client | - | `@since(26)` `@category(entity)` |
+| 0x9BE1 | ActorHistoryGet | `perlin_actor_history_get` | [ActorHistoryGetRequest](#actorhistorygetrequest) | [ActorHistoryGetResponse](#actorhistorygetresponse) | client | - | Positions the server sent, newest first, before interpolation `@since(26)` `@category(entity)` |
+| 0x9BE2 | ActorHurtShow | `perlin_actor_hurt_show` | [ActorHurtShowRequest](#actorhurtshowrequest) | - | client | - | Play the hurt flash. Nothing is sent and health stays `@since(26)` `@category(entity)` |
+| 0x9BE3 | ActorCritShow | `perlin_actor_crit_show` | [ActorCritShowRequest](#actorcritshowrequest) | - | client | - | Particles of a critical or enchanted hit `@since(26)` `@category(entity)` |
+| 0x9BE4 | HurtFlashTune | `perlin_hurt_flash_tune` | [HurtFlashTuneRequest](#hurtflashtunerequest) | - | client | - | Zero duration restores the default `@since(26)` `@category(render)` |
+| 0x9BE5 | SoundStartingEdit | `perlin_sound_starting_edit` | [SoundStartingEditRequest](#soundstartingeditrequest) | - | client | - | Inside SoundStarting: change this one sound. An empty name keeps it `@since(26)` `@category(audio)` |
+| 0x9BF0 | MovementRulesGet | `perlin_movement_rules_get` | - | [MovementRules](#movementrules) | client | - | `@since(26)` `@category(player)` |
+| 0x9BF1 | MovementRulesSet | `perlin_movement_rules_set` | [MovementRulesSetRequest](#movementrulessetrequest) | - | client | Control | `@since(26)` `@category(player)` |
+| 0x9BF2 | MovementPredict | `perlin_movement_predict` | [MovementPredictRequest](#movementpredictrequest) | [MovementPredictResponse](#movementpredictresponse) | client | - | Simulate the coming steps without moving the player `@since(26)` `@category(player)` |
+| 0x9BF3 | TrajectoryPredict | `perlin_trajectory_predict` | [TrajectoryPredictRequest](#trajectorypredictrequest) | [TrajectoryPredictResponse](#trajectorypredictresponse) | client | - | Path of a projectile thrown now with this item `@since(26)` `@category(world)` |
+| 0x9BF4 | InteractionStateGet | `perlin_interaction_state_get` | - | [InteractionStateGetResponse](#interactionstategetresponse) | client | - | `@since(26)` `@category(player)` |
+| 0x9BF5 | ItemCooldownGet | `perlin_item_cooldown_get` | [ItemCooldownGetRequest](#itemcooldowngetrequest) | [ItemCooldownGetResponse](#itemcooldowngetresponse) | client | - | `@since(26)` `@category(player)` |
+| 0x9C00 | PackDetailsGet | `perlin_pack_details_get` | [PackDetailsGetRequest](#packdetailsgetrequest) | [PackDetailsGetResponse](#packdetailsgetresponse) | client | - | Active packs, highest first, or everything installed `@since(26)` `@category(resources)` |
+| 0x9C01 | PackIconGet | `perlin_pack_icon_get` | [PackIconGetRequest](#packicongetrequest) | [PixelImage](#pixelimage) | client | - | `@since(26)` `@category(resources)` |
+| 0x9C02 | PackFileRead | `perlin_pack_file_read` | [PackFileReadRequest](#packfilereadrequest) | [PackFileReadResponse](#packfilereadresponse) | client | Files | File as resolved through the active stack `@since(26)` `@category(resources)` |
+| 0x9C03 | PackScreenOpen | `perlin_pack_screen_open` | [PackScreenOpenRequest](#packscreenopenrequest) | - | client | - | Settings of a pack, also inside a world `@since(26)` `@category(resources)` |
+| 0x9C04 | OptionInfoGet | `perlin_option_info_get` | - | [OptionInfoGetResponse](#optioninfogetresponse) | client | - | `@since(26)` `@category(options)` |
+| 0x9C05 | OptionOverride | `perlin_option_override` | [OptionOverrideRequest](#optionoverriderequest) | - | client | Control | Use another value without saving it. Empty value ends it. Covers volumes, skins3d and FOV `@since(26)` `@category(options)` |
+| 0x9C06 | ServerListGet | `perlin_server_list_get` | - | [ServerListGetResponse](#serverlistgetresponse) | client | Control | `@since(26)` `@category(network)` |
+| 0x9C07 | ServerListSet | `perlin_server_list_set` | [ServerListSetRequest](#serverlistsetrequest) | [ServerListSetResponse](#serverlistsetresponse) | client | Control | `@since(26)` `@category(network)` |
+| 0x9C08 | SkinDetailsGet | `perlin_skin_details_get` | [SkinDetailsGetRequest](#skindetailsgetrequest) | [SkinDetails](#skindetails) | client | - | `@since(26)` `@category(entity)` |
+| 0x9C09 | SkinImageGet | `perlin_skin_image_get` | [SkinImageGetRequest](#skinimagegetrequest) | [PixelImage](#pixelimage) | client | - | `@since(26)` `@category(entity)` |
+| 0x9C0A | TabListStyleSet | `perlin_tab_list_style_set` | [TabListStyleSetRequest](#tabliststylesetrequest) | - | client | - | Empty text and 0 columns keep what the server sent `@since(26)` `@category(ui)` |
+| 0x9C10 | SystemInfoGet | `perlin_system_info_get` | - | [SystemInfo](#systeminfo) | client | - | `@since(26)` `@category(core)` |
+| 0x9C11 | MediaStateGet | `perlin_media_state_get` | - | [MediaState](#mediastate) | client | Control | Player of the operating system. Needs Control because it tells what the user listens to `@since(26)` `@category(audio)` |
+| 0x9C12 | MediaCoverGet | `perlin_media_cover_get` | [MediaCoverGetRequest](#mediacovergetrequest) | [PixelImage](#pixelimage) | client | Control | `@since(26)` `@category(audio)` |
+| 0x9C13 | MediaControl | `perlin_media_control` | [MediaControlRequest](#mediacontrolrequest) | - | client | Control | `@since(26)` `@category(audio)` |
+| 0x9C14 | NarratorSay | `perlin_narrator_say` | [NarratorSayRequest](#narratorsayrequest) | - | client | - | `@since(26)` `@category(audio)` |
+| 0x9C15 | NotificationShow | `perlin_notification_show` | [NotificationShowRequest](#notificationshowrequest) | - | client | Control | Desktop notification, only while the window is not focused `@since(26)` `@category(ui)` |
+| 0x9C16 | MusicControl | `perlin_music_control` | [MusicControlRequest](#musiccontrolrequest) | - | client | Control | Play a music definition of the game. Empty stops the music; hold keeps the game from starting its own `@since(26)` `@category(audio)` |
+| 0x9C17 | MusicStateGet | `perlin_music_state_get` | - | [MusicStateGetResponse](#musicstategetresponse) | client | - | `@since(26)` `@category(audio)` |
 
 ## Events
 
@@ -637,6 +793,31 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 78 | ModChannel | [EventModChannel](#eventmodchannel) | client, server | `@since(3)` `@category(mods)` |
 | 79 | ContentAnnounced | [EventContentAnnounced](#eventcontentannounced) | client | the server sent its content list; ContentList has it `@since(3)` `@category(content)` |
 | 80 | ScreenReplaceFrame | [EventScreenReplace](#eventscreenreplace) | client | `@since(4)` `@cancellable` `@hot` `@category(ui)` |
+| 81 | GamepadInput | [EventGamepadInput](#eventgamepadinput) | client | `@since(26)` `@cancellable` `@hot` `@category(input)` |
+| 82 | TouchInput | [EventTouchInput](#eventtouchinput) | client | `@since(26)` `@cancellable` `@hot` `@category(input)` |
+| 83 | ContainerContent | [EventContainerContent](#eventcontainercontent) | client | Contents of an opened container arrived `@since(26)` `@category(inventory)` |
+| 84 | ChatLineAdded | [EventChatLine](#eventchatline) | client | `@since(26)` `@category(chat)` |
+| 85 | ChatClicked | [EventChatClicked](#eventchatclicked) | client | A Plugin part of this plugin was clicked `@since(26)` `@category(chat)` |
+| 86 | ChatInputChanged | [EventChatInput](#eventchatinput) | client | `@since(26)` `@category(chat)` |
+| 87 | CommandSuggest | [EventCommandSuggest](#eventcommandsuggest) | client | `@since(26)` `@category(chat)` |
+| 88 | FrameCaptured | [EventFrameCaptured](#eventframecaptured) | client | `@since(26)` `@category(gfx)` |
+| 89 | ScreenTransitioned | [EventScreenTransition](#eventscreentransition) | client | A screen starts to open or close `@since(26)` `@category(ui)` |
+| 90 | ActorHurt | [EventActorHurt](#eventactorhurt) | client | Cancel to leave out flash and limb jolt; health is not touched `@since(26)` `@cancellable` `@category(entity)` |
+| 91 | ActorEffectStart | [EventActorEffect](#eventactoreffect) | client | Particles or a level event are about to show `@since(26)` `@cancellable` `@hot` `@category(render)` |
+| 92 | SoundStarting | [EventSoundStarting](#eventsoundstarting) | client | `@since(26)` `@cancellable` `@hot` `@category(audio)` |
+| 93 | LocalAttack | [EventLocalAttack](#eventlocalattack) | client | The local player attacked, after the attack was submitted `@since(26)` `@category(entity)` |
+| 94 | PotionChanged | [EventPotion](#eventpotion) | client | `@since(26)` `@category(entity)` |
+| 95 | TotemUsed | [EventTotem](#eventtotem) | client | `@since(26)` `@category(entity)` |
+| 96 | LocalBlockBroken | [EventLocalBlock](#eventlocalblock) | client | The server may still put it back `@since(26)` `@category(world)` |
+| 97 | LocalBlockPlaced | [EventLocalBlock](#eventlocalblock) | client | `@since(26)` `@category(world)` |
+| 98 | EquipmentChanged | [EventEquipment](#eventequipment) | client | `@since(26)` `@category(entity)` |
+| 99 | PlayerListed | [EventPlayerListed](#eventplayerlisted) | client | `@since(26)` `@category(entity)` |
+| 100 | BossbarChanged | [EventBossbar](#eventbossbar) | client | `@since(26)` `@category(ui)` |
+| 101 | ScoreboardChanged | [EventScoreboard](#eventscoreboard) | client | `@since(26)` `@category(ui)` |
+| 102 | ServerCorrection | [EventCorrection](#eventcorrection) | client | `@since(26)` `@category(player)` |
+| 103 | KnockbackReceived | [EventKnockback](#eventknockback) | client | `@since(26)` `@category(player)` |
+| 104 | OptionChanged | [EventOptionChanged](#eventoptionchanged) | client | `@since(26)` `@category(options)` |
+| 105 | MediaChanged | [MediaState](#mediastate) | client | Only for plugins with Control `@since(26)` `@category(audio)` |
 | 110 | BeforeHandTick | [EventTick](#eventtick) | client | Before local hand simulation reads the view model settings. `@since(10)` `@category(render)` `@hot` |
 | 111 | AfterHandTick | [EventTick](#eventtick) | client | After hand simulation. HandState now reports the latest pose. `@since(10)` `@category(render)` `@hot` |
 | 116 | AsyncTask | [AsyncWork](#asyncwork) | client | Deferred guest work on the plugin worker, serialized with other callbacks. Same host restrictions as asynchronous Frame. `@since(10)` `@category(mods)` |
@@ -644,6 +825,13 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 118 | ContentActors | [EventContentActors](#eventcontentactors) | server | Snapshots of living mod actors every four ticks, dispatched in batches of at most 128. Use actor traits and navigation to implement behavior `@since(10)` `@category(entity)` |
 | 119 | PluginBusMessage | [EventPluginBusMessage](#eventpluginbusmessage) | client, server | `@since(22)` `@category(core)` |
 | 120 | ProjectileHit | [EventProjectileHit](#eventprojectilehit) | server | `@since(23)` `@category(world)` |
+| 121 | PacketIntercept | [EventPacketIntercept](#eventpacketintercept) | client | Raised synchronously before a chosen packet is delivered. Cancel drops it. Keep the handler short `@since(26)` `@cancellable` `@hot` `@category(network)` |
+| 122 | PacketRuleHit | [EventPacketRuleHit](#eventpacketrulehit) | client | Raised on the plugin pump, at most once per rule and tick `@since(26)` `@hot` `@category(network)` |
+| 123 | LocalFormAnswer | [EventLocalForm](#eventlocalform) | client | Only for the plugin that opened the form `@since(26)` `@category(ui)` |
+| 124 | FormShown | [EventFormShown](#eventformshown) | client | A server form is about to open. Cancel to answer it as closed `@since(26)` `@cancellable` `@category(ui)` |
+| 125 | ActionPressed | [EventActionPressed](#eventactionpressed) | client | A bound native action, whichever device it came from. Cancel and the game does not see it `@since(26)` `@cancellable` `@category(input)` |
+| 126 | WheelInput | [EventWheelInput](#eventwheelinput) | client | The wheel turned, also without a mouse grab. Cancel and hotbar, zoom and lists do not see it `@since(26)` `@cancellable` `@category(input)` |
+| 127 | ScreenKey | [EventScreenKey](#eventscreenkey) | client | Key or mouse button in an open screen. Escape cannot be cancelled. Account screens report nothing `@since(26)` `@cancellable` `@category(input)` |
 
 ## Enums
 
@@ -995,6 +1183,60 @@ Which set of built-in animations the client plays (enum over `i32`)
 
 `Arrow`=0, `Snowball`=1, `Egg`=2, `EnderPearl`=3, `ExperienceBottle`=4, `DragonFireball`=5, `Trident`=7, `WindCharge`=8, `Firework`=11
 
+### PacketDirection
+
+(enum over `u8`)
+
+`Incoming`=0, `Outgoing`=1
+
+### PacketRuleAction
+
+(enum over `u8`)
+
+`Pass`=0, `Drop`=1, `Delay`=2, `Patch`=3, `Hold`=4, `Duplicate`=5
+
+### LocalFormKind
+
+(enum over `u8`)
+
+`Menu`=0, `Message`=1, `Custom`=2, `Chest`=3
+
+### ChatClick
+
+(enum over `u8`)
+
+`None`=0, `Run`=1, `Suggest`=2, `Url`=3, `Copy`=4, `Plugin`=5
+
+### CommandArgKind
+
+(enum over `u8`)
+
+`Word`=0, `Choice`=1, `Player`=2, `Number`=3, `Position`=4, `Item`=5, `Block`=6, `Asked`=7, `Rest`=8
+
+### LayerBlend
+
+(enum over `u8`)
+
+`Alpha`=0, `Add`=1, `Invert`=2, `Multiply`=3, `Screen`=4, `Difference`=5, `Replace`=6
+
+### SkyField
+
+(flags over `u32`)
+
+`Sky`=1<<0, `Horizon`=1<<1, `Sunset`=1<<2, `Sun`=1<<3, `Moon`=1<<4, `Stars`=1<<5, `MoonPhase`=1<<6, `SunSize`=1<<7, `MoonSize`=1<<8, `CelestialAngle`=1<<9, `CloudColor`=1<<10, `CloudHeight`=1<<11, `CloudOpacity`=1<<12, `CloudSpeed`=1<<13, `CloudThickness`=1<<14
+
+### HandUsePose
+
+(enum over `u8`)
+
+`Default`=0, `SwordBlock`=1, `Eat`=2, `Bow`=3, `None`=4
+
+### MediaAction
+
+(enum over `u8`)
+
+`Play`=0, `Pause`=1, `Toggle`=2, `Next`=3, `Previous`=4, `Seek`=5
+
 ### DataJobKind
 
 (enum over `u8`)
@@ -1013,6 +1255,7 @@ Which set of built-in animations the client plays (enum over `i32`)
 - **EntityFlags** = indexset&lt;[EntityFlag](#entityflag), `u64`&gt; 
 - **ViewModelFields** = flagset&lt;[ViewModelField](#viewmodelfield)&gt; 
 - **WindowFields** = flagset&lt;[WindowField](#windowfield)&gt; 
+- **SkyFields** = flagset&lt;[SkyField](#skyfield)&gt; 
 
 ## Structs
 
@@ -7334,6 +7577,2483 @@ Client-side in-world HUD waypoint marker
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | id | `string` |  |  |
+
+### PacketMatch
+
+Matches when every byte of value, masked, equals the body at offset
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| offset | `i32` | 0 | negative counts from the end |
+| value | `bytes` |  |  |
+| mask | `bytes` |  | empty compares whole bytes |
+
+### PacketPatch
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| offset | `i32` | 0 | negative counts from the end |
+| remove | `u32` | 0 | bytes to cut at offset |
+| insert | `bytes` |  |  |
+
+### PacketRule
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  | `@max(64)` |
+| direction | [PacketDirection](#packetdirection) | Outgoing |  |
+| packets | list&lt;`u32`&gt; |  | `@max(256)` native play packet ids; empty means every id |
+| matches | list&lt;[PacketMatch](#packetmatch)&gt; |  | `@max(16)` |
+| action | [PacketRuleAction](#packetruleaction) | Pass |  |
+| delayMs | `u32` | 0 | `@unit(ms)` `@max(60000)` |
+| copies | `u32` | 0 | `@max(16)` |
+| patches | list&lt;[PacketPatch](#packetpatch)&gt; |  | `@max(32)` |
+| chance | `f32` | 1 | share of matching packets the rule applies to, 0 to 1 |
+| limit | `u32` | 0 | rule ends after this many hits; 0 is no limit |
+| order | `i32` | 0 | lower runs first |
+| ticks | `i32` | 0 | `@unit(ticks)` |
+
+### PacketRuleState
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| hits | `u64` |  |  |
+| queued | `u32` |  |  |
+| queuedBytes | `u32` |  |  |
+
+### PacketHeldEntry
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| rule | `string` |  |  |
+| direction | [PacketDirection](#packetdirection) |  |  |
+| id | `u32` |  |  |
+| size | `u32` |  |  |
+| ageUs | `u64` |  |  |
+
+### PacketField
+
+One decoded value. Nested values use a path such as items.0.count
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| path | `string` |  |  |
+| type | `string` |  | wire type, such as varint, f32, string, bytes |
+| value | `string` |  | text form; bytes as hexadecimal |
+
+### PacketTypeInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u32` |  |  |
+| name | `string` |  |  |
+| direction | [PacketDirection](#packetdirection) |  |  |
+| decodable | `bool` |  |  |
+| encodable | `bool` |  |  |
+
+### EventPacketIntercept
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| direction | [PacketDirection](#packetdirection) |  |  |
+| id | `u32` |  |  |
+| name | `string` |  |  |
+| body | `bytes` |  |  |
+| sequence | `u64` |  |  |
+
+### EventPacketRuleHit
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rule | `string` |  |  |
+| direction | [PacketDirection](#packetdirection) |  |  |
+| id | `u32` |  |  |
+| hits | `u64` |  |  |
+
+### PacketInterceptSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| incoming | list&lt;`u32`&gt; |  |  |
+| outgoing | list&lt;`u32`&gt; |  |  |
+
+### PacketInterceptReplaceRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| id | `u32` |  |  |
+| body | `bytes` |  |  |
+
+### PacketInterceptAppendRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| before | `bool` |  |  |
+| id | `u32` |  |  |
+| body | `bytes` |  |  |
+
+### PacketRuleSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rule | [PacketRule](#packetrule) |  |  |
+
+### PacketRuleRemoveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| flush | `bool` |  |  |
+
+### PacketRuleListResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rules | list&lt;[PacketRuleState](#packetrulestate)&gt; |  |  |
+
+### PacketHeldListRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rule | `string` |  |  |
+| limit | `u32` |  |  |
+
+### PacketHeldListResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;[PacketHeldEntry](#packetheldentry)&gt; |  |  |
+
+### PacketHeldReadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+
+### PacketHeldReadResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u32` |  |  |
+| body | `bytes` |  |  |
+
+### PacketHeldReplaceRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| id | `u32` |  |  |
+| body | `bytes` |  |  |
+
+### PacketHeldReleaseRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| tokens | list&lt;`u64`&gt; |  |  |
+| deliver | `bool` |  |  |
+
+### PacketHeldFlushRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rule | `string` |  |  |
+| count | `u32` |  |  |
+| deliver | `bool` |  |  |
+
+### PacketHeldFlushResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| done | `u32` |  |  |
+
+### PacketDecodeRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| direction | [PacketDirection](#packetdirection) |  |  |
+| id | `u32` |  |  |
+| body | `bytes` |  |  |
+
+### PacketDecodeResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| fields | list&lt;[PacketField](#packetfield)&gt; |  |  |
+
+### PacketEncodeRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| direction | [PacketDirection](#packetdirection) |  |  |
+| name | `string` |  |  |
+| fields | list&lt;[PacketField](#packetfield)&gt; |  |  |
+
+### PacketEncodeResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u32` |  |  |
+| body | `bytes` |  |  |
+
+### PacketFieldsSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| direction | [PacketDirection](#packetdirection) |  |  |
+| id | `u32` |  |  |
+| body | `bytes` |  |  |
+| fields | list&lt;[PacketField](#packetfield)&gt; |  |  |
+
+### PacketFieldsSetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| body | `bytes` |  |  |
+
+### PacketTypesResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| types | list&lt;[PacketTypeInfo](#packettypeinfo)&gt; |  |  |
+
+### PacketSendManyRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| packets | list&lt;[EventPacket](#eventpacket)&gt; |  |  |
+
+### LocalFormButton
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| image | `string` |  | pack texture path, https address, or gfx:<texture id> |
+| enabled | `bool` | true |  |
+| tooltip | `string` |  |  |
+
+### LocalFormField
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| kind | [FormElement](#formelement) | Label |  |
+| label | `string` |  |  |
+| placeholder | `string` |  |  |
+| text | `string` |  |  |
+| choices | list&lt;`string`&gt; |  |  |
+| low | `f64` | 0 |  |
+| high | `f64` | 0 |  |
+| step | `f64` | 0 |  |
+| number | `f64` | 0 |  |
+| enabled | `bool` | false |  |
+| tooltip | `string` |  |  |
+
+### LocalFormSlot
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  |  |
+| item | [Item](#item) |  |  |
+| image | `string` |  | drawn in place of the item when set |
+
+### LocalForm
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  | `@max(64)` |
+| kind | [LocalFormKind](#localformkind) | Menu |  |
+| title | `string` |  |  |
+| body | `string` |  |  |
+| buttons | list&lt;[LocalFormButton](#localformbutton)&gt; |  | `@max(1024)` |
+| fields | list&lt;[LocalFormField](#localformfield)&gt; |  | `@max(256)` |
+| rows | `i32` | 0 | Chest: rows of nine slots, 1 to 6 |
+| slots | list&lt;[LocalFormSlot](#localformslot)&gt; |  |  |
+| canClose | `bool` | true |  |
+| packLayout | `bool` | true | let JSON UI of active packs lay it out like a form of the server |
+
+### EventLocalForm
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| closed | `bool` |  |  |
+| button | `i32` | -1 | button or slot index |
+| right | `bool` |  |  |
+| shift | `bool` |  |  |
+| fields | list&lt;[LocalFormField](#localformfield)&gt; |  | Custom: current state of every field |
+
+### EventFormShown
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| id | `u32` |  |  |
+| kind | `u32` |  |  |
+| title | `string` |  |  |
+
+### FormButtonDetail
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| image | `string` |  |  |
+| imageKind | `string` |  | path, url or empty |
+| loaded | `bool` |  |  |
+
+### LocalFormShowRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| form | [LocalForm](#localform) |  |  |
+
+### LocalFormCloseRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### FormButtonsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+
+### FormButtonsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| buttons | list&lt;[FormButtonDetail](#formbuttondetail)&gt; |  |  |
+
+### FormTextSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| title | `string` |  |  |
+| body | `string` |  |  |
+| buttons | list&lt;`string`&gt; |  |  |
+
+### FormReopenRequest
+
+
+### FormReopenResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+
+### GamepadState
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| index | `i32` |  |  |
+| name | `string` |  |  |
+| connected | `bool` |  |  |
+| buttons | `u32` |  | bit n is SDL gamepad button n |
+| leftX | `f32` |  |  |
+| leftY | `f32` |  |  |
+| rightX | `f32` |  |  |
+| rightY | `f32` |  |  |
+| leftTrigger | `f32` |  |  |
+| rightTrigger | `f32` |  |  |
+| gyro | `bool` |  |  |
+| accelerometer | `bool` |  |  |
+| battery | `i32` | -1 | percent, -1 when unknown |
+
+### EventGamepadInput
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| index | `i32` |  |  |
+| button | `i32` | -1 |  |
+| axis | `i32` | -1 |  |
+| down | `bool` |  |  |
+| value | `f32` |  |  |
+
+### TouchPoint
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| pressure | `f32` |  |  |
+
+### EventTouchInput
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| point | [TouchPoint](#touchpoint) |  |  |
+| phase | `i32` |  | 0 down, 1 move, 2 up |
+
+### EventActionPressed
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| action | `string` |  |  |
+| down | `bool` |  |  |
+| inScreen | `bool` |  |  |
+| binding | `string` |  |  |
+
+### EventWheelInput
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| inScreen | `bool` |  |  |
+| screen | [Screen](#screen) | None |  |
+| dx | `f32` |  |  |
+| dy | `f32` |  | notches, up is positive |
+| x | `f32` |  | pointer in framebuffer pixels |
+| y | `f32` |  |  |
+
+### EventScreenKey
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| screen | [Screen](#screen) | None |  |
+| key | `i32` |  |  |
+| button | `i32` | -1 |  |
+| down | `bool` |  |  |
+| repeat | `bool` |  |  |
+| ctrl | `bool` |  |  |
+| shift | `bool` |  |  |
+| alt | `bool` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+
+### MoveInput
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| active | `bool` |  |  |
+| forward | `f32` |  |  |
+| strafe | `f32` |  |  |
+| jump | `bool` |  |  |
+| sneak | `bool` |  |  |
+| sprint | `bool` |  |  |
+
+### GamepadListResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| pads | list&lt;[GamepadState](#gamepadstate)&gt; |  |  |
+
+### GamepadRumbleRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| index | `i32` |  |  |
+| low | `f32` |  |  |
+| high | `f32` |  |  |
+| durationMs | `u32` |  |  |
+
+### GamepadLightRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| index | `i32` |  |  |
+| color | `u32` |  |  |
+
+### MotionSensorGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| available | `bool` |  |  |
+| gyroX | `f32` |  |  |
+| gyroY | `f32` |  |  |
+| gyroZ | `f32` |  |  |
+| accelX | `f32` |  |  |
+| accelY | `f32` |  |  |
+| accelZ | `f32` |  |  |
+
+### TouchPointsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| points | list&lt;[TouchPoint](#touchpoint)&gt; |  |  |
+
+### KeyboardShowRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| show | `bool` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+
+### KeyboardStateGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| supported | `bool` |  |  |
+| visible | `bool` |  |  |
+| height | `f32` |  |  |
+| composing | `string` |  |  |
+
+### ActionConsumeRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| action | `string` |  |  |
+| ticks | `i32` |  |  |
+
+### ActionPressRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| action | `string` |  |  |
+| ticks | `i32` |  |  |
+
+### MoveInputSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| input | [MoveInput](#moveinput) |  |  |
+| ticks | `i32` |  |  |
+
+### MoveInputGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| input | [MoveInput](#moveinput) |  |  |
+
+### ScreenMovementSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| screens | list&lt;[Screen](#screen)&gt; |  |  |
+| enabled | `bool` |  |  |
+
+### CursorSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| shape | `string` |  |  |
+| visible | `bool` |  |  |
+
+### PointerMoveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+
+### PointerSlot
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| found | `bool` |  |  |
+| slot | `i32` | -1 | same slot address as InventoryClick |
+| x | `f32` |  | GUI pixels |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| item | [Item](#item) |  |  |
+
+### SlotRect
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  |  |
+| x | `f32` |  | GUI pixels |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| item | [Item](#item) |  |  |
+
+### EnchantmentDetail
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `i32` |  |  |
+| name | `string` |  |  |
+| level | `i32` |  |  |
+| label | `string` |  |  |
+
+### BannerLayer
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| pattern | `string` |  |  |
+| color | `i32` |  |  |
+
+### ContainerStack
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  |  |
+| item | [Item](#item) |  |  |
+
+### ItemDetails
+
+Everything the client knows of a stack
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| item | [Item](#item) |  |  |
+| numericId | `i32` |  |  |
+| blockRuntimeId | `i32` |  |  |
+| maxCount | `i32` |  |  |
+| maxDurability | `i32` |  |  |
+| repairCost | `i32` |  |  |
+| unbreakable | `bool` |  |  |
+| colored | `bool` |  |  |
+| color | `u32` |  | 0xRRGGBB of dyed leather |
+| trimPattern | `string` |  |  |
+| trimMaterial | `string` |  |  |
+| enchantments | list&lt;[EnchantmentDetail](#enchantmentdetail)&gt; |  |  |
+| banner | list&lt;[BannerLayer](#bannerlayer)&gt; |  |  |
+| contents | list&lt;[ContainerStack](#containerstack)&gt; |  | shulker box, bundle or crossbow |
+| bees | `i32` | -1 |  |
+| honey | `i32` | -1 |  |
+| potion | `i32` | -1 |  |
+| mapId | `i64` | -1 |  |
+| bookPages | `i32` | -1 |  |
+| canDestroy | list&lt;`string`&gt; |  |  |
+| canPlaceOn | list&lt;`string`&gt; |  |  |
+| nbtTags | `u32` |  |  |
+| components | list&lt;`string`&gt; |  |  |
+
+### ItemTraits
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| tool | [Tool](#tool) | None |  |
+| material | `string` |  |  |
+| armorSlot | `i32` | -1 | 0 head to 3 feet |
+| armor | `i32` |  |  |
+| toughness | `f32` |  |  |
+| attack | `f32` |  |  |
+| use | `string` |  | eat, drink, bow, crossbow, trident, spear, shield, spyglass, brush, horn or empty |
+| useTicks | `i32` |  |  |
+| nutrition | `i32` |  |  |
+| saturation | `f32` |  |  |
+| rarity | `i32` |  |  |
+| offhand | `bool` |  |  |
+| fuelTicks | `i32` |  |  |
+| tags | list&lt;`string`&gt; |  |  |
+
+### BlockEntityDetails
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| found | `bool` |  |  |
+| type | `string` |  |  |
+| customName | `string` |  |  |
+| items | list&lt;[ContainerStack](#containerstack)&gt; |  |  |
+| itemsKnown | `bool` |  | servers send contents only when the container is opened |
+| command | `string` |  |  |
+| commandOutput | `string` |  |  |
+| text | list&lt;`string`&gt; |  |  |
+| bees | `i32` | -1 |  |
+| banner | list&lt;[BannerLayer](#bannerlayer)&gt; |  |  |
+| note | `i32` | -1 |  |
+| nbt | `bytes` |  | network little endian; empty when unknown |
+
+### EventContainerContent
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| title | `string` |  |  |
+| type | `string` |  |  |
+| hasPosition | `bool` |  |  |
+| x | `i32` |  |  |
+| y | `i32` |  |  |
+| z | `i32` |  |  |
+| items | list&lt;[ContainerStack](#containerstack)&gt; |  |  |
+
+### SlotRectsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slots | list&lt;[SlotRect](#slotrect)&gt; |  |  |
+
+### ItemDetailsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  | slot address; -1 is the slot under the pointer |
+
+### ItemNbtGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slot | `i32` |  |  |
+| json | `bool` |  |  |
+
+### ItemNbtGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| data | `bytes` |  |  |
+
+### ActorItemDetailsRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| slot | `i32` |  | 0 main hand, 1 off hand, 2 head to 5 feet, 6 dropped item |
+
+### ItemTraitsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+
+### BlockEntityDetailsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `i32` |  |  |
+| y | `i32` |  |  |
+| z | `i32` |  |  |
+
+### LastContainerGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| ender | `bool` |  |  |
+
+### SlotMoveManyRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| moves | list&lt;pair&lt;`i32`, `i32`&gt;&gt; |  |  |
+| perTick | `u32` |  |  |
+
+### SlotMoveManyResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| queued | `u32` |  |  |
+
+### SlotLockSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| slots | list&lt;`i32`&gt; |  |  |
+
+### RecipeBookSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| open | `bool` |  |  |
+| tab | `string` |  |  |
+| search | `string` |  |  |
+| craftableOnly | `bool` |  |  |
+
+### RecipeBookGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| available | `bool` |  |  |
+| open | `bool` |  |  |
+| tab | `string` |  |  |
+| search | `string` |  |  |
+| craftableOnly | `bool` |  |  |
+
+### TooltipStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| scale | `f32` | 1 |  |
+| scrollX | `f32` |  |  |
+| scrollY | `f32` |  |  |
+| wrapWidth | `f32` |  | GUI pixels, 0 is no wrap |
+| background | `u32` |  |  |
+| border | `u32` |  |  |
+| borderEnd | `u32` |  |  |
+| custom | `bool` |  | use the three colours |
+| alpha | `f32` | 1 |  |
+
+### TooltipImage
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| texture | `u32` |  | gfx texture id |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| above | `bool` |  |  |
+
+### TooltipStyleSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| style | [TooltipStyle](#tooltipstyle) |  |  |
+
+### TooltipReplaceRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| lines | list&lt;`string`&gt; |  |  |
+
+### TooltipItemsRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| items | list&lt;[ContainerStack](#containerstack)&gt; |  |  |
+| columns | `i32` |  |  |
+| rows | `i32` |  |  |
+
+### TooltipImageAddRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| image | [TooltipImage](#tooltipimage) |  |  |
+
+### TooltipRectGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| visible | `bool` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+
+### ChatPart
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| click | [ChatClick](#chatclick) | None |  |
+| value | `string` |  |  |
+| hover | `string` |  |  |
+| color | `u32` | 0xFFFFFFFF |  |
+
+### ChatLineInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| text | `string` |  |  |
+| sender | `string` |  |  |
+| ageMs | `u32` |  |  |
+| visible | `bool` |  |  |
+| x | `f32` |  | GUI pixels |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+
+### ChatLineStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| dx | `f32` |  |  |
+| dy | `f32` |  |  |
+| scale | `f32` | 1 |  |
+| alpha | `f32` | 1 |  |
+| background | `u32` |  |  |
+| customBackground | `bool` |  |  |
+
+### ChatView
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| visibleLines | `i32` |  |  |
+| scroll | `f32` |  |  |
+| open | `bool` |  |  |
+
+### EventChatLine
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| text | `string` |  |  |
+| sender | `string` |  |  |
+
+### EventChatClicked
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| value | `string` |  |  |
+| right | `bool` |  |  |
+
+### EventChatInput
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| caret | `i32` |  |  |
+
+### ChatShowRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| parts | list&lt;[ChatPart](#chatpart)&gt; |  |  |
+
+### ChatShowResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+
+### ChatLinesGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| count | `u32` |  |  |
+
+### ChatLinesGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| lines | list&lt;[ChatLineInfo](#chatlineinfo)&gt; |  |  |
+
+### ChatLineEditRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| parts | list&lt;[ChatPart](#chatpart)&gt; |  |  |
+
+### ChatLineRemoveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| ids | list&lt;`u64`&gt; |  |  |
+
+### ChatLineStylesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| styles | list&lt;[ChatLineStyle](#chatlinestyle)&gt; |  |  |
+
+### ChatInputGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| open | `bool` |  |  |
+| text | `string` |  |  |
+| caret | `i32` |  |  |
+| selection | `i32` |  |  |
+
+### ChatInputSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| caret | `i32` |  |  |
+| open | `bool` |  |  |
+
+### ChatScrollSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| lines | `f32` |  |  |
+| smoothMs | `u32` |  |  |
+
+### ChatSuggestionsSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entries | list&lt;`string`&gt; |  |  |
+| replaceFrom | `i32` |  |  |
+
+### CommandArg
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  | `@max(64)` |
+| kind | [CommandArgKind](#commandargkind) | Word |  |
+| optional | `bool` |  |  |
+| choices | list&lt;`string`&gt; |  |  |
+
+### CommandForm
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| args | list&lt;[CommandArg](#commandarg)&gt; |  |  |
+
+### EventCommandSuggest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| name | `string` |  |  |
+| args | `string` |  |  |
+| index | `i32` |  |  |
+| word | `string` |  |  |
+
+### CommandArgumentsRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| forms | list&lt;[CommandForm](#commandform)&gt; |  |  |
+
+### CommandSuggestReplyRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| token | `u64` |  |  |
+| entries | list&lt;`string`&gt; |  |  |
+
+### HudControl
+
+Change a control of the HUD by its hud_screen name, or by a native name from HudControls
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| control | `string` |  | `@max(64)` |
+| hidden | `bool` |  |  |
+| dx | `f32` |  |  |
+| dy | `f32` |  |  |
+| scale | `f32` | 1 |  |
+| scaleY | `f32` | 0 | 0 follows scale |
+| alpha | `f32` | 1 |  |
+| rotation | `f32` |  | `@unit(degrees)` |
+| tint | `u32` | 0xFFFFFFFF |  |
+| layer | `i32` |  |  |
+
+### HudControlInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| control | `string` |  |  |
+| element | `i32` | -1 | HudElement or -1 |
+| drawn | `bool` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| text | `string` |  |  |
+
+### HotbarView
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| selected | `f32` |  | fractional while it moves |
+| scroll | `f32` |  |  |
+| itemScale | `f32` |  |  |
+| bob | `f32` |  |  |
+
+### BarStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| value | `f32` | -1 | shown fill 0 to 1; negative keeps the real value |
+| color | `u32` | 0xFFFFFFFF |  |
+| background | `u32` | 0xFFFFFFFF |  |
+| hideText | `bool` |  |  |
+
+### HudControlsSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| controls | list&lt;[HudControl](#hudcontrol)&gt; |  | `@max(256)` |
+
+### HudControlsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| controls | list&lt;[HudControlInfo](#hudcontrolinfo)&gt; |  |  |
+
+### HotbarViewSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| view | [HotbarView](#hotbarview) |  |  |
+| ticks | `i32` |  |  |
+
+### HudBarSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| bar | `string` |  | xp, mount_jump, boss:<index> |
+| style | [BarStyle](#barstyle) |  |  |
+| ticks | `i32` |  |  |
+
+### HudTextSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| control | `string` |  |  |
+| text | `string` |  |  |
+| ticks | `i32` |  |  |
+
+### ScoreboardStyleSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hideNumbers | `bool` |  |  |
+| background | `u32` |  |  |
+| header | `u32` |  |  |
+| custom | `bool` |  |  |
+| maxLines | `i32` |  |  |
+
+### ActionBarSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| stayMs | `u32` |  |  |
+| background | `bool` |  |  |
+
+### BossbarAddRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| title | `string` |  |  |
+| progress | `f32` |  |  |
+| color | `i32` |  |  |
+| notches | `i32` |  |  |
+
+### BossbarDropRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### BlurRegion
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `f32` |  | framebuffer pixels |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| radius | `f32` |  | rounded corners |
+| strength | `f32` |  | blur radius in pixels |
+| tint | `u32` |  |  |
+| saturation | `f32` | 1 |  |
+| alpha | `f32` | 1 |  |
+
+### FontGlyph
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| codepoint | `u32` |  |  |
+| u0 | `f32` |  |  |
+| v0 | `f32` |  |  |
+| u1 | `f32` |  |  |
+| v1 | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| bearingX | `f32` |  |  |
+| bearingY | `f32` |  |  |
+| advance | `f32` |  |  |
+| page | `u32` |  |  |
+
+### GameTextRun
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| scale | `f32` | 1 |  |
+| color | `u32` | 0xFFFFFFFF |  |
+| shadow | `bool` | true |  |
+| align | `f32` |  | 0 left, 0.5 centre, 1 right |
+| font | `string` |  | empty is the game font of the active packs |
+
+### DollView
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  | `@max(64)` |
+| actor | `u64` |  | 0 is the local player |
+| x | `f32` |  | framebuffer pixels |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| zoom | `f32` | 1 |  |
+| yaw | `f32` |  |  |
+| pitch | `f32` |  |  |
+| headYaw | `f32` |  |  |
+| headPitch | `f32` |  |  |
+| followPointer | `bool` |  |  |
+| items | `bool` | true |  |
+| armor | `bool` | true |  |
+| animate | `bool` | true |  |
+| alpha | `f32` | 1 |  |
+| ticks | `i32` | 2 |  |
+
+### ItemIconRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| item | [Item](#item) |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| size | `f32` |  |  |
+| rotation | `f32` |  |  |
+| alpha | `f32` | 1 |  |
+| count | `bool` | true |  |
+| durability | `bool` | true |  |
+| cooldown | `bool` | true |  |
+
+### LayerBlendSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layer | `string` |  |  |
+| blend | [LayerBlend](#layerblend) |  |  |
+
+### LayerClipSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layer | `string` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| radius | `f32` |  |  |
+
+### LayerTransformSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layer | `string` |  |  |
+| matrix | list&lt;`f32`&gt; |  | a b c d tx ty |
+| alpha | `f32` |  |  |
+
+### LayerBlurSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layer | `string` |  |  |
+| regions | list&lt;[BlurRegion](#blurregion)&gt; |  | `@max(64)` |
+
+### GameTextDrawRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layer | `string` |  |  |
+| z | `i32` |  |  |
+| runs | list&lt;[GameTextRun](#gametextrun)&gt; |  |  |
+
+### GameTextMeasureRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| runs | list&lt;[GameTextRun](#gametextrun)&gt; |  |  |
+| wrapWidth | `f32` |  |  |
+
+### GameTextMeasureResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| sizes | list&lt;pair&lt;`f32`, `f32`&gt;&gt; |  |  |
+
+### FontLoadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| path | `string` |  |  |
+| size | `f32` |  |  |
+
+### FontGlyphsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| font | `string` |  |  |
+| text | `string` |  |  |
+
+### FontGlyphsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| glyphs | list&lt;[FontGlyph](#fontglyph)&gt; |  |  |
+| lineHeight | `f32` |  |  |
+
+### PackTextureUseRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| path | `string` |  |  |
+
+### PackTextureUseResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| texture | `u32` |  |  |
+| width | `i32` |  |  |
+| height | `i32` |  |  |
+| frames | `i32` |  |  |
+
+### ItemIconsDrawRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| layer | `string` |  |  |
+| z | `i32` |  |  |
+| icons | list&lt;[ItemIconRequest](#itemiconrequest)&gt; |  |  |
+
+### DollSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| doll | [DollView](#dollview) |  |  |
+
+### DollClearRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### NativeDollSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hidden | `bool` |  |  |
+| dx | `f32` |  |  |
+| dy | `f32` |  |  |
+| scale | `f32` |  |  |
+| yaw | `f32` |  |  |
+| ticks | `i32` |  |  |
+
+### FrameCaptureRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u32` |  |  |
+| stage | `i32` |  | 0 world, 1 with HUD, 2 finished |
+| width | `i32` |  |  |
+| height | `i32` |  |  |
+
+### EventFrameCaptured
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u32` |  |  |
+| width | `i32` |  |  |
+| height | `i32` |  |  |
+| rgba | `bytes` |  |  |
+
+### ScreenTransition
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| openMs | `u32` |  |  |
+| closeMs | `u32` |  |  |
+| fade | `bool` | true |  |
+| scaleFrom | `f32` | 1 |  |
+| offsetX | `f32` |  |  |
+| offsetY | `f32` |  |  |
+| easing | `string` |  |  |
+| fadeBackground | `bool` | true |  |
+
+### ScreenView
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| alpha | `f32` | 1 |  |
+| scale | `f32` | 1 |  |
+| dx | `f32` |  |  |
+| dy | `f32` |  |  |
+| dim | `f32` | -1 | darkening behind the screen, negative keeps it |
+| blur | `f32` | -1 |  |
+
+### EventScreenTransition
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| screen | [Screen](#screen) | None |  |
+| route | `string` |  |  |
+| opening | `bool` |  |  |
+| server | `bool` |  | form or container of the server |
+
+### ScreenWidgetRect
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| kind | `i32` |  |  |
+| text | `string` |  |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| enabled | `bool` |  |  |
+| hovered | `bool` |  |  |
+| focused | `bool` |  |  |
+
+### ScreenTransitionSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| screens | list&lt;[Screen](#screen)&gt; |  | empty means all |
+| transition | [ScreenTransition](#screentransition) |  |  |
+
+### ScreenViewSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| view | [ScreenView](#screenview) |  |  |
+| ticks | `i32` |  |  |
+
+### ScreenWidgetsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| widgets | list&lt;[ScreenWidgetRect](#screenwidgetrect)&gt; |  |  |
+
+### ScreenWidgetPressRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### ScreenRouteOpenRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| route | `string` |  |  |
+
+### ScreenRouteOpenResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| opened | `bool` |  |  |
+
+### ScreenRoutesResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| routes | list&lt;`string`&gt; |  |  |
+
+### WindowDragRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| id | `string` |  |  |
+
+### WindowDragGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### WindowDragGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| active | `bool` |  |  |
+| dx | `f32` |  |  |
+| dy | `f32` |  |  |
+
+### JsonUiPatchRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| file | `string` |  |  |
+| json | `string` |  |  |
+| ticks | `i32` |  |  |
+
+### JsonUiBindingSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| value | `string` |  |  |
+
+### SkyStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| fields | [SkyFields](#skyfields) |  |  |
+| sky | `u32` |  |  |
+| horizon | `u32` |  |  |
+| sunset | `u32` |  |  |
+| sun | `u32` |  |  |
+| moon | `u32` |  |  |
+| stars | `f32` | 1 |  |
+| moonPhase | `i32` | -1 |  |
+| sunSize | `f32` | 1 |  |
+| moonSize | `f32` | 1 |  |
+| celestialAngle | `f32` |  |  |
+| cloudColor | `u32` |  |  |
+| cloudHeight | `f32` |  |  |
+| cloudOpacity | `f32` | 1 |  |
+| cloudSpeed | `f32` | 1 |  |
+| cloudThickness | `f32` | 1 |  |
+
+### LiquidStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| color | `u32` |  |  |
+| customColor | `bool` |  |  |
+| opacity | `f32` | 1 |  |
+| fogColor | `u32` |  |  |
+| customFog | `bool` |  |  |
+| fogStart | `f32` | -1 |  |
+| fogEnd | `f32` | -1 |  |
+| clear | `bool` |  | no overlay while the eye is inside |
+
+### FoliageStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| grass | `u32` |  |  |
+| foliage | `u32` |  |  |
+| customGrass | `bool` |  |  |
+| customFoliage | `bool` |  |  |
+| snow | `f32` |  | snow cover on leaves and grass, 0 to 1 |
+| sway | `f32` | 1 |  |
+
+### AmbientDust
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| ash | `f32` |  |  |
+| whiteAsh | `f32` |  |  |
+| crimsonSpores | `f32` |  |  |
+| warpedSpores | `f32` |  |  |
+| blossom | `f32` |  |  |
+
+### FogState
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| medium | `i32` |  | 0 air, 1 water, 2 lava, 3 powder snow |
+| color | `u32` |  |  |
+| start | `f32` |  |  |
+| end | `f32` |  |  |
+| density | `f32` |  |  |
+
+### ColorGrade
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hue | `f32` |  | `@unit(degrees)` |
+| hueSpeed | `f32` |  | degrees per second |
+| saturation | `f32` | 1 |  |
+| brightness | `f32` | 1 |  |
+| contrast | `f32` | 1 |  |
+| gamma | `f32` | 1 |  |
+| temperature | `f32` |  |  |
+| tint | `u32` | 0xFFFFFFFF |  |
+| vignette | `f32` |  |  |
+| vignetteColor | `u32` |  |  |
+| vignetteSoftness | `f32` | 0.5 |  |
+| bloom | `f32` |  |  |
+| sharpen | `f32` |  |  |
+| grain | `f32` |  |  |
+| chromatic | `f32` |  |  |
+| pixelate | `f32` |  |  |
+| motionBlur | `f32` |  |  |
+| includeUi | `bool` |  |  |
+| includeHand | `bool` | true |  |
+
+### SkyStyleSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| style | [SkyStyle](#skystyle) |  |  |
+| ticks | `i32` |  |  |
+
+### LiquidStyleSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| lava | `bool` |  |  |
+| style | [LiquidStyle](#liquidstyle) |  |  |
+| ticks | `i32` |  |  |
+
+### FoliageStyleSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| style | [FoliageStyle](#foliagestyle) |  |  |
+| ticks | `i32` |  |  |
+
+### AmbientDustSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| dust | [AmbientDust](#ambientdust) |  |  |
+| ticks | `i32` |  |  |
+
+### FogDensitySetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| factor | `f32` |  |  |
+| height | `f32` |  |  |
+| ticks | `i32` |  |  |
+
+### ColorGradeSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| grade | [ColorGrade](#colorgrade) |  |  |
+| ticks | `i32` |  |  |
+
+### BlockTintSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| tints | list&lt;pair&lt;`string`, `u32`&gt;&gt; |  | `@max(1024)` |
+
+### LightmapSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rgba | `bytes` |  | 16 by 16 RGBA: block light across, sky light down; empty restores it |
+| ticks | `i32` |  |  |
+
+### RenderSwitches
+
+false leaves it out of the picture
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| blockEntities | `bool` | true |  |
+| particles | `bool` | true |  |
+| vignette | `bool` | true |  |
+| clouds | `bool` | true |  |
+| sky | `bool` | true |  |
+| weather | `bool` | true |  |
+| entityShadows | `bool` | true |  |
+| nameTags | `bool` | true |  |
+| fireOverlay | `bool` | true |  |
+| pumpkinOverlay | `bool` | true |  |
+| liquidOverlay | `bool` | true |  |
+| portalOverlay | `bool` | true |  |
+| totemEffect | `bool` | true |  |
+| hand | `bool` | true |  |
+| enchantGlint | `bool` | true |  |
+| armor | `bool` | true |  |
+| itemFrames | `bool` | true |  |
+| signsText | `bool` | true |  |
+| beaconBeams | `bool` | true |  |
+| breakParticles | `bool` | true |  |
+| droppedItems | `bool` | true |  |
+| arrowsInPlayers | `bool` | true |  |
+
+### RenderLimits
+
+negative keeps the option of the player
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entityDistance | `f32` | -1 |  |
+| blockEntityDistance | `f32` | -1 |  |
+| nameTagDistance | `f32` | -1 |  |
+| particles | `i32` | -1 |  |
+| textureFps | `f32` | -1 | rate of animated textures, 0 stops them |
+| fireHeight | `f32` | -1 |  |
+| overlayAlpha | `f32` | -1 |  |
+
+### HandAxes
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| scaleX | `f32` | 1 |  |
+| scaleY | `f32` | 1 |  |
+| scaleZ | `f32` | 1 |  |
+| offX | `f32` | 1 | scale of the off hand item |
+| offY | `f32` | 1 |  |
+| offZ | `f32` | 1 |  |
+| swingSpeed | `f32` | 1 |  |
+| swingAngle | `f32` | 1 |  |
+| equip | `bool` | true |  |
+| bob | `f32` | 1 |  |
+| sway | `f32` | 1 |  |
+
+### GlintStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| color | `u32` |  |  |
+| uiColor | `u32` |  |  |
+| armorColor | `u32` |  |  |
+| speed | `f32` | 1 |  |
+| scale | `f32` | 1 |  |
+| strength | `f32` | 1 |  |
+| texture | `string` |  |  |
+
+### ActorMaterial
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  | 0 is the local player |
+| type | `string` |  | every actor of this type when set |
+| overlay | `u32` |  |  |
+| overlayAmount | `f32` |  |  |
+| outline | `bool` |  |  |
+| outlineColor | `u32` |  |  |
+| outlineWidth | `f32` | 1 |  |
+| throughWalls | `bool` |  |  |
+| alpha | `f32` | 1 |  |
+| fullbright | `bool` |  |  |
+| wireframe | `bool` |  |  |
+| texture | `u32` |  | gfx texture id, 0 keeps it |
+| ticks | `i32` |  |  |
+
+### NameTagStyle
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| text | `string` |  |  |
+| hidden | `bool` |  |  |
+| self | `bool` |  | show the own tag in third person |
+| scale | `f32` | 1 |  |
+| background | `u32` |  |  |
+| customBackground | `bool` |  |  |
+| dy | `f32` |  |  |
+| ticks | `i32` |  |  |
+
+### WorldText
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  | `@max(64)` |
+| text | `string` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| actor | `u64` |  | coordinates are an offset when set |
+| scale | `f32` | 1 |  |
+| color | `u32` | 0xFFFFFFFF |  |
+| background | `u32` |  |  |
+| billboard | `bool` | true |  |
+| yaw | `f32` |  |  |
+| pitch | `f32` |  |  |
+| throughWalls | `bool` |  |  |
+| maxDistance | `f32` |  |  |
+| ticks | `i32` |  |  |
+
+### WorldItem
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  | `@max(64)` |
+| item | [Item](#item) |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| yaw | `f32` |  |  |
+| pitch | `f32` |  |  |
+| roll | `f32` |  |  |
+| scale | `f32` | 1 |  |
+| light | `i32` | -1 |  |
+| ticks | `i32` |  |  |
+
+### GhostBlock
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `i32` |  |  |
+| y | `i32` |  |  |
+| z | `i32` |  |  |
+| name | `string` |  |  |
+| color | `u32` | 0x80FFFFFF |  |
+
+### RenderSwitchesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| switches | [RenderSwitches](#renderswitches) |  |  |
+
+### RenderLimitsSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| limits | [RenderLimits](#renderlimits) |  |  |
+
+### ParticleFilterSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hidden | list&lt;`string`&gt; |  |  |
+| multipliers | list&lt;pair&lt;`string`, `f32`&gt;&gt; |  |  |
+
+### ActorFilterSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hiddenTypes | list&lt;`string`&gt; |  |  |
+| hiddenActors | list&lt;`u64`&gt; |  |  |
+
+### HandAxesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| axes | [HandAxes](#handaxes) |  |  |
+| ticks | `i32` |  |  |
+
+### HandUsePoseSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| item | `string` |  | item name, or a tag such as #swords |
+| pose | [HandUsePose](#handusepose) |  |  |
+| active | `bool` |  |  |
+
+### GlintStyleSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| style | [GlintStyle](#glintstyle) |  |  |
+| ticks | `i32` |  |  |
+
+### ActorMaterialSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| material | [ActorMaterial](#actormaterial) |  |  |
+
+### ActorMaterialClearRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| type | `string` |  |  |
+
+### NameTagSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| style | [NameTagStyle](#nametagstyle) |  |  |
+
+### WorldTextSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | [WorldText](#worldtext) |  |  |
+
+### WorldItemSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| item | [WorldItem](#worlditem) |  |  |
+
+### WorldPieceClearRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### GhostBlocksSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| blocks | list&lt;[GhostBlock](#ghostblock)&gt; |  | `@max(65536)` |
+
+### BlockHighlightSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| names | list&lt;`string`&gt; |  |  |
+| radius | `i32` |  |  |
+| color | `u32` |  |  |
+| fill | `bool` |  |  |
+| throughWalls | `bool` |  |  |
+
+### ItemPhysicsTuneRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| speed | `f32` |  |  |
+| scale | `f32` |  |  |
+| bounce | `f32` |  |  |
+| ticks | `i32` |  |  |
+
+### ActorCapeSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| texture | `u32` |  | gfx texture id; 0 restores it |
+| elytra | `bool` |  |  |
+
+### ActorArmorSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| hidden | `u32` |  | bits 0 head to 3 feet, 4 elytra, 5 main hand, 6 off hand |
+| alpha | `f32` |  |  |
+| ticks | `i32` |  |  |
+
+### EventActorHurt
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| attacker | `u64` |  | 0 when the server does not say |
+| own | `bool` |  |  |
+| critical | `bool` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+
+### EventActorEffect
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| name | `string` |  |  |
+| levelEvent | `i32` |  |  |
+| data | `i32` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| actor | `u64` |  |  |
+| count | `i32` |  |  |
+| fromServer | `bool` |  |  |
+
+### EventSoundStarting
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| name | `string` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| volume | `f32` |  |  |
+| pitch | `f32` |  |  |
+| actor | `u64` |  |  |
+| category | [AudioCategory](#audiocategory) |  |  |
+| fromServer | `bool` |  |  |
+
+### EventLocalAttack
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| x | `f64` |  | where the ray met the box |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| reach | `f32` |  |  |
+| critical | `bool` |  |  |
+| sprinting | `bool` |  |  |
+
+### EventPotion
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| effect | [EffectId](#effectid) |  |  |
+| amplifier | `i32` |  |  |
+| ticks | `i32` |  |  |
+| added | `bool` |  |  |
+
+### EventTotem
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| self | `bool` |  |  |
+
+### EventLocalBlock
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `i32` |  |  |
+| y | `i32` |  |  |
+| z | `i32` |  |  |
+| name | `string` |  |  |
+| face | [Face](#face) |  |  |
+
+### EventEquipment
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| slot | `i32` |  |  |
+| item | [Item](#item) |  |  |
+
+### EventPlayerListed
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| uuid | `string` |  |  |
+| name | `string` |  |  |
+| joined | `bool` |  |  |
+
+### EventBossbar
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `i64` |  |  |
+| title | `string` |  |  |
+| progress | `f32` |  |  |
+| removed | `bool` |  |  |
+
+### EventScoreboard
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| objective | `string` |  |  |
+| title | `string` |  |  |
+
+### ActorDetails
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| found | `bool` |  |  |
+| type | `string` |  |  |
+| name | `string` |  |  |
+| nameTag | `string` |  |  |
+| uuid | `string` |  |  |
+| owner | `u64` |  |  |
+| vehicle | `u64` |  |  |
+| passengers | list&lt;`u64`&gt; |  |  |
+| health | `f32` |  |  |
+| maxHealth | `f32` |  |  |
+| armor | `i32` |  |  |
+| absorption | `f32` |  |  |
+| effects | list&lt;[Effect](#effect)&gt; |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+| eyeHeight | `f32` |  |  |
+| age | `bool` |  | true for a baby |
+| tamed | `bool` |  |  |
+| variant | `i32` |  |  |
+| walkSpeed | `f32` |  |  |
+| jumpStrength | `f32` |  | horses; blocks |
+| hurtTicks | `i32` |  |  |
+| deathTicks | `i32` |  |  |
+| useTicks | `i32` |  |  |
+| usingItem | `bool` |  |  |
+| blocking | `bool` |  |  |
+| latencyMs | `i32` | -1 |  |
+
+### ActorPast
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| ageMs | `u32` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| yaw | `f32` |  |  |
+| onGround | `bool` |  |  |
+
+### ActorDetailsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  | 0 is the local player |
+
+### ActorHistoryGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| count | `u32` |  | `@max(100)` |
+
+### ActorHistoryGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| positions | list&lt;[ActorPast](#actorpast)&gt; |  |  |
+
+### ActorHurtShowRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| sound | `bool` |  |  |
+
+### ActorCritShowRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+| enchanted | `bool` |  |  |
+
+### HurtFlashTuneRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| durationMs | `u32` |  |  |
+| shake | `f32` |  | camera tilt factor |
+| armor | `bool` |  |  |
+
+### SoundStartingEditRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| name | `string` |  |  |
+| volume | `f32` |  |  |
+| pitch | `f32` |  |  |
+
+### MovementRules
+
+What the client uses in its movement step; the server still decides
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| java | `bool` |  |  |
+| walkSpeed | `f32` |  |  |
+| flySpeed | `f32` |  |  |
+| gravity | `f32` |  |  |
+| jumpVelocity | `f32` |  |  |
+| stepHeight | `f32` |  |  |
+| slipperiness | `f32` |  |  |
+| itemSlowdown | `f32` |  |  |
+| sneakFactor | `f32` |  |  |
+| sprintFactor | `f32` |  |  |
+| airControl | `f32` |  |  |
+
+### PredictedStep
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| tick | `u64` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| vx | `f64` |  |  |
+| vy | `f64` |  |  |
+| vz | `f64` |  |  |
+| onGround | `bool` |  |  |
+
+### EventCorrection
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| tick | `u64` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| dx | `f64` |  | server position minus prediction |
+| dy | `f64` |  |  |
+| dz | `f64` |  |  |
+| teleport | `bool` |  |  |
+
+### EventKnockback
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| vx | `f64` |  |  |
+| vy | `f64` |  |  |
+| vz | `f64` |  |  |
+| explosion | `bool` |  |  |
+
+### MovementRulesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rules | [MovementRules](#movementrules) |  | java is ignored: the edition of the connection decides |
+| ticks | `i32` |  |  |
+
+### MovementPredictRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| input | [MoveInput](#moveinput) |  |  |
+| yaw | `f32` |  |  |
+| steps | `u32` |  | `@max(100)` |
+
+### MovementPredictResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| path | list&lt;[PredictedStep](#predictedstep)&gt; |  |  |
+
+### TrajectoryPredictRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| item | `string` |  |  |
+| charge | `f32` |  |  |
+
+### TrajectoryPredictResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| points | list&lt;[PredictedStep](#predictedstep)&gt; |  |  |
+| hit | [RaycastHit](#raycasthit) |  |  |
+
+### InteractionStateGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| attackCooldown | `f32` |  |  |
+| useCooldownTicks | `i32` |  |  |
+| breakCooldownTicks | `i32` |  |  |
+| reach | `f32` |  |  |
+| entityReach | `f32` |  |  |
+| usingItem | `bool` |  |  |
+| useTicks | `i32` |  |  |
+
+### ItemCooldownGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| item | `string` |  |  |
+
+### ItemCooldownGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| remainingMs | `u32` |  |  |
+| totalMs | `u32` |  |  |
+
+### PixelImage
+
+RGBA, 8 bits each, top row first; empty when there is none
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| width | `i32` |  |  |
+| height | `i32` |  |  |
+| rgba | `bytes` |  |  |
+
+### PackDetails
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| name | `string` |  |  |
+| description | `string` |  |  |
+| version | `string` |  |  |
+| uuid | `string` |  |  |
+| subpack | `string` |  |  |
+| active | `bool` |  |  |
+| server | `bool` |  |  |
+| icon | `bool` |  |  |
+| bytes | `u64` |  |  |
+
+### ServerListEntry
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  | empty adds a new one |
+| name | `string` |  |  |
+| address | `string` |  |  |
+| port | `i32` |  |  |
+| java | `bool` |  |  |
+
+### OptionInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| key | `string` |  |  |
+| label | `string` |  |  |
+| kind | [SettingKind](#settingkind) |  |  |
+| low | `f64` |  |  |
+| high | `f64` |  |  |
+| step | `f64` |  |  |
+| choices | list&lt;`string`&gt; |  |  |
+| value | `string` |  |  |
+| fallback | `string` |  |  |
+
+### SkinDetails
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| found | `bool` |  |  |
+| slim | `bool` |  |  |
+| cape | `bool` |  |  |
+| persona | `bool` |  |  |
+| width | `i32` |  |  |
+| height | `i32` |  |  |
+| geometry | `string` |  |  |
+
+### EventOptionChanged
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| key | `string` |  |  |
+| from | `string` |  |  |
+| to | `string` |  |  |
+
+### PackDetailsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| installed | `bool` |  |  |
+
+### PackDetailsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| packs | list&lt;[PackDetails](#packdetails)&gt; |  |  |
+
+### PackIconGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### PackFileReadRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| path | `string` |  |  |
+
+### PackFileReadResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| found | `bool` |  |  |
+| pack | `string` |  |  |
+| data | `bytes` |  |  |
+
+### PackScreenOpenRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| pack | `string` |  |  |
+
+### OptionInfoGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| options | list&lt;[OptionInfo](#optioninfo)&gt; |  |  |
+
+### OptionOverrideRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| key | `string` |  |  |
+| value | `string` |  |  |
+| ticks | `i32` |  |  |
+
+### ServerListGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| servers | list&lt;[ServerListEntry](#serverlistentry)&gt; |  |  |
+
+### ServerListSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entry | [ServerListEntry](#serverlistentry) |  |  |
+| remove | `bool` |  |  |
+
+### ServerListSetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### SkinDetailsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+
+### SkinImageGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| uuid | `string` |  | of a listed player; empty is the local player |
+| part | `string` |  | skin, cape, face or face_hat |
+
+### TabListStyleSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| header | `string` |  |  |
+| footer | `string` |  |  |
+| columns | `i32` |  |  |
+| faces | `bool` |  |  |
+| latencyNumbers | `bool` |  |  |
+
+### SystemInfo
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| os | `string` |  |  |
+| cpu | `string` |  |  |
+| cpuThreads | `i32` |  |  |
+| cpuLoad | `f32` |  | 0 to 1; negative when unknown |
+| processCpuLoad | `f32` |  |  |
+| processMemory | `u64` |  | `@unit(bytes)` |
+| usedMemory | `u64` |  | `@unit(bytes)` |
+| totalMemory | `u64` |  | `@unit(bytes)` |
+| gpu | `string` |  |  |
+| gpuMemory | `u64` |  | `@unit(bytes)` |
+| gpuMemoryUsed | `u64` |  | `@unit(bytes)` |
+| gpuLoad | `f32` |  |  |
+| uptimeSeconds | `u64` |  |  |
+| sessionSeconds | `u64` |  |  |
+| utcOffsetMinutes | `i32` |  |  |
+| battery | `i32` | -1 |  |
+| charging | `bool` |  |  |
+| locale | `string` |  |  |
+
+### MediaState
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| available | `bool` |  |  |
+| player | `string` |  |  |
+| title | `string` |  |  |
+| artist | `string` |  |  |
+| album | `string` |  |  |
+| playing | `bool` |  |  |
+| positionMs | `u64` |  |  |
+| durationMs | `u64` |  |  |
+| hasCover | `bool` |  |  |
+
+### MediaCoverGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| size | `i32` |  | `@max(512)` |
+
+### MediaControlRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| action | [MediaAction](#mediaaction) |  |  |
+| positionMs | `u64` |  |  |
+
+### NarratorSayRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| text | `string` |  |  |
+| interrupt | `bool` |  |  |
+
+### NotificationShowRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| title | `string` |  |  |
+| body | `string` |  |  |
+
+### MusicControlRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| track | `string` |  |  |
+| fadeMs | `u32` |  |  |
+| hold | `bool` |  |  |
+
+### MusicStateGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| playing | `bool` |  |  |
+| track | `string` |  |  |
+| positionMs | `u64` |  |  |
+| durationMs | `u64` |  |  |
 
 ### TimerSpec
 
