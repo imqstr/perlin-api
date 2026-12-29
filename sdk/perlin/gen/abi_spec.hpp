@@ -534,6 +534,161 @@ namespace perlin::abi {
         ClientWaypointSet = 0x9A0E,
         ClientWaypointRemove = 0x9A0F,
         ClientWaypointClear = 0x9A10,
+        PacketInterceptSet = 0x9B00,
+        PacketInterceptReplace = 0x9B01,
+        PacketInterceptAppend = 0x9B02,
+        PacketRuleSet = 0x9B03,
+        PacketRuleRemove = 0x9B04,
+        PacketRuleList = 0x9B05,
+        PacketHeldList = 0x9B06,
+        PacketHeldRead = 0x9B07,
+        PacketHeldReplace = 0x9B08,
+        PacketHeldRelease = 0x9B09,
+        PacketHeldFlush = 0x9B0A,
+        PacketDecode = 0x9B0B,
+        PacketEncode = 0x9B0C,
+        PacketFieldsSet = 0x9B0D,
+        PacketTypes = 0x9B0E,
+        PacketSendMany = 0x9B0F,
+        LocalFormShow = 0x9B20,
+        LocalFormClose = 0x9B21,
+        FormButtonsGet = 0x9B22,
+        FormTextSet = 0x9B23,
+        GamepadList = 0x9B30,
+        GamepadRumble = 0x9B31,
+        GamepadLight = 0x9B32,
+        MotionSensorGet = 0x9B33,
+        TouchPointsGet = 0x9B34,
+        KeyboardShow = 0x9B35,
+        KeyboardStateGet = 0x9B36,
+        ActionConsume = 0x9B37,
+        ActionPress = 0x9B38,
+        MoveInputSet = 0x9B39,
+        MoveInputGet = 0x9B3A,
+        ScreenMovementSet = 0x9B3B,
+        CursorSet = 0x9B3C,
+        PointerMove = 0x9B3D,
+        PointerSlotGet = 0x9B40,
+        SlotRectsGet = 0x9B41,
+        ItemDetailsGet = 0x9B42,
+        ItemNbtGet = 0x9B43,
+        ActorItemDetails = 0x9B44,
+        ItemTraitsGet = 0x9B45,
+        BlockEntityDetailsGet = 0x9B46,
+        LastContainerGet = 0x9B47,
+        SlotMoveMany = 0x9B48,
+        SlotLockSet = 0x9B49,
+        RecipeBookSet = 0x9B4A,
+        RecipeBookGet = 0x9B4B,
+        TooltipStyleSet = 0x9B50,
+        TooltipReplace = 0x9B51,
+        TooltipItems = 0x9B52,
+        TooltipImageAdd = 0x9B53,
+        TooltipRectGet = 0x9B54,
+        ChatShow = 0x9B60,
+        ChatLinesGet = 0x9B61,
+        ChatLineEdit = 0x9B62,
+        ChatLineRemove = 0x9B63,
+        ChatLineStylesSet = 0x9B64,
+        ChatInputGet = 0x9B65,
+        ChatInputSet = 0x9B66,
+        ChatViewGet = 0x9B67,
+        ChatScrollSet = 0x9B68,
+        ChatSuggestionsSet = 0x9B69,
+        CommandArguments = 0x9B70,
+        CommandSuggestReply = 0x9B71,
+        HudControlsSet = 0x9B80,
+        HudControlsGet = 0x9B81,
+        HotbarViewSet = 0x9B82,
+        HudBarSet = 0x9B83,
+        HudTextSet = 0x9B84,
+        ScoreboardStyleSet = 0x9B85,
+        ActionBarSet = 0x9B86,
+        BossbarAdd = 0x9B87,
+        BossbarDrop = 0x9B88,
+        LayerBlendSet = 0x9B90,
+        LayerClipSet = 0x9B91,
+        LayerTransformSet = 0x9B92,
+        LayerBlurSet = 0x9B93,
+        GameTextDraw = 0x9B94,
+        GameTextMeasure = 0x9B95,
+        FontLoad = 0x9B96,
+        FontGlyphsGet = 0x9B97,
+        PackTextureUse = 0x9B98,
+        ItemIconsDraw = 0x9B99,
+        DollSet = 0x9B9A,
+        DollClear = 0x9B9B,
+        NativeDollSet = 0x9B9C,
+        FrameCapture = 0x9B9D,
+        ScreenTransitionSet = 0x9BA0,
+        ScreenViewSet = 0x9BA1,
+        ScreenWidgetsGet = 0x9BA2,
+        ScreenWidgetPress = 0x9BA3,
+        ScreenClose = 0x9BA4,
+        ScreenRouteOpen = 0x9BA5,
+        ScreenRoutes = 0x9BA6,
+        WindowDrag = 0x9BA7,
+        WindowDragGet = 0x9BA8,
+        JsonUiPatch = 0x9BA9,
+        JsonUiBindingSet = 0x9BAA,
+        SkyStyleSet = 0x9BB0,
+        LiquidStyleSet = 0x9BB1,
+        FoliageStyleSet = 0x9BB2,
+        AmbientDustSet = 0x9BB3,
+        FogStateGet = 0x9BB4,
+        FogDensitySet = 0x9BB5,
+        ColorGradeSet = 0x9BB6,
+        BlockTintSet = 0x9BB7,
+        LightmapSet = 0x9BB8,
+        RenderSwitchesSet = 0x9BC0,
+        RenderLimitsSet = 0x9BC1,
+        ParticleFilterSet = 0x9BC2,
+        ActorFilterSet = 0x9BC3,
+        HandAxesSet = 0x9BC4,
+        HandUsePoseSet = 0x9BC5,
+        GlintStyleSet = 0x9BC6,
+        ActorMaterialSet = 0x9BC7,
+        ActorMaterialClear = 0x9BC8,
+        NameTagSet = 0x9BC9,
+        WorldTextSet = 0x9BCA,
+        WorldItemSet = 0x9BCB,
+        WorldPieceClear = 0x9BCC,
+        GhostBlocksSet = 0x9BCD,
+        BlockHighlightSet = 0x9BCE,
+        ItemPhysicsTune = 0x9BCF,
+        ActorCapeSet = 0x9BD0,
+        ActorArmorSet = 0x9BD1,
+        ActorDetailsGet = 0x9BE0,
+        ActorHistoryGet = 0x9BE1,
+        ActorHurtShow = 0x9BE2,
+        ActorCritShow = 0x9BE3,
+        HurtFlashTune = 0x9BE4,
+        SoundStartingEdit = 0x9BE5,
+        MovementRulesGet = 0x9BF0,
+        MovementRulesSet = 0x9BF1,
+        MovementPredict = 0x9BF2,
+        TrajectoryPredict = 0x9BF3,
+        InteractionStateGet = 0x9BF4,
+        ItemCooldownGet = 0x9BF5,
+        PackDetailsGet = 0x9C00,
+        PackIconGet = 0x9C01,
+        PackFileRead = 0x9C02,
+        PackScreenOpen = 0x9C03,
+        OptionInfoGet = 0x9C04,
+        OptionOverride = 0x9C05,
+        ServerListGet = 0x9C06,
+        ServerListSet = 0x9C07,
+        SkinDetailsGet = 0x9C08,
+        SkinImageGet = 0x9C09,
+        TabListStyleSet = 0x9C0A,
+        SystemInfoGet = 0x9C10,
+        MediaStateGet = 0x9C11,
+        MediaCoverGet = 0x9C12,
+        MediaControl = 0x9C13,
+        NarratorSay = 0x9C14,
+        NotificationShow = 0x9C15,
+        MusicControl = 0x9C16,
+        MusicStateGet = 0x9C17,
     };
 
     enum class Event : uint32_t {
@@ -617,6 +772,31 @@ namespace perlin::abi {
         ModChannel = 78,
         ContentAnnounced = 79,
         ScreenReplaceFrame = 80,
+        GamepadInput = 81,
+        TouchInput = 82,
+        ContainerContent = 83,
+        ChatLineAdded = 84,
+        ChatClicked = 85,
+        ChatInputChanged = 86,
+        CommandSuggest = 87,
+        FrameCaptured = 88,
+        ScreenTransitioned = 89,
+        ActorHurt = 90,
+        ActorEffectStart = 91,
+        SoundStarting = 92,
+        LocalAttack = 93,
+        PotionChanged = 94,
+        TotemUsed = 95,
+        LocalBlockBroken = 96,
+        LocalBlockPlaced = 97,
+        EquipmentChanged = 98,
+        PlayerListed = 99,
+        BossbarChanged = 100,
+        ScoreboardChanged = 101,
+        ServerCorrection = 102,
+        KnockbackReceived = 103,
+        OptionChanged = 104,
+        MediaChanged = 105,
         BeforeHandTick = 110,
         AfterHandTick = 111,
         AsyncTask = 116,
@@ -624,13 +804,20 @@ namespace perlin::abi {
         ContentActors = 118,
         PluginBusMessage = 119,
         ProjectileHit = 120,
+        PacketIntercept = 121,
+        PacketRuleHit = 122,
+        LocalFormAnswer = 123,
+        FormShown = 124,
+        ActionPressed = 125,
+        WheelInput = 126,
+        ScreenKey = 127,
     };
 
     enum class Hosts : uint8_t { Client = 1, Server = 2, Both = 3 };
     struct Raw {};
     using Nothing = EventNothing;
 
-    inline constexpr uint32_t kEventCount = 121;
+    inline constexpr uint32_t kEventCount = 128;
     inline constexpr uint32_t kSubscriptionWords = (kEventCount + 31) / 32;
 
     template <Op O> struct OpSpec;
@@ -5904,6 +6091,1556 @@ namespace perlin::abi {
         static constexpr std::string_view kName = "ClientWaypointClear";
         static constexpr std::string_view kCategory = "ui";
     };
+    template <> struct OpSpec<Op::PacketInterceptSet> {
+        using Request = PacketInterceptSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketInterceptSet";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketInterceptReplace> {
+        using Request = PacketInterceptReplaceRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketInterceptReplace";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketInterceptAppend> {
+        using Request = PacketInterceptAppendRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketInterceptAppend";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketRuleSet> {
+        using Request = PacketRuleSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketRuleSet";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketRuleRemove> {
+        using Request = PacketRuleRemoveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketRuleRemove";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketRuleList> {
+        using Request = Nothing;
+        using Response = PacketRuleListResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketRuleList";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketHeldList> {
+        using Request = PacketHeldListRequest;
+        using Response = PacketHeldListResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketHeldList";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketHeldRead> {
+        using Request = PacketHeldReadRequest;
+        using Response = PacketHeldReadResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketHeldRead";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketHeldReplace> {
+        using Request = PacketHeldReplaceRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketHeldReplace";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketHeldRelease> {
+        using Request = PacketHeldReleaseRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketHeldRelease";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketHeldFlush> {
+        using Request = PacketHeldFlushRequest;
+        using Response = PacketHeldFlushResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets) | static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketHeldFlush";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketDecode> {
+        using Request = PacketDecodeRequest;
+        using Response = PacketDecodeResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketDecode";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketEncode> {
+        using Request = PacketEncodeRequest;
+        using Response = PacketEncodeResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketEncode";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketFieldsSet> {
+        using Request = PacketFieldsSetRequest;
+        using Response = PacketFieldsSetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketFieldsSet";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketTypes> {
+        using Request = Nothing;
+        using Response = PacketTypesResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketTypes";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::PacketSendMany> {
+        using Request = PacketSendManyRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Packets);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PacketSendMany";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::LocalFormShow> {
+        using Request = LocalFormShowRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LocalFormShow";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::LocalFormClose> {
+        using Request = LocalFormCloseRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LocalFormClose";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FormButtonsGet> {
+        using Request = FormButtonsGetRequest;
+        using Response = FormButtonsGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormButtonsGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FormTextSet> {
+        using Request = FormTextSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FormTextSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::GamepadList> {
+        using Request = Nothing;
+        using Response = GamepadListResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GamepadList";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::GamepadRumble> {
+        using Request = GamepadRumbleRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GamepadRumble";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::GamepadLight> {
+        using Request = GamepadLightRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GamepadLight";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::MotionSensorGet> {
+        using Request = Nothing;
+        using Response = MotionSensorGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MotionSensorGet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::TouchPointsGet> {
+        using Request = Nothing;
+        using Response = TouchPointsGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TouchPointsGet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::KeyboardShow> {
+        using Request = KeyboardShowRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "KeyboardShow";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::KeyboardStateGet> {
+        using Request = Nothing;
+        using Response = KeyboardStateGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "KeyboardStateGet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::ActionConsume> {
+        using Request = ActionConsumeRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActionConsume";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::ActionPress> {
+        using Request = ActionPressRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActionPress";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::MoveInputSet> {
+        using Request = MoveInputSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MoveInputSet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::MoveInputGet> {
+        using Request = Nothing;
+        using Response = MoveInputGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MoveInputGet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::ScreenMovementSet> {
+        using Request = ScreenMovementSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ScreenMovementSet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::CursorSet> {
+        using Request = CursorSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "CursorSet";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::PointerMove> {
+        using Request = PointerMoveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PointerMove";
+        static constexpr std::string_view kCategory = "input";
+    };
+    template <> struct OpSpec<Op::PointerSlotGet> {
+        using Request = Nothing;
+        using Response = PointerSlot;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PointerSlotGet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::SlotRectsGet> {
+        using Request = Nothing;
+        using Response = SlotRectsGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SlotRectsGet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ItemDetailsGet> {
+        using Request = ItemDetailsGetRequest;
+        using Response = ItemDetails;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ItemDetailsGet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ItemNbtGet> {
+        using Request = ItemNbtGetRequest;
+        using Response = ItemNbtGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ItemNbtGet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::ActorItemDetails> {
+        using Request = ActorItemDetailsRequest;
+        using Response = ItemDetails;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorItemDetails";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::ItemTraitsGet> {
+        using Request = ItemTraitsGetRequest;
+        using Response = ItemTraits;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ItemTraitsGet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::BlockEntityDetailsGet> {
+        using Request = BlockEntityDetailsGetRequest;
+        using Response = BlockEntityDetails;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BlockEntityDetailsGet";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::LastContainerGet> {
+        using Request = LastContainerGetRequest;
+        using Response = EventContainerContent;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LastContainerGet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::SlotMoveMany> {
+        using Request = SlotMoveManyRequest;
+        using Response = SlotMoveManyResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SlotMoveMany";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::SlotLockSet> {
+        using Request = SlotLockSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SlotLockSet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::RecipeBookSet> {
+        using Request = RecipeBookSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "RecipeBookSet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::RecipeBookGet> {
+        using Request = Nothing;
+        using Response = RecipeBookGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "RecipeBookGet";
+        static constexpr std::string_view kCategory = "inventory";
+    };
+    template <> struct OpSpec<Op::TooltipStyleSet> {
+        using Request = TooltipStyleSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TooltipStyleSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::TooltipReplace> {
+        using Request = TooltipReplaceRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TooltipReplace";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::TooltipItems> {
+        using Request = TooltipItemsRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TooltipItems";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::TooltipImageAdd> {
+        using Request = TooltipImageAddRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TooltipImageAdd";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::TooltipRectGet> {
+        using Request = Nothing;
+        using Response = TooltipRectGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TooltipRectGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ChatShow> {
+        using Request = ChatShowRequest;
+        using Response = ChatShowResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatShow";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatLinesGet> {
+        using Request = ChatLinesGetRequest;
+        using Response = ChatLinesGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatLinesGet";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatLineEdit> {
+        using Request = ChatLineEditRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatLineEdit";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatLineRemove> {
+        using Request = ChatLineRemoveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatLineRemove";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatLineStylesSet> {
+        using Request = ChatLineStylesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "ChatLineStylesSet";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatInputGet> {
+        using Request = Nothing;
+        using Response = ChatInputGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatInputGet";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatInputSet> {
+        using Request = ChatInputSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatInputSet";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatViewGet> {
+        using Request = Nothing;
+        using Response = ChatView;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatViewGet";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatScrollSet> {
+        using Request = ChatScrollSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatScrollSet";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::ChatSuggestionsSet> {
+        using Request = ChatSuggestionsSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChatSuggestionsSet";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::CommandArguments> {
+        using Request = CommandArgumentsRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "CommandArguments";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::CommandSuggestReply> {
+        using Request = CommandSuggestReplyRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "CommandSuggestReply";
+        static constexpr std::string_view kCategory = "chat";
+    };
+    template <> struct OpSpec<Op::HudControlsSet> {
+        using Request = HudControlsSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HudControlsSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::HudControlsGet> {
+        using Request = Nothing;
+        using Response = HudControlsGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HudControlsGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::HotbarViewSet> {
+        using Request = HotbarViewSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HotbarViewSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::HudBarSet> {
+        using Request = HudBarSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HudBarSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::HudTextSet> {
+        using Request = HudTextSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HudTextSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ScoreboardStyleSet> {
+        using Request = ScoreboardStyleSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ScoreboardStyleSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ActionBarSet> {
+        using Request = ActionBarSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActionBarSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BossbarAdd> {
+        using Request = BossbarAddRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BossbarAdd";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::BossbarDrop> {
+        using Request = BossbarDropRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BossbarDrop";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::LayerBlendSet> {
+        using Request = LayerBlendSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LayerBlendSet";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::LayerClipSet> {
+        using Request = LayerClipSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LayerClipSet";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::LayerTransformSet> {
+        using Request = LayerTransformSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "LayerTransformSet";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::LayerBlurSet> {
+        using Request = LayerBlurSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "LayerBlurSet";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::GameTextDraw> {
+        using Request = GameTextDrawRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "GameTextDraw";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::GameTextMeasure> {
+        using Request = GameTextMeasureRequest;
+        using Response = GameTextMeasureResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GameTextMeasure";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::FontLoad> {
+        using Request = FontLoadRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FontLoad";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::FontGlyphsGet> {
+        using Request = FontGlyphsGetRequest;
+        using Response = FontGlyphsGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FontGlyphsGet";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::PackTextureUse> {
+        using Request = PackTextureUseRequest;
+        using Response = PackTextureUseResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PackTextureUse";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::ItemIconsDraw> {
+        using Request = ItemIconsDrawRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "ItemIconsDraw";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::DollSet> {
+        using Request = DollSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "DollSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::DollClear> {
+        using Request = DollClearRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "DollClear";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::NativeDollSet> {
+        using Request = NativeDollSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "NativeDollSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::FrameCapture> {
+        using Request = FrameCaptureRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FrameCapture";
+        static constexpr std::string_view kCategory = "gfx";
+    };
+    template <> struct OpSpec<Op::ScreenTransitionSet> {
+        using Request = ScreenTransitionSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ScreenTransitionSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ScreenViewSet> {
+        using Request = ScreenViewSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "ScreenViewSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ScreenWidgetsGet> {
+        using Request = Nothing;
+        using Response = ScreenWidgetsGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ScreenWidgetsGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ScreenWidgetPress> {
+        using Request = ScreenWidgetPressRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ScreenWidgetPress";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ScreenClose> {
+        using Request = Nothing;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ScreenClose";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ScreenRouteOpen> {
+        using Request = ScreenRouteOpenRequest;
+        using Response = ScreenRouteOpenResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ScreenRouteOpen";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::ScreenRoutes> {
+        using Request = Nothing;
+        using Response = ScreenRoutesResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ScreenRoutes";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::WindowDrag> {
+        using Request = WindowDragRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "WindowDrag";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::WindowDragGet> {
+        using Request = WindowDragGetRequest;
+        using Response = WindowDragGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "WindowDragGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::JsonUiPatch> {
+        using Request = JsonUiPatchRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "JsonUiPatch";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::JsonUiBindingSet> {
+        using Request = JsonUiBindingSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "JsonUiBindingSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::SkyStyleSet> {
+        using Request = SkyStyleSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SkyStyleSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::LiquidStyleSet> {
+        using Request = LiquidStyleSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LiquidStyleSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::FoliageStyleSet> {
+        using Request = FoliageStyleSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FoliageStyleSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::AmbientDustSet> {
+        using Request = AmbientDustSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "AmbientDustSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::FogStateGet> {
+        using Request = Nothing;
+        using Response = FogState;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FogStateGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::FogDensitySet> {
+        using Request = FogDensitySetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "FogDensitySet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ColorGradeSet> {
+        using Request = ColorGradeSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ColorGradeSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::BlockTintSet> {
+        using Request = BlockTintSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BlockTintSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::LightmapSet> {
+        using Request = LightmapSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "LightmapSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::RenderSwitchesSet> {
+        using Request = RenderSwitchesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "RenderSwitchesSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::RenderLimitsSet> {
+        using Request = RenderLimitsSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "RenderLimitsSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ParticleFilterSet> {
+        using Request = ParticleFilterSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ParticleFilterSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ActorFilterSet> {
+        using Request = ActorFilterSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorFilterSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::HandAxesSet> {
+        using Request = HandAxesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HandAxesSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::HandUsePoseSet> {
+        using Request = HandUsePoseSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HandUsePoseSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::GlintStyleSet> {
+        using Request = GlintStyleSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GlintStyleSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ActorMaterialSet> {
+        using Request = ActorMaterialSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorMaterialSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ActorMaterialClear> {
+        using Request = ActorMaterialClearRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorMaterialClear";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::NameTagSet> {
+        using Request = NameTagSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "NameTagSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::WorldTextSet> {
+        using Request = WorldTextSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "WorldTextSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::WorldItemSet> {
+        using Request = WorldItemSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "WorldItemSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::WorldPieceClear> {
+        using Request = WorldPieceClearRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "WorldPieceClear";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::GhostBlocksSet> {
+        using Request = GhostBlocksSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GhostBlocksSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::BlockHighlightSet> {
+        using Request = BlockHighlightSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "BlockHighlightSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ItemPhysicsTune> {
+        using Request = ItemPhysicsTuneRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ItemPhysicsTune";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ActorCapeSet> {
+        using Request = ActorCapeSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorCapeSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ActorArmorSet> {
+        using Request = ActorArmorSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorArmorSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ActorDetailsGet> {
+        using Request = ActorDetailsGetRequest;
+        using Response = ActorDetails;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorDetailsGet";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::ActorHistoryGet> {
+        using Request = ActorHistoryGetRequest;
+        using Response = ActorHistoryGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorHistoryGet";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::ActorHurtShow> {
+        using Request = ActorHurtShowRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorHurtShow";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::ActorCritShow> {
+        using Request = ActorCritShowRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorCritShow";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::HurtFlashTune> {
+        using Request = HurtFlashTuneRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HurtFlashTune";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::SoundStartingEdit> {
+        using Request = SoundStartingEditRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SoundStartingEdit";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::MovementRulesGet> {
+        using Request = Nothing;
+        using Response = MovementRules;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MovementRulesGet";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::MovementRulesSet> {
+        using Request = MovementRulesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MovementRulesSet";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::MovementPredict> {
+        using Request = MovementPredictRequest;
+        using Response = MovementPredictResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MovementPredict";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::TrajectoryPredict> {
+        using Request = TrajectoryPredictRequest;
+        using Response = TrajectoryPredictResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TrajectoryPredict";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::InteractionStateGet> {
+        using Request = Nothing;
+        using Response = InteractionStateGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "InteractionStateGet";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::ItemCooldownGet> {
+        using Request = ItemCooldownGetRequest;
+        using Response = ItemCooldownGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ItemCooldownGet";
+        static constexpr std::string_view kCategory = "player";
+    };
+    template <> struct OpSpec<Op::PackDetailsGet> {
+        using Request = PackDetailsGetRequest;
+        using Response = PackDetailsGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PackDetailsGet";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::PackIconGet> {
+        using Request = PackIconGetRequest;
+        using Response = PixelImage;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PackIconGet";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::PackFileRead> {
+        using Request = PackFileReadRequest;
+        using Response = PackFileReadResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PackFileRead";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::PackScreenOpen> {
+        using Request = PackScreenOpenRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "PackScreenOpen";
+        static constexpr std::string_view kCategory = "resources";
+    };
+    template <> struct OpSpec<Op::OptionInfoGet> {
+        using Request = Nothing;
+        using Response = OptionInfoGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "OptionInfoGet";
+        static constexpr std::string_view kCategory = "options";
+    };
+    template <> struct OpSpec<Op::OptionOverride> {
+        using Request = OptionOverrideRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "OptionOverride";
+        static constexpr std::string_view kCategory = "options";
+    };
+    template <> struct OpSpec<Op::ServerListGet> {
+        using Request = Nothing;
+        using Response = ServerListGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerListGet";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::ServerListSet> {
+        using Request = ServerListSetRequest;
+        using Response = ServerListSetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerListSet";
+        static constexpr std::string_view kCategory = "network";
+    };
+    template <> struct OpSpec<Op::SkinDetailsGet> {
+        using Request = SkinDetailsGetRequest;
+        using Response = SkinDetails;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SkinDetailsGet";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::SkinImageGet> {
+        using Request = SkinImageGetRequest;
+        using Response = PixelImage;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SkinImageGet";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::TabListStyleSet> {
+        using Request = TabListStyleSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "TabListStyleSet";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::SystemInfoGet> {
+        using Request = Nothing;
+        using Response = SystemInfo;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "SystemInfoGet";
+        static constexpr std::string_view kCategory = "core";
+    };
+    template <> struct OpSpec<Op::MediaStateGet> {
+        using Request = Nothing;
+        using Response = MediaState;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MediaStateGet";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::MediaCoverGet> {
+        using Request = MediaCoverGetRequest;
+        using Response = PixelImage;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MediaCoverGet";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::MediaControl> {
+        using Request = MediaControlRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MediaControl";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::NarratorSay> {
+        using Request = NarratorSayRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "NarratorSay";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::NotificationShow> {
+        using Request = NotificationShowRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "NotificationShow";
+        static constexpr std::string_view kCategory = "ui";
+    };
+    template <> struct OpSpec<Op::MusicControl> {
+        using Request = MusicControlRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MusicControl";
+        static constexpr std::string_view kCategory = "audio";
+    };
+    template <> struct OpSpec<Op::MusicStateGet> {
+        using Request = Nothing;
+        using Response = MusicStateGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 26;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MusicStateGet";
+        static constexpr std::string_view kCategory = "audio";
+    };
 
     template <Event E> struct EventSpec;
     template <> struct EventSpec<Event::Load> {
@@ -6626,6 +8363,231 @@ namespace perlin::abi {
         static constexpr uint32_t kSince = 4;
         static constexpr std::string_view kName = "ScreenReplaceFrame";
     };
+    template <> struct EventSpec<Event::GamepadInput> {
+        using Payload = EventGamepadInput;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = true;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "GamepadInput";
+    };
+    template <> struct EventSpec<Event::TouchInput> {
+        using Payload = EventTouchInput;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = true;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "TouchInput";
+    };
+    template <> struct EventSpec<Event::ContainerContent> {
+        using Payload = EventContainerContent;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ContainerContent";
+    };
+    template <> struct EventSpec<Event::ChatLineAdded> {
+        using Payload = EventChatLine;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ChatLineAdded";
+    };
+    template <> struct EventSpec<Event::ChatClicked> {
+        using Payload = EventChatClicked;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ChatClicked";
+    };
+    template <> struct EventSpec<Event::ChatInputChanged> {
+        using Payload = EventChatInput;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ChatInputChanged";
+    };
+    template <> struct EventSpec<Event::CommandSuggest> {
+        using Payload = EventCommandSuggest;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "CommandSuggest";
+    };
+    template <> struct EventSpec<Event::FrameCaptured> {
+        using Payload = EventFrameCaptured;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "FrameCaptured";
+    };
+    template <> struct EventSpec<Event::ScreenTransitioned> {
+        using Payload = EventScreenTransition;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ScreenTransitioned";
+    };
+    template <> struct EventSpec<Event::ActorHurt> {
+        using Payload = EventActorHurt;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ActorHurt";
+    };
+    template <> struct EventSpec<Event::ActorEffectStart> {
+        using Payload = EventActorEffect;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = true;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ActorEffectStart";
+    };
+    template <> struct EventSpec<Event::SoundStarting> {
+        using Payload = EventSoundStarting;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = true;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "SoundStarting";
+    };
+    template <> struct EventSpec<Event::LocalAttack> {
+        using Payload = EventLocalAttack;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "LocalAttack";
+    };
+    template <> struct EventSpec<Event::PotionChanged> {
+        using Payload = EventPotion;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "PotionChanged";
+    };
+    template <> struct EventSpec<Event::TotemUsed> {
+        using Payload = EventTotem;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "TotemUsed";
+    };
+    template <> struct EventSpec<Event::LocalBlockBroken> {
+        using Payload = EventLocalBlock;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "LocalBlockBroken";
+    };
+    template <> struct EventSpec<Event::LocalBlockPlaced> {
+        using Payload = EventLocalBlock;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "LocalBlockPlaced";
+    };
+    template <> struct EventSpec<Event::EquipmentChanged> {
+        using Payload = EventEquipment;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "EquipmentChanged";
+    };
+    template <> struct EventSpec<Event::PlayerListed> {
+        using Payload = EventPlayerListed;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "PlayerListed";
+    };
+    template <> struct EventSpec<Event::BossbarChanged> {
+        using Payload = EventBossbar;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "BossbarChanged";
+    };
+    template <> struct EventSpec<Event::ScoreboardChanged> {
+        using Payload = EventScoreboard;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ScoreboardChanged";
+    };
+    template <> struct EventSpec<Event::ServerCorrection> {
+        using Payload = EventCorrection;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ServerCorrection";
+    };
+    template <> struct EventSpec<Event::KnockbackReceived> {
+        using Payload = EventKnockback;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "KnockbackReceived";
+    };
+    template <> struct EventSpec<Event::OptionChanged> {
+        using Payload = EventOptionChanged;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "OptionChanged";
+    };
+    template <> struct EventSpec<Event::MediaChanged> {
+        using Payload = MediaState;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "MediaChanged";
+    };
     template <> struct EventSpec<Event::BeforeHandTick> {
         using Payload = EventTick;
         static constexpr Hosts kHosts = Hosts::Client;
@@ -6688,6 +8650,69 @@ namespace perlin::abi {
         static constexpr bool kHot = false;
         static constexpr uint32_t kSince = 23;
         static constexpr std::string_view kName = "ProjectileHit";
+    };
+    template <> struct EventSpec<Event::PacketIntercept> {
+        using Payload = EventPacketIntercept;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = true;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "PacketIntercept";
+    };
+    template <> struct EventSpec<Event::PacketRuleHit> {
+        using Payload = EventPacketRuleHit;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = true;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "PacketRuleHit";
+    };
+    template <> struct EventSpec<Event::LocalFormAnswer> {
+        using Payload = EventLocalForm;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "LocalFormAnswer";
+    };
+    template <> struct EventSpec<Event::FormShown> {
+        using Payload = EventFormShown;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "FormShown";
+    };
+    template <> struct EventSpec<Event::ActionPressed> {
+        using Payload = EventActionPressed;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ActionPressed";
+    };
+    template <> struct EventSpec<Event::WheelInput> {
+        using Payload = EventWheelInput;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "WheelInput";
+    };
+    template <> struct EventSpec<Event::ScreenKey> {
+        using Payload = EventScreenKey;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = true;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 26;
+        static constexpr std::string_view kName = "ScreenKey";
     };
 
     template <Event E> using payload_t = typename EventSpec<E>::Payload;
@@ -7221,6 +9246,161 @@ namespace perlin::abi {
         case Op::ClientWaypointSet: return OpSpec<Op::ClientWaypointSet>::kPermission;
         case Op::ClientWaypointRemove: return OpSpec<Op::ClientWaypointRemove>::kPermission;
         case Op::ClientWaypointClear: return OpSpec<Op::ClientWaypointClear>::kPermission;
+        case Op::PacketInterceptSet: return OpSpec<Op::PacketInterceptSet>::kPermission;
+        case Op::PacketInterceptReplace: return OpSpec<Op::PacketInterceptReplace>::kPermission;
+        case Op::PacketInterceptAppend: return OpSpec<Op::PacketInterceptAppend>::kPermission;
+        case Op::PacketRuleSet: return OpSpec<Op::PacketRuleSet>::kPermission;
+        case Op::PacketRuleRemove: return OpSpec<Op::PacketRuleRemove>::kPermission;
+        case Op::PacketRuleList: return OpSpec<Op::PacketRuleList>::kPermission;
+        case Op::PacketHeldList: return OpSpec<Op::PacketHeldList>::kPermission;
+        case Op::PacketHeldRead: return OpSpec<Op::PacketHeldRead>::kPermission;
+        case Op::PacketHeldReplace: return OpSpec<Op::PacketHeldReplace>::kPermission;
+        case Op::PacketHeldRelease: return OpSpec<Op::PacketHeldRelease>::kPermission;
+        case Op::PacketHeldFlush: return OpSpec<Op::PacketHeldFlush>::kPermission;
+        case Op::PacketDecode: return OpSpec<Op::PacketDecode>::kPermission;
+        case Op::PacketEncode: return OpSpec<Op::PacketEncode>::kPermission;
+        case Op::PacketFieldsSet: return OpSpec<Op::PacketFieldsSet>::kPermission;
+        case Op::PacketTypes: return OpSpec<Op::PacketTypes>::kPermission;
+        case Op::PacketSendMany: return OpSpec<Op::PacketSendMany>::kPermission;
+        case Op::LocalFormShow: return OpSpec<Op::LocalFormShow>::kPermission;
+        case Op::LocalFormClose: return OpSpec<Op::LocalFormClose>::kPermission;
+        case Op::FormButtonsGet: return OpSpec<Op::FormButtonsGet>::kPermission;
+        case Op::FormTextSet: return OpSpec<Op::FormTextSet>::kPermission;
+        case Op::GamepadList: return OpSpec<Op::GamepadList>::kPermission;
+        case Op::GamepadRumble: return OpSpec<Op::GamepadRumble>::kPermission;
+        case Op::GamepadLight: return OpSpec<Op::GamepadLight>::kPermission;
+        case Op::MotionSensorGet: return OpSpec<Op::MotionSensorGet>::kPermission;
+        case Op::TouchPointsGet: return OpSpec<Op::TouchPointsGet>::kPermission;
+        case Op::KeyboardShow: return OpSpec<Op::KeyboardShow>::kPermission;
+        case Op::KeyboardStateGet: return OpSpec<Op::KeyboardStateGet>::kPermission;
+        case Op::ActionConsume: return OpSpec<Op::ActionConsume>::kPermission;
+        case Op::ActionPress: return OpSpec<Op::ActionPress>::kPermission;
+        case Op::MoveInputSet: return OpSpec<Op::MoveInputSet>::kPermission;
+        case Op::MoveInputGet: return OpSpec<Op::MoveInputGet>::kPermission;
+        case Op::ScreenMovementSet: return OpSpec<Op::ScreenMovementSet>::kPermission;
+        case Op::CursorSet: return OpSpec<Op::CursorSet>::kPermission;
+        case Op::PointerMove: return OpSpec<Op::PointerMove>::kPermission;
+        case Op::PointerSlotGet: return OpSpec<Op::PointerSlotGet>::kPermission;
+        case Op::SlotRectsGet: return OpSpec<Op::SlotRectsGet>::kPermission;
+        case Op::ItemDetailsGet: return OpSpec<Op::ItemDetailsGet>::kPermission;
+        case Op::ItemNbtGet: return OpSpec<Op::ItemNbtGet>::kPermission;
+        case Op::ActorItemDetails: return OpSpec<Op::ActorItemDetails>::kPermission;
+        case Op::ItemTraitsGet: return OpSpec<Op::ItemTraitsGet>::kPermission;
+        case Op::BlockEntityDetailsGet: return OpSpec<Op::BlockEntityDetailsGet>::kPermission;
+        case Op::LastContainerGet: return OpSpec<Op::LastContainerGet>::kPermission;
+        case Op::SlotMoveMany: return OpSpec<Op::SlotMoveMany>::kPermission;
+        case Op::SlotLockSet: return OpSpec<Op::SlotLockSet>::kPermission;
+        case Op::RecipeBookSet: return OpSpec<Op::RecipeBookSet>::kPermission;
+        case Op::RecipeBookGet: return OpSpec<Op::RecipeBookGet>::kPermission;
+        case Op::TooltipStyleSet: return OpSpec<Op::TooltipStyleSet>::kPermission;
+        case Op::TooltipReplace: return OpSpec<Op::TooltipReplace>::kPermission;
+        case Op::TooltipItems: return OpSpec<Op::TooltipItems>::kPermission;
+        case Op::TooltipImageAdd: return OpSpec<Op::TooltipImageAdd>::kPermission;
+        case Op::TooltipRectGet: return OpSpec<Op::TooltipRectGet>::kPermission;
+        case Op::ChatShow: return OpSpec<Op::ChatShow>::kPermission;
+        case Op::ChatLinesGet: return OpSpec<Op::ChatLinesGet>::kPermission;
+        case Op::ChatLineEdit: return OpSpec<Op::ChatLineEdit>::kPermission;
+        case Op::ChatLineRemove: return OpSpec<Op::ChatLineRemove>::kPermission;
+        case Op::ChatLineStylesSet: return OpSpec<Op::ChatLineStylesSet>::kPermission;
+        case Op::ChatInputGet: return OpSpec<Op::ChatInputGet>::kPermission;
+        case Op::ChatInputSet: return OpSpec<Op::ChatInputSet>::kPermission;
+        case Op::ChatViewGet: return OpSpec<Op::ChatViewGet>::kPermission;
+        case Op::ChatScrollSet: return OpSpec<Op::ChatScrollSet>::kPermission;
+        case Op::ChatSuggestionsSet: return OpSpec<Op::ChatSuggestionsSet>::kPermission;
+        case Op::CommandArguments: return OpSpec<Op::CommandArguments>::kPermission;
+        case Op::CommandSuggestReply: return OpSpec<Op::CommandSuggestReply>::kPermission;
+        case Op::HudControlsSet: return OpSpec<Op::HudControlsSet>::kPermission;
+        case Op::HudControlsGet: return OpSpec<Op::HudControlsGet>::kPermission;
+        case Op::HotbarViewSet: return OpSpec<Op::HotbarViewSet>::kPermission;
+        case Op::HudBarSet: return OpSpec<Op::HudBarSet>::kPermission;
+        case Op::HudTextSet: return OpSpec<Op::HudTextSet>::kPermission;
+        case Op::ScoreboardStyleSet: return OpSpec<Op::ScoreboardStyleSet>::kPermission;
+        case Op::ActionBarSet: return OpSpec<Op::ActionBarSet>::kPermission;
+        case Op::BossbarAdd: return OpSpec<Op::BossbarAdd>::kPermission;
+        case Op::BossbarDrop: return OpSpec<Op::BossbarDrop>::kPermission;
+        case Op::LayerBlendSet: return OpSpec<Op::LayerBlendSet>::kPermission;
+        case Op::LayerClipSet: return OpSpec<Op::LayerClipSet>::kPermission;
+        case Op::LayerTransformSet: return OpSpec<Op::LayerTransformSet>::kPermission;
+        case Op::LayerBlurSet: return OpSpec<Op::LayerBlurSet>::kPermission;
+        case Op::GameTextDraw: return OpSpec<Op::GameTextDraw>::kPermission;
+        case Op::GameTextMeasure: return OpSpec<Op::GameTextMeasure>::kPermission;
+        case Op::FontLoad: return OpSpec<Op::FontLoad>::kPermission;
+        case Op::FontGlyphsGet: return OpSpec<Op::FontGlyphsGet>::kPermission;
+        case Op::PackTextureUse: return OpSpec<Op::PackTextureUse>::kPermission;
+        case Op::ItemIconsDraw: return OpSpec<Op::ItemIconsDraw>::kPermission;
+        case Op::DollSet: return OpSpec<Op::DollSet>::kPermission;
+        case Op::DollClear: return OpSpec<Op::DollClear>::kPermission;
+        case Op::NativeDollSet: return OpSpec<Op::NativeDollSet>::kPermission;
+        case Op::FrameCapture: return OpSpec<Op::FrameCapture>::kPermission;
+        case Op::ScreenTransitionSet: return OpSpec<Op::ScreenTransitionSet>::kPermission;
+        case Op::ScreenViewSet: return OpSpec<Op::ScreenViewSet>::kPermission;
+        case Op::ScreenWidgetsGet: return OpSpec<Op::ScreenWidgetsGet>::kPermission;
+        case Op::ScreenWidgetPress: return OpSpec<Op::ScreenWidgetPress>::kPermission;
+        case Op::ScreenClose: return OpSpec<Op::ScreenClose>::kPermission;
+        case Op::ScreenRouteOpen: return OpSpec<Op::ScreenRouteOpen>::kPermission;
+        case Op::ScreenRoutes: return OpSpec<Op::ScreenRoutes>::kPermission;
+        case Op::WindowDrag: return OpSpec<Op::WindowDrag>::kPermission;
+        case Op::WindowDragGet: return OpSpec<Op::WindowDragGet>::kPermission;
+        case Op::JsonUiPatch: return OpSpec<Op::JsonUiPatch>::kPermission;
+        case Op::JsonUiBindingSet: return OpSpec<Op::JsonUiBindingSet>::kPermission;
+        case Op::SkyStyleSet: return OpSpec<Op::SkyStyleSet>::kPermission;
+        case Op::LiquidStyleSet: return OpSpec<Op::LiquidStyleSet>::kPermission;
+        case Op::FoliageStyleSet: return OpSpec<Op::FoliageStyleSet>::kPermission;
+        case Op::AmbientDustSet: return OpSpec<Op::AmbientDustSet>::kPermission;
+        case Op::FogStateGet: return OpSpec<Op::FogStateGet>::kPermission;
+        case Op::FogDensitySet: return OpSpec<Op::FogDensitySet>::kPermission;
+        case Op::ColorGradeSet: return OpSpec<Op::ColorGradeSet>::kPermission;
+        case Op::BlockTintSet: return OpSpec<Op::BlockTintSet>::kPermission;
+        case Op::LightmapSet: return OpSpec<Op::LightmapSet>::kPermission;
+        case Op::RenderSwitchesSet: return OpSpec<Op::RenderSwitchesSet>::kPermission;
+        case Op::RenderLimitsSet: return OpSpec<Op::RenderLimitsSet>::kPermission;
+        case Op::ParticleFilterSet: return OpSpec<Op::ParticleFilterSet>::kPermission;
+        case Op::ActorFilterSet: return OpSpec<Op::ActorFilterSet>::kPermission;
+        case Op::HandAxesSet: return OpSpec<Op::HandAxesSet>::kPermission;
+        case Op::HandUsePoseSet: return OpSpec<Op::HandUsePoseSet>::kPermission;
+        case Op::GlintStyleSet: return OpSpec<Op::GlintStyleSet>::kPermission;
+        case Op::ActorMaterialSet: return OpSpec<Op::ActorMaterialSet>::kPermission;
+        case Op::ActorMaterialClear: return OpSpec<Op::ActorMaterialClear>::kPermission;
+        case Op::NameTagSet: return OpSpec<Op::NameTagSet>::kPermission;
+        case Op::WorldTextSet: return OpSpec<Op::WorldTextSet>::kPermission;
+        case Op::WorldItemSet: return OpSpec<Op::WorldItemSet>::kPermission;
+        case Op::WorldPieceClear: return OpSpec<Op::WorldPieceClear>::kPermission;
+        case Op::GhostBlocksSet: return OpSpec<Op::GhostBlocksSet>::kPermission;
+        case Op::BlockHighlightSet: return OpSpec<Op::BlockHighlightSet>::kPermission;
+        case Op::ItemPhysicsTune: return OpSpec<Op::ItemPhysicsTune>::kPermission;
+        case Op::ActorCapeSet: return OpSpec<Op::ActorCapeSet>::kPermission;
+        case Op::ActorArmorSet: return OpSpec<Op::ActorArmorSet>::kPermission;
+        case Op::ActorDetailsGet: return OpSpec<Op::ActorDetailsGet>::kPermission;
+        case Op::ActorHistoryGet: return OpSpec<Op::ActorHistoryGet>::kPermission;
+        case Op::ActorHurtShow: return OpSpec<Op::ActorHurtShow>::kPermission;
+        case Op::ActorCritShow: return OpSpec<Op::ActorCritShow>::kPermission;
+        case Op::HurtFlashTune: return OpSpec<Op::HurtFlashTune>::kPermission;
+        case Op::SoundStartingEdit: return OpSpec<Op::SoundStartingEdit>::kPermission;
+        case Op::MovementRulesGet: return OpSpec<Op::MovementRulesGet>::kPermission;
+        case Op::MovementRulesSet: return OpSpec<Op::MovementRulesSet>::kPermission;
+        case Op::MovementPredict: return OpSpec<Op::MovementPredict>::kPermission;
+        case Op::TrajectoryPredict: return OpSpec<Op::TrajectoryPredict>::kPermission;
+        case Op::InteractionStateGet: return OpSpec<Op::InteractionStateGet>::kPermission;
+        case Op::ItemCooldownGet: return OpSpec<Op::ItemCooldownGet>::kPermission;
+        case Op::PackDetailsGet: return OpSpec<Op::PackDetailsGet>::kPermission;
+        case Op::PackIconGet: return OpSpec<Op::PackIconGet>::kPermission;
+        case Op::PackFileRead: return OpSpec<Op::PackFileRead>::kPermission;
+        case Op::PackScreenOpen: return OpSpec<Op::PackScreenOpen>::kPermission;
+        case Op::OptionInfoGet: return OpSpec<Op::OptionInfoGet>::kPermission;
+        case Op::OptionOverride: return OpSpec<Op::OptionOverride>::kPermission;
+        case Op::ServerListGet: return OpSpec<Op::ServerListGet>::kPermission;
+        case Op::ServerListSet: return OpSpec<Op::ServerListSet>::kPermission;
+        case Op::SkinDetailsGet: return OpSpec<Op::SkinDetailsGet>::kPermission;
+        case Op::SkinImageGet: return OpSpec<Op::SkinImageGet>::kPermission;
+        case Op::TabListStyleSet: return OpSpec<Op::TabListStyleSet>::kPermission;
+        case Op::SystemInfoGet: return OpSpec<Op::SystemInfoGet>::kPermission;
+        case Op::MediaStateGet: return OpSpec<Op::MediaStateGet>::kPermission;
+        case Op::MediaCoverGet: return OpSpec<Op::MediaCoverGet>::kPermission;
+        case Op::MediaControl: return OpSpec<Op::MediaControl>::kPermission;
+        case Op::NarratorSay: return OpSpec<Op::NarratorSay>::kPermission;
+        case Op::NotificationShow: return OpSpec<Op::NotificationShow>::kPermission;
+        case Op::MusicControl: return OpSpec<Op::MusicControl>::kPermission;
+        case Op::MusicStateGet: return OpSpec<Op::MusicStateGet>::kPermission;
         }
         return 0;
     }
@@ -7754,6 +9934,161 @@ namespace perlin::abi {
         case Op::ClientWaypointSet: return Hosts::Client;
         case Op::ClientWaypointRemove: return Hosts::Client;
         case Op::ClientWaypointClear: return Hosts::Client;
+        case Op::PacketInterceptSet: return Hosts::Client;
+        case Op::PacketInterceptReplace: return Hosts::Client;
+        case Op::PacketInterceptAppend: return Hosts::Client;
+        case Op::PacketRuleSet: return Hosts::Client;
+        case Op::PacketRuleRemove: return Hosts::Client;
+        case Op::PacketRuleList: return Hosts::Client;
+        case Op::PacketHeldList: return Hosts::Client;
+        case Op::PacketHeldRead: return Hosts::Client;
+        case Op::PacketHeldReplace: return Hosts::Client;
+        case Op::PacketHeldRelease: return Hosts::Client;
+        case Op::PacketHeldFlush: return Hosts::Client;
+        case Op::PacketDecode: return Hosts::Client;
+        case Op::PacketEncode: return Hosts::Client;
+        case Op::PacketFieldsSet: return Hosts::Client;
+        case Op::PacketTypes: return Hosts::Client;
+        case Op::PacketSendMany: return Hosts::Client;
+        case Op::LocalFormShow: return Hosts::Client;
+        case Op::LocalFormClose: return Hosts::Client;
+        case Op::FormButtonsGet: return Hosts::Client;
+        case Op::FormTextSet: return Hosts::Client;
+        case Op::GamepadList: return Hosts::Client;
+        case Op::GamepadRumble: return Hosts::Client;
+        case Op::GamepadLight: return Hosts::Client;
+        case Op::MotionSensorGet: return Hosts::Client;
+        case Op::TouchPointsGet: return Hosts::Client;
+        case Op::KeyboardShow: return Hosts::Client;
+        case Op::KeyboardStateGet: return Hosts::Client;
+        case Op::ActionConsume: return Hosts::Client;
+        case Op::ActionPress: return Hosts::Client;
+        case Op::MoveInputSet: return Hosts::Client;
+        case Op::MoveInputGet: return Hosts::Client;
+        case Op::ScreenMovementSet: return Hosts::Client;
+        case Op::CursorSet: return Hosts::Client;
+        case Op::PointerMove: return Hosts::Client;
+        case Op::PointerSlotGet: return Hosts::Client;
+        case Op::SlotRectsGet: return Hosts::Client;
+        case Op::ItemDetailsGet: return Hosts::Client;
+        case Op::ItemNbtGet: return Hosts::Client;
+        case Op::ActorItemDetails: return Hosts::Client;
+        case Op::ItemTraitsGet: return Hosts::Client;
+        case Op::BlockEntityDetailsGet: return Hosts::Client;
+        case Op::LastContainerGet: return Hosts::Client;
+        case Op::SlotMoveMany: return Hosts::Client;
+        case Op::SlotLockSet: return Hosts::Client;
+        case Op::RecipeBookSet: return Hosts::Client;
+        case Op::RecipeBookGet: return Hosts::Client;
+        case Op::TooltipStyleSet: return Hosts::Client;
+        case Op::TooltipReplace: return Hosts::Client;
+        case Op::TooltipItems: return Hosts::Client;
+        case Op::TooltipImageAdd: return Hosts::Client;
+        case Op::TooltipRectGet: return Hosts::Client;
+        case Op::ChatShow: return Hosts::Client;
+        case Op::ChatLinesGet: return Hosts::Client;
+        case Op::ChatLineEdit: return Hosts::Client;
+        case Op::ChatLineRemove: return Hosts::Client;
+        case Op::ChatLineStylesSet: return Hosts::Client;
+        case Op::ChatInputGet: return Hosts::Client;
+        case Op::ChatInputSet: return Hosts::Client;
+        case Op::ChatViewGet: return Hosts::Client;
+        case Op::ChatScrollSet: return Hosts::Client;
+        case Op::ChatSuggestionsSet: return Hosts::Client;
+        case Op::CommandArguments: return Hosts::Client;
+        case Op::CommandSuggestReply: return Hosts::Client;
+        case Op::HudControlsSet: return Hosts::Client;
+        case Op::HudControlsGet: return Hosts::Client;
+        case Op::HotbarViewSet: return Hosts::Client;
+        case Op::HudBarSet: return Hosts::Client;
+        case Op::HudTextSet: return Hosts::Client;
+        case Op::ScoreboardStyleSet: return Hosts::Client;
+        case Op::ActionBarSet: return Hosts::Client;
+        case Op::BossbarAdd: return Hosts::Client;
+        case Op::BossbarDrop: return Hosts::Client;
+        case Op::LayerBlendSet: return Hosts::Client;
+        case Op::LayerClipSet: return Hosts::Client;
+        case Op::LayerTransformSet: return Hosts::Client;
+        case Op::LayerBlurSet: return Hosts::Client;
+        case Op::GameTextDraw: return Hosts::Client;
+        case Op::GameTextMeasure: return Hosts::Client;
+        case Op::FontLoad: return Hosts::Client;
+        case Op::FontGlyphsGet: return Hosts::Client;
+        case Op::PackTextureUse: return Hosts::Client;
+        case Op::ItemIconsDraw: return Hosts::Client;
+        case Op::DollSet: return Hosts::Client;
+        case Op::DollClear: return Hosts::Client;
+        case Op::NativeDollSet: return Hosts::Client;
+        case Op::FrameCapture: return Hosts::Client;
+        case Op::ScreenTransitionSet: return Hosts::Client;
+        case Op::ScreenViewSet: return Hosts::Client;
+        case Op::ScreenWidgetsGet: return Hosts::Client;
+        case Op::ScreenWidgetPress: return Hosts::Client;
+        case Op::ScreenClose: return Hosts::Client;
+        case Op::ScreenRouteOpen: return Hosts::Client;
+        case Op::ScreenRoutes: return Hosts::Client;
+        case Op::WindowDrag: return Hosts::Client;
+        case Op::WindowDragGet: return Hosts::Client;
+        case Op::JsonUiPatch: return Hosts::Client;
+        case Op::JsonUiBindingSet: return Hosts::Client;
+        case Op::SkyStyleSet: return Hosts::Client;
+        case Op::LiquidStyleSet: return Hosts::Client;
+        case Op::FoliageStyleSet: return Hosts::Client;
+        case Op::AmbientDustSet: return Hosts::Client;
+        case Op::FogStateGet: return Hosts::Client;
+        case Op::FogDensitySet: return Hosts::Client;
+        case Op::ColorGradeSet: return Hosts::Client;
+        case Op::BlockTintSet: return Hosts::Client;
+        case Op::LightmapSet: return Hosts::Client;
+        case Op::RenderSwitchesSet: return Hosts::Client;
+        case Op::RenderLimitsSet: return Hosts::Client;
+        case Op::ParticleFilterSet: return Hosts::Client;
+        case Op::ActorFilterSet: return Hosts::Client;
+        case Op::HandAxesSet: return Hosts::Client;
+        case Op::HandUsePoseSet: return Hosts::Client;
+        case Op::GlintStyleSet: return Hosts::Client;
+        case Op::ActorMaterialSet: return Hosts::Client;
+        case Op::ActorMaterialClear: return Hosts::Client;
+        case Op::NameTagSet: return Hosts::Client;
+        case Op::WorldTextSet: return Hosts::Client;
+        case Op::WorldItemSet: return Hosts::Client;
+        case Op::WorldPieceClear: return Hosts::Client;
+        case Op::GhostBlocksSet: return Hosts::Client;
+        case Op::BlockHighlightSet: return Hosts::Client;
+        case Op::ItemPhysicsTune: return Hosts::Client;
+        case Op::ActorCapeSet: return Hosts::Client;
+        case Op::ActorArmorSet: return Hosts::Client;
+        case Op::ActorDetailsGet: return Hosts::Client;
+        case Op::ActorHistoryGet: return Hosts::Client;
+        case Op::ActorHurtShow: return Hosts::Client;
+        case Op::ActorCritShow: return Hosts::Client;
+        case Op::HurtFlashTune: return Hosts::Client;
+        case Op::SoundStartingEdit: return Hosts::Client;
+        case Op::MovementRulesGet: return Hosts::Client;
+        case Op::MovementRulesSet: return Hosts::Client;
+        case Op::MovementPredict: return Hosts::Client;
+        case Op::TrajectoryPredict: return Hosts::Client;
+        case Op::InteractionStateGet: return Hosts::Client;
+        case Op::ItemCooldownGet: return Hosts::Client;
+        case Op::PackDetailsGet: return Hosts::Client;
+        case Op::PackIconGet: return Hosts::Client;
+        case Op::PackFileRead: return Hosts::Client;
+        case Op::PackScreenOpen: return Hosts::Client;
+        case Op::OptionInfoGet: return Hosts::Client;
+        case Op::OptionOverride: return Hosts::Client;
+        case Op::ServerListGet: return Hosts::Client;
+        case Op::ServerListSet: return Hosts::Client;
+        case Op::SkinDetailsGet: return Hosts::Client;
+        case Op::SkinImageGet: return Hosts::Client;
+        case Op::TabListStyleSet: return Hosts::Client;
+        case Op::SystemInfoGet: return Hosts::Client;
+        case Op::MediaStateGet: return Hosts::Client;
+        case Op::MediaCoverGet: return Hosts::Client;
+        case Op::MediaControl: return Hosts::Client;
+        case Op::NarratorSay: return Hosts::Client;
+        case Op::NotificationShow: return Hosts::Client;
+        case Op::MusicControl: return Hosts::Client;
+        case Op::MusicStateGet: return Hosts::Client;
         }
         return Hosts::Both;
     }
@@ -7840,6 +10175,31 @@ namespace perlin::abi {
         case Event::ModChannel: return Hosts::Both;
         case Event::ContentAnnounced: return Hosts::Client;
         case Event::ScreenReplaceFrame: return Hosts::Client;
+        case Event::GamepadInput: return Hosts::Client;
+        case Event::TouchInput: return Hosts::Client;
+        case Event::ContainerContent: return Hosts::Client;
+        case Event::ChatLineAdded: return Hosts::Client;
+        case Event::ChatClicked: return Hosts::Client;
+        case Event::ChatInputChanged: return Hosts::Client;
+        case Event::CommandSuggest: return Hosts::Client;
+        case Event::FrameCaptured: return Hosts::Client;
+        case Event::ScreenTransitioned: return Hosts::Client;
+        case Event::ActorHurt: return Hosts::Client;
+        case Event::ActorEffectStart: return Hosts::Client;
+        case Event::SoundStarting: return Hosts::Client;
+        case Event::LocalAttack: return Hosts::Client;
+        case Event::PotionChanged: return Hosts::Client;
+        case Event::TotemUsed: return Hosts::Client;
+        case Event::LocalBlockBroken: return Hosts::Client;
+        case Event::LocalBlockPlaced: return Hosts::Client;
+        case Event::EquipmentChanged: return Hosts::Client;
+        case Event::PlayerListed: return Hosts::Client;
+        case Event::BossbarChanged: return Hosts::Client;
+        case Event::ScoreboardChanged: return Hosts::Client;
+        case Event::ServerCorrection: return Hosts::Client;
+        case Event::KnockbackReceived: return Hosts::Client;
+        case Event::OptionChanged: return Hosts::Client;
+        case Event::MediaChanged: return Hosts::Client;
         case Event::BeforeHandTick: return Hosts::Client;
         case Event::AfterHandTick: return Hosts::Client;
         case Event::AsyncTask: return Hosts::Client;
@@ -7847,6 +10207,13 @@ namespace perlin::abi {
         case Event::ContentActors: return Hosts::Server;
         case Event::PluginBusMessage: return Hosts::Both;
         case Event::ProjectileHit: return Hosts::Server;
+        case Event::PacketIntercept: return Hosts::Client;
+        case Event::PacketRuleHit: return Hosts::Client;
+        case Event::LocalFormAnswer: return Hosts::Client;
+        case Event::FormShown: return Hosts::Client;
+        case Event::ActionPressed: return Hosts::Client;
+        case Event::WheelInput: return Hosts::Client;
+        case Event::ScreenKey: return Hosts::Client;
         }
         return Hosts::Both;
     }
@@ -8380,6 +10747,161 @@ namespace perlin::abi {
         case Op::ClientWaypointSet: return "ClientWaypointSet";
         case Op::ClientWaypointRemove: return "ClientWaypointRemove";
         case Op::ClientWaypointClear: return "ClientWaypointClear";
+        case Op::PacketInterceptSet: return "PacketInterceptSet";
+        case Op::PacketInterceptReplace: return "PacketInterceptReplace";
+        case Op::PacketInterceptAppend: return "PacketInterceptAppend";
+        case Op::PacketRuleSet: return "PacketRuleSet";
+        case Op::PacketRuleRemove: return "PacketRuleRemove";
+        case Op::PacketRuleList: return "PacketRuleList";
+        case Op::PacketHeldList: return "PacketHeldList";
+        case Op::PacketHeldRead: return "PacketHeldRead";
+        case Op::PacketHeldReplace: return "PacketHeldReplace";
+        case Op::PacketHeldRelease: return "PacketHeldRelease";
+        case Op::PacketHeldFlush: return "PacketHeldFlush";
+        case Op::PacketDecode: return "PacketDecode";
+        case Op::PacketEncode: return "PacketEncode";
+        case Op::PacketFieldsSet: return "PacketFieldsSet";
+        case Op::PacketTypes: return "PacketTypes";
+        case Op::PacketSendMany: return "PacketSendMany";
+        case Op::LocalFormShow: return "LocalFormShow";
+        case Op::LocalFormClose: return "LocalFormClose";
+        case Op::FormButtonsGet: return "FormButtonsGet";
+        case Op::FormTextSet: return "FormTextSet";
+        case Op::GamepadList: return "GamepadList";
+        case Op::GamepadRumble: return "GamepadRumble";
+        case Op::GamepadLight: return "GamepadLight";
+        case Op::MotionSensorGet: return "MotionSensorGet";
+        case Op::TouchPointsGet: return "TouchPointsGet";
+        case Op::KeyboardShow: return "KeyboardShow";
+        case Op::KeyboardStateGet: return "KeyboardStateGet";
+        case Op::ActionConsume: return "ActionConsume";
+        case Op::ActionPress: return "ActionPress";
+        case Op::MoveInputSet: return "MoveInputSet";
+        case Op::MoveInputGet: return "MoveInputGet";
+        case Op::ScreenMovementSet: return "ScreenMovementSet";
+        case Op::CursorSet: return "CursorSet";
+        case Op::PointerMove: return "PointerMove";
+        case Op::PointerSlotGet: return "PointerSlotGet";
+        case Op::SlotRectsGet: return "SlotRectsGet";
+        case Op::ItemDetailsGet: return "ItemDetailsGet";
+        case Op::ItemNbtGet: return "ItemNbtGet";
+        case Op::ActorItemDetails: return "ActorItemDetails";
+        case Op::ItemTraitsGet: return "ItemTraitsGet";
+        case Op::BlockEntityDetailsGet: return "BlockEntityDetailsGet";
+        case Op::LastContainerGet: return "LastContainerGet";
+        case Op::SlotMoveMany: return "SlotMoveMany";
+        case Op::SlotLockSet: return "SlotLockSet";
+        case Op::RecipeBookSet: return "RecipeBookSet";
+        case Op::RecipeBookGet: return "RecipeBookGet";
+        case Op::TooltipStyleSet: return "TooltipStyleSet";
+        case Op::TooltipReplace: return "TooltipReplace";
+        case Op::TooltipItems: return "TooltipItems";
+        case Op::TooltipImageAdd: return "TooltipImageAdd";
+        case Op::TooltipRectGet: return "TooltipRectGet";
+        case Op::ChatShow: return "ChatShow";
+        case Op::ChatLinesGet: return "ChatLinesGet";
+        case Op::ChatLineEdit: return "ChatLineEdit";
+        case Op::ChatLineRemove: return "ChatLineRemove";
+        case Op::ChatLineStylesSet: return "ChatLineStylesSet";
+        case Op::ChatInputGet: return "ChatInputGet";
+        case Op::ChatInputSet: return "ChatInputSet";
+        case Op::ChatViewGet: return "ChatViewGet";
+        case Op::ChatScrollSet: return "ChatScrollSet";
+        case Op::ChatSuggestionsSet: return "ChatSuggestionsSet";
+        case Op::CommandArguments: return "CommandArguments";
+        case Op::CommandSuggestReply: return "CommandSuggestReply";
+        case Op::HudControlsSet: return "HudControlsSet";
+        case Op::HudControlsGet: return "HudControlsGet";
+        case Op::HotbarViewSet: return "HotbarViewSet";
+        case Op::HudBarSet: return "HudBarSet";
+        case Op::HudTextSet: return "HudTextSet";
+        case Op::ScoreboardStyleSet: return "ScoreboardStyleSet";
+        case Op::ActionBarSet: return "ActionBarSet";
+        case Op::BossbarAdd: return "BossbarAdd";
+        case Op::BossbarDrop: return "BossbarDrop";
+        case Op::LayerBlendSet: return "LayerBlendSet";
+        case Op::LayerClipSet: return "LayerClipSet";
+        case Op::LayerTransformSet: return "LayerTransformSet";
+        case Op::LayerBlurSet: return "LayerBlurSet";
+        case Op::GameTextDraw: return "GameTextDraw";
+        case Op::GameTextMeasure: return "GameTextMeasure";
+        case Op::FontLoad: return "FontLoad";
+        case Op::FontGlyphsGet: return "FontGlyphsGet";
+        case Op::PackTextureUse: return "PackTextureUse";
+        case Op::ItemIconsDraw: return "ItemIconsDraw";
+        case Op::DollSet: return "DollSet";
+        case Op::DollClear: return "DollClear";
+        case Op::NativeDollSet: return "NativeDollSet";
+        case Op::FrameCapture: return "FrameCapture";
+        case Op::ScreenTransitionSet: return "ScreenTransitionSet";
+        case Op::ScreenViewSet: return "ScreenViewSet";
+        case Op::ScreenWidgetsGet: return "ScreenWidgetsGet";
+        case Op::ScreenWidgetPress: return "ScreenWidgetPress";
+        case Op::ScreenClose: return "ScreenClose";
+        case Op::ScreenRouteOpen: return "ScreenRouteOpen";
+        case Op::ScreenRoutes: return "ScreenRoutes";
+        case Op::WindowDrag: return "WindowDrag";
+        case Op::WindowDragGet: return "WindowDragGet";
+        case Op::JsonUiPatch: return "JsonUiPatch";
+        case Op::JsonUiBindingSet: return "JsonUiBindingSet";
+        case Op::SkyStyleSet: return "SkyStyleSet";
+        case Op::LiquidStyleSet: return "LiquidStyleSet";
+        case Op::FoliageStyleSet: return "FoliageStyleSet";
+        case Op::AmbientDustSet: return "AmbientDustSet";
+        case Op::FogStateGet: return "FogStateGet";
+        case Op::FogDensitySet: return "FogDensitySet";
+        case Op::ColorGradeSet: return "ColorGradeSet";
+        case Op::BlockTintSet: return "BlockTintSet";
+        case Op::LightmapSet: return "LightmapSet";
+        case Op::RenderSwitchesSet: return "RenderSwitchesSet";
+        case Op::RenderLimitsSet: return "RenderLimitsSet";
+        case Op::ParticleFilterSet: return "ParticleFilterSet";
+        case Op::ActorFilterSet: return "ActorFilterSet";
+        case Op::HandAxesSet: return "HandAxesSet";
+        case Op::HandUsePoseSet: return "HandUsePoseSet";
+        case Op::GlintStyleSet: return "GlintStyleSet";
+        case Op::ActorMaterialSet: return "ActorMaterialSet";
+        case Op::ActorMaterialClear: return "ActorMaterialClear";
+        case Op::NameTagSet: return "NameTagSet";
+        case Op::WorldTextSet: return "WorldTextSet";
+        case Op::WorldItemSet: return "WorldItemSet";
+        case Op::WorldPieceClear: return "WorldPieceClear";
+        case Op::GhostBlocksSet: return "GhostBlocksSet";
+        case Op::BlockHighlightSet: return "BlockHighlightSet";
+        case Op::ItemPhysicsTune: return "ItemPhysicsTune";
+        case Op::ActorCapeSet: return "ActorCapeSet";
+        case Op::ActorArmorSet: return "ActorArmorSet";
+        case Op::ActorDetailsGet: return "ActorDetailsGet";
+        case Op::ActorHistoryGet: return "ActorHistoryGet";
+        case Op::ActorHurtShow: return "ActorHurtShow";
+        case Op::ActorCritShow: return "ActorCritShow";
+        case Op::HurtFlashTune: return "HurtFlashTune";
+        case Op::SoundStartingEdit: return "SoundStartingEdit";
+        case Op::MovementRulesGet: return "MovementRulesGet";
+        case Op::MovementRulesSet: return "MovementRulesSet";
+        case Op::MovementPredict: return "MovementPredict";
+        case Op::TrajectoryPredict: return "TrajectoryPredict";
+        case Op::InteractionStateGet: return "InteractionStateGet";
+        case Op::ItemCooldownGet: return "ItemCooldownGet";
+        case Op::PackDetailsGet: return "PackDetailsGet";
+        case Op::PackIconGet: return "PackIconGet";
+        case Op::PackFileRead: return "PackFileRead";
+        case Op::PackScreenOpen: return "PackScreenOpen";
+        case Op::OptionInfoGet: return "OptionInfoGet";
+        case Op::OptionOverride: return "OptionOverride";
+        case Op::ServerListGet: return "ServerListGet";
+        case Op::ServerListSet: return "ServerListSet";
+        case Op::SkinDetailsGet: return "SkinDetailsGet";
+        case Op::SkinImageGet: return "SkinImageGet";
+        case Op::TabListStyleSet: return "TabListStyleSet";
+        case Op::SystemInfoGet: return "SystemInfoGet";
+        case Op::MediaStateGet: return "MediaStateGet";
+        case Op::MediaCoverGet: return "MediaCoverGet";
+        case Op::MediaControl: return "MediaControl";
+        case Op::NarratorSay: return "NarratorSay";
+        case Op::NotificationShow: return "NotificationShow";
+        case Op::MusicControl: return "MusicControl";
+        case Op::MusicStateGet: return "MusicStateGet";
         }
         return "?";
     }
@@ -8466,6 +10988,31 @@ namespace perlin::abi {
         case Event::ModChannel: return "ModChannel";
         case Event::ContentAnnounced: return "ContentAnnounced";
         case Event::ScreenReplaceFrame: return "ScreenReplaceFrame";
+        case Event::GamepadInput: return "GamepadInput";
+        case Event::TouchInput: return "TouchInput";
+        case Event::ContainerContent: return "ContainerContent";
+        case Event::ChatLineAdded: return "ChatLineAdded";
+        case Event::ChatClicked: return "ChatClicked";
+        case Event::ChatInputChanged: return "ChatInputChanged";
+        case Event::CommandSuggest: return "CommandSuggest";
+        case Event::FrameCaptured: return "FrameCaptured";
+        case Event::ScreenTransitioned: return "ScreenTransitioned";
+        case Event::ActorHurt: return "ActorHurt";
+        case Event::ActorEffectStart: return "ActorEffectStart";
+        case Event::SoundStarting: return "SoundStarting";
+        case Event::LocalAttack: return "LocalAttack";
+        case Event::PotionChanged: return "PotionChanged";
+        case Event::TotemUsed: return "TotemUsed";
+        case Event::LocalBlockBroken: return "LocalBlockBroken";
+        case Event::LocalBlockPlaced: return "LocalBlockPlaced";
+        case Event::EquipmentChanged: return "EquipmentChanged";
+        case Event::PlayerListed: return "PlayerListed";
+        case Event::BossbarChanged: return "BossbarChanged";
+        case Event::ScoreboardChanged: return "ScoreboardChanged";
+        case Event::ServerCorrection: return "ServerCorrection";
+        case Event::KnockbackReceived: return "KnockbackReceived";
+        case Event::OptionChanged: return "OptionChanged";
+        case Event::MediaChanged: return "MediaChanged";
         case Event::BeforeHandTick: return "BeforeHandTick";
         case Event::AfterHandTick: return "AfterHandTick";
         case Event::AsyncTask: return "AsyncTask";
@@ -8473,6 +11020,13 @@ namespace perlin::abi {
         case Event::ContentActors: return "ContentActors";
         case Event::PluginBusMessage: return "PluginBusMessage";
         case Event::ProjectileHit: return "ProjectileHit";
+        case Event::PacketIntercept: return "PacketIntercept";
+        case Event::PacketRuleHit: return "PacketRuleHit";
+        case Event::LocalFormAnswer: return "LocalFormAnswer";
+        case Event::FormShown: return "FormShown";
+        case Event::ActionPressed: return "ActionPressed";
+        case Event::WheelInput: return "WheelInput";
+        case Event::ScreenKey: return "ScreenKey";
         }
         return "?";
     }
@@ -8559,6 +11113,31 @@ namespace perlin::abi {
         case Event::ModChannel: return "mod_channel";
         case Event::ContentAnnounced: return "content_announced";
         case Event::ScreenReplaceFrame: return "screen_replace_frame";
+        case Event::GamepadInput: return "gamepad_input";
+        case Event::TouchInput: return "touch_input";
+        case Event::ContainerContent: return "container_content";
+        case Event::ChatLineAdded: return "chat_line_added";
+        case Event::ChatClicked: return "chat_clicked";
+        case Event::ChatInputChanged: return "chat_input_changed";
+        case Event::CommandSuggest: return "command_suggest";
+        case Event::FrameCaptured: return "frame_captured";
+        case Event::ScreenTransitioned: return "screen_transitioned";
+        case Event::ActorHurt: return "actor_hurt";
+        case Event::ActorEffectStart: return "actor_effect_start";
+        case Event::SoundStarting: return "sound_starting";
+        case Event::LocalAttack: return "local_attack";
+        case Event::PotionChanged: return "potion_changed";
+        case Event::TotemUsed: return "totem_used";
+        case Event::LocalBlockBroken: return "local_block_broken";
+        case Event::LocalBlockPlaced: return "local_block_placed";
+        case Event::EquipmentChanged: return "equipment_changed";
+        case Event::PlayerListed: return "player_listed";
+        case Event::BossbarChanged: return "bossbar_changed";
+        case Event::ScoreboardChanged: return "scoreboard_changed";
+        case Event::ServerCorrection: return "server_correction";
+        case Event::KnockbackReceived: return "knockback_received";
+        case Event::OptionChanged: return "option_changed";
+        case Event::MediaChanged: return "media_changed";
         case Event::BeforeHandTick: return "before_hand_tick";
         case Event::AfterHandTick: return "after_hand_tick";
         case Event::AsyncTask: return "async_task";
@@ -8566,6 +11145,13 @@ namespace perlin::abi {
         case Event::ContentActors: return "content_actors";
         case Event::PluginBusMessage: return "plugin_bus_message";
         case Event::ProjectileHit: return "projectile_hit";
+        case Event::PacketIntercept: return "packet_intercept";
+        case Event::PacketRuleHit: return "packet_rule_hit";
+        case Event::LocalFormAnswer: return "local_form_answer";
+        case Event::FormShown: return "form_shown";
+        case Event::ActionPressed: return "action_pressed";
+        case Event::WheelInput: return "wheel_input";
+        case Event::ScreenKey: return "screen_key";
         }
         return {};
     }
@@ -9099,6 +11685,161 @@ namespace perlin::abi {
         case Op::ClientWaypointSet: return "client_waypoint_set";
         case Op::ClientWaypointRemove: return "client_waypoint_remove";
         case Op::ClientWaypointClear: return "client_waypoint_clear";
+        case Op::PacketInterceptSet: return "packet_intercept_set";
+        case Op::PacketInterceptReplace: return "packet_intercept_replace";
+        case Op::PacketInterceptAppend: return "packet_intercept_append";
+        case Op::PacketRuleSet: return "packet_rule_set";
+        case Op::PacketRuleRemove: return "packet_rule_remove";
+        case Op::PacketRuleList: return "packet_rule_list";
+        case Op::PacketHeldList: return "packet_held_list";
+        case Op::PacketHeldRead: return "packet_held_read";
+        case Op::PacketHeldReplace: return "packet_held_replace";
+        case Op::PacketHeldRelease: return "packet_held_release";
+        case Op::PacketHeldFlush: return "packet_held_flush";
+        case Op::PacketDecode: return "packet_decode";
+        case Op::PacketEncode: return "packet_encode";
+        case Op::PacketFieldsSet: return "packet_fields_set";
+        case Op::PacketTypes: return "packet_types";
+        case Op::PacketSendMany: return "packet_send_many";
+        case Op::LocalFormShow: return "local_form_show";
+        case Op::LocalFormClose: return "local_form_close";
+        case Op::FormButtonsGet: return "form_buttons_get";
+        case Op::FormTextSet: return "form_text_set";
+        case Op::GamepadList: return "gamepad_list";
+        case Op::GamepadRumble: return "gamepad_rumble";
+        case Op::GamepadLight: return "gamepad_light";
+        case Op::MotionSensorGet: return "motion_sensor_get";
+        case Op::TouchPointsGet: return "touch_points_get";
+        case Op::KeyboardShow: return "keyboard_show";
+        case Op::KeyboardStateGet: return "keyboard_state_get";
+        case Op::ActionConsume: return "action_consume";
+        case Op::ActionPress: return "action_press";
+        case Op::MoveInputSet: return "move_input_set";
+        case Op::MoveInputGet: return "move_input_get";
+        case Op::ScreenMovementSet: return "screen_movement_set";
+        case Op::CursorSet: return "cursor_set";
+        case Op::PointerMove: return "pointer_move";
+        case Op::PointerSlotGet: return "pointer_slot_get";
+        case Op::SlotRectsGet: return "slot_rects_get";
+        case Op::ItemDetailsGet: return "item_details_get";
+        case Op::ItemNbtGet: return "item_nbt_get";
+        case Op::ActorItemDetails: return "actor_item_details";
+        case Op::ItemTraitsGet: return "item_traits_get";
+        case Op::BlockEntityDetailsGet: return "block_entity_details_get";
+        case Op::LastContainerGet: return "last_container_get";
+        case Op::SlotMoveMany: return "slot_move_many";
+        case Op::SlotLockSet: return "slot_lock_set";
+        case Op::RecipeBookSet: return "recipe_book_set";
+        case Op::RecipeBookGet: return "recipe_book_get";
+        case Op::TooltipStyleSet: return "tooltip_style_set";
+        case Op::TooltipReplace: return "tooltip_replace";
+        case Op::TooltipItems: return "tooltip_items";
+        case Op::TooltipImageAdd: return "tooltip_image_add";
+        case Op::TooltipRectGet: return "tooltip_rect_get";
+        case Op::ChatShow: return "chat_show";
+        case Op::ChatLinesGet: return "chat_lines_get";
+        case Op::ChatLineEdit: return "chat_line_edit";
+        case Op::ChatLineRemove: return "chat_line_remove";
+        case Op::ChatLineStylesSet: return "chat_line_styles_set";
+        case Op::ChatInputGet: return "chat_input_get";
+        case Op::ChatInputSet: return "chat_input_set";
+        case Op::ChatViewGet: return "chat_view_get";
+        case Op::ChatScrollSet: return "chat_scroll_set";
+        case Op::ChatSuggestionsSet: return "chat_suggestions_set";
+        case Op::CommandArguments: return "command_arguments";
+        case Op::CommandSuggestReply: return "command_suggest_reply";
+        case Op::HudControlsSet: return "hud_controls_set";
+        case Op::HudControlsGet: return "hud_controls_get";
+        case Op::HotbarViewSet: return "hotbar_view_set";
+        case Op::HudBarSet: return "hud_bar_set";
+        case Op::HudTextSet: return "hud_text_set";
+        case Op::ScoreboardStyleSet: return "scoreboard_style_set";
+        case Op::ActionBarSet: return "action_bar_set";
+        case Op::BossbarAdd: return "bossbar_add";
+        case Op::BossbarDrop: return "bossbar_drop";
+        case Op::LayerBlendSet: return "layer_blend_set";
+        case Op::LayerClipSet: return "layer_clip_set";
+        case Op::LayerTransformSet: return "layer_transform_set";
+        case Op::LayerBlurSet: return "layer_blur_set";
+        case Op::GameTextDraw: return "game_text_draw";
+        case Op::GameTextMeasure: return "game_text_measure";
+        case Op::FontLoad: return "font_load";
+        case Op::FontGlyphsGet: return "font_glyphs_get";
+        case Op::PackTextureUse: return "pack_texture_use";
+        case Op::ItemIconsDraw: return "item_icons_draw";
+        case Op::DollSet: return "doll_set";
+        case Op::DollClear: return "doll_clear";
+        case Op::NativeDollSet: return "native_doll_set";
+        case Op::FrameCapture: return "frame_capture";
+        case Op::ScreenTransitionSet: return "screen_transition_set";
+        case Op::ScreenViewSet: return "screen_view_set";
+        case Op::ScreenWidgetsGet: return "screen_widgets_get";
+        case Op::ScreenWidgetPress: return "screen_widget_press";
+        case Op::ScreenClose: return "screen_close";
+        case Op::ScreenRouteOpen: return "screen_route_open";
+        case Op::ScreenRoutes: return "screen_routes";
+        case Op::WindowDrag: return "window_drag";
+        case Op::WindowDragGet: return "window_drag_get";
+        case Op::JsonUiPatch: return "json_ui_patch";
+        case Op::JsonUiBindingSet: return "json_ui_binding_set";
+        case Op::SkyStyleSet: return "sky_style_set";
+        case Op::LiquidStyleSet: return "liquid_style_set";
+        case Op::FoliageStyleSet: return "foliage_style_set";
+        case Op::AmbientDustSet: return "ambient_dust_set";
+        case Op::FogStateGet: return "fog_state_get";
+        case Op::FogDensitySet: return "fog_density_set";
+        case Op::ColorGradeSet: return "color_grade_set";
+        case Op::BlockTintSet: return "block_tint_set";
+        case Op::LightmapSet: return "lightmap_set";
+        case Op::RenderSwitchesSet: return "render_switches_set";
+        case Op::RenderLimitsSet: return "render_limits_set";
+        case Op::ParticleFilterSet: return "particle_filter_set";
+        case Op::ActorFilterSet: return "actor_filter_set";
+        case Op::HandAxesSet: return "hand_axes_set";
+        case Op::HandUsePoseSet: return "hand_use_pose_set";
+        case Op::GlintStyleSet: return "glint_style_set";
+        case Op::ActorMaterialSet: return "actor_material_set";
+        case Op::ActorMaterialClear: return "actor_material_clear";
+        case Op::NameTagSet: return "name_tag_set";
+        case Op::WorldTextSet: return "world_text_set";
+        case Op::WorldItemSet: return "world_item_set";
+        case Op::WorldPieceClear: return "world_piece_clear";
+        case Op::GhostBlocksSet: return "ghost_blocks_set";
+        case Op::BlockHighlightSet: return "block_highlight_set";
+        case Op::ItemPhysicsTune: return "item_physics_tune";
+        case Op::ActorCapeSet: return "actor_cape_set";
+        case Op::ActorArmorSet: return "actor_armor_set";
+        case Op::ActorDetailsGet: return "actor_details_get";
+        case Op::ActorHistoryGet: return "actor_history_get";
+        case Op::ActorHurtShow: return "actor_hurt_show";
+        case Op::ActorCritShow: return "actor_crit_show";
+        case Op::HurtFlashTune: return "hurt_flash_tune";
+        case Op::SoundStartingEdit: return "sound_starting_edit";
+        case Op::MovementRulesGet: return "movement_rules_get";
+        case Op::MovementRulesSet: return "movement_rules_set";
+        case Op::MovementPredict: return "movement_predict";
+        case Op::TrajectoryPredict: return "trajectory_predict";
+        case Op::InteractionStateGet: return "interaction_state_get";
+        case Op::ItemCooldownGet: return "item_cooldown_get";
+        case Op::PackDetailsGet: return "pack_details_get";
+        case Op::PackIconGet: return "pack_icon_get";
+        case Op::PackFileRead: return "pack_file_read";
+        case Op::PackScreenOpen: return "pack_screen_open";
+        case Op::OptionInfoGet: return "option_info_get";
+        case Op::OptionOverride: return "option_override";
+        case Op::ServerListGet: return "server_list_get";
+        case Op::ServerListSet: return "server_list_set";
+        case Op::SkinDetailsGet: return "skin_details_get";
+        case Op::SkinImageGet: return "skin_image_get";
+        case Op::TabListStyleSet: return "tab_list_style_set";
+        case Op::SystemInfoGet: return "system_info_get";
+        case Op::MediaStateGet: return "media_state_get";
+        case Op::MediaCoverGet: return "media_cover_get";
+        case Op::MediaControl: return "media_control";
+        case Op::NarratorSay: return "narrator_say";
+        case Op::NotificationShow: return "notification_show";
+        case Op::MusicControl: return "music_control";
+        case Op::MusicStateGet: return "music_state_get";
         }
         return {};
     }
@@ -9185,6 +11926,31 @@ namespace perlin::abi {
         case Event::ModChannel: return false;
         case Event::ContentAnnounced: return false;
         case Event::ScreenReplaceFrame: return true;
+        case Event::GamepadInput: return true;
+        case Event::TouchInput: return true;
+        case Event::ContainerContent: return false;
+        case Event::ChatLineAdded: return false;
+        case Event::ChatClicked: return false;
+        case Event::ChatInputChanged: return false;
+        case Event::CommandSuggest: return false;
+        case Event::FrameCaptured: return false;
+        case Event::ScreenTransitioned: return false;
+        case Event::ActorHurt: return true;
+        case Event::ActorEffectStart: return true;
+        case Event::SoundStarting: return true;
+        case Event::LocalAttack: return false;
+        case Event::PotionChanged: return false;
+        case Event::TotemUsed: return false;
+        case Event::LocalBlockBroken: return false;
+        case Event::LocalBlockPlaced: return false;
+        case Event::EquipmentChanged: return false;
+        case Event::PlayerListed: return false;
+        case Event::BossbarChanged: return false;
+        case Event::ScoreboardChanged: return false;
+        case Event::ServerCorrection: return false;
+        case Event::KnockbackReceived: return false;
+        case Event::OptionChanged: return false;
+        case Event::MediaChanged: return false;
         case Event::BeforeHandTick: return false;
         case Event::AfterHandTick: return false;
         case Event::AsyncTask: return false;
@@ -9192,11 +11958,18 @@ namespace perlin::abi {
         case Event::ContentActors: return false;
         case Event::PluginBusMessage: return false;
         case Event::ProjectileHit: return false;
+        case Event::PacketIntercept: return true;
+        case Event::PacketRuleHit: return false;
+        case Event::LocalFormAnswer: return false;
+        case Event::FormShown: return true;
+        case Event::ActionPressed: return true;
+        case Event::WheelInput: return true;
+        case Event::ScreenKey: return true;
         }
         return false;
     }
 
-    inline constexpr std::array<Op, 527> kAllOps = {
+    inline constexpr std::array<Op, 682> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -9724,8 +12497,163 @@ namespace perlin::abi {
         Op::ClientWaypointSet,
         Op::ClientWaypointRemove,
         Op::ClientWaypointClear,
+        Op::PacketInterceptSet,
+        Op::PacketInterceptReplace,
+        Op::PacketInterceptAppend,
+        Op::PacketRuleSet,
+        Op::PacketRuleRemove,
+        Op::PacketRuleList,
+        Op::PacketHeldList,
+        Op::PacketHeldRead,
+        Op::PacketHeldReplace,
+        Op::PacketHeldRelease,
+        Op::PacketHeldFlush,
+        Op::PacketDecode,
+        Op::PacketEncode,
+        Op::PacketFieldsSet,
+        Op::PacketTypes,
+        Op::PacketSendMany,
+        Op::LocalFormShow,
+        Op::LocalFormClose,
+        Op::FormButtonsGet,
+        Op::FormTextSet,
+        Op::GamepadList,
+        Op::GamepadRumble,
+        Op::GamepadLight,
+        Op::MotionSensorGet,
+        Op::TouchPointsGet,
+        Op::KeyboardShow,
+        Op::KeyboardStateGet,
+        Op::ActionConsume,
+        Op::ActionPress,
+        Op::MoveInputSet,
+        Op::MoveInputGet,
+        Op::ScreenMovementSet,
+        Op::CursorSet,
+        Op::PointerMove,
+        Op::PointerSlotGet,
+        Op::SlotRectsGet,
+        Op::ItemDetailsGet,
+        Op::ItemNbtGet,
+        Op::ActorItemDetails,
+        Op::ItemTraitsGet,
+        Op::BlockEntityDetailsGet,
+        Op::LastContainerGet,
+        Op::SlotMoveMany,
+        Op::SlotLockSet,
+        Op::RecipeBookSet,
+        Op::RecipeBookGet,
+        Op::TooltipStyleSet,
+        Op::TooltipReplace,
+        Op::TooltipItems,
+        Op::TooltipImageAdd,
+        Op::TooltipRectGet,
+        Op::ChatShow,
+        Op::ChatLinesGet,
+        Op::ChatLineEdit,
+        Op::ChatLineRemove,
+        Op::ChatLineStylesSet,
+        Op::ChatInputGet,
+        Op::ChatInputSet,
+        Op::ChatViewGet,
+        Op::ChatScrollSet,
+        Op::ChatSuggestionsSet,
+        Op::CommandArguments,
+        Op::CommandSuggestReply,
+        Op::HudControlsSet,
+        Op::HudControlsGet,
+        Op::HotbarViewSet,
+        Op::HudBarSet,
+        Op::HudTextSet,
+        Op::ScoreboardStyleSet,
+        Op::ActionBarSet,
+        Op::BossbarAdd,
+        Op::BossbarDrop,
+        Op::LayerBlendSet,
+        Op::LayerClipSet,
+        Op::LayerTransformSet,
+        Op::LayerBlurSet,
+        Op::GameTextDraw,
+        Op::GameTextMeasure,
+        Op::FontLoad,
+        Op::FontGlyphsGet,
+        Op::PackTextureUse,
+        Op::ItemIconsDraw,
+        Op::DollSet,
+        Op::DollClear,
+        Op::NativeDollSet,
+        Op::FrameCapture,
+        Op::ScreenTransitionSet,
+        Op::ScreenViewSet,
+        Op::ScreenWidgetsGet,
+        Op::ScreenWidgetPress,
+        Op::ScreenClose,
+        Op::ScreenRouteOpen,
+        Op::ScreenRoutes,
+        Op::WindowDrag,
+        Op::WindowDragGet,
+        Op::JsonUiPatch,
+        Op::JsonUiBindingSet,
+        Op::SkyStyleSet,
+        Op::LiquidStyleSet,
+        Op::FoliageStyleSet,
+        Op::AmbientDustSet,
+        Op::FogStateGet,
+        Op::FogDensitySet,
+        Op::ColorGradeSet,
+        Op::BlockTintSet,
+        Op::LightmapSet,
+        Op::RenderSwitchesSet,
+        Op::RenderLimitsSet,
+        Op::ParticleFilterSet,
+        Op::ActorFilterSet,
+        Op::HandAxesSet,
+        Op::HandUsePoseSet,
+        Op::GlintStyleSet,
+        Op::ActorMaterialSet,
+        Op::ActorMaterialClear,
+        Op::NameTagSet,
+        Op::WorldTextSet,
+        Op::WorldItemSet,
+        Op::WorldPieceClear,
+        Op::GhostBlocksSet,
+        Op::BlockHighlightSet,
+        Op::ItemPhysicsTune,
+        Op::ActorCapeSet,
+        Op::ActorArmorSet,
+        Op::ActorDetailsGet,
+        Op::ActorHistoryGet,
+        Op::ActorHurtShow,
+        Op::ActorCritShow,
+        Op::HurtFlashTune,
+        Op::SoundStartingEdit,
+        Op::MovementRulesGet,
+        Op::MovementRulesSet,
+        Op::MovementPredict,
+        Op::TrajectoryPredict,
+        Op::InteractionStateGet,
+        Op::ItemCooldownGet,
+        Op::PackDetailsGet,
+        Op::PackIconGet,
+        Op::PackFileRead,
+        Op::PackScreenOpen,
+        Op::OptionInfoGet,
+        Op::OptionOverride,
+        Op::ServerListGet,
+        Op::ServerListSet,
+        Op::SkinDetailsGet,
+        Op::SkinImageGet,
+        Op::TabListStyleSet,
+        Op::SystemInfoGet,
+        Op::MediaStateGet,
+        Op::MediaCoverGet,
+        Op::MediaControl,
+        Op::NarratorSay,
+        Op::NotificationShow,
+        Op::MusicControl,
+        Op::MusicStateGet,
     };
-    inline constexpr std::array<Event, 87> kAllEvents = {
+    inline constexpr std::array<Event, 119> kAllEvents = {
         Event::Load,
         Event::Unload,
         Event::Tick,
@@ -9806,6 +12734,31 @@ namespace perlin::abi {
         Event::ModChannel,
         Event::ContentAnnounced,
         Event::ScreenReplaceFrame,
+        Event::GamepadInput,
+        Event::TouchInput,
+        Event::ContainerContent,
+        Event::ChatLineAdded,
+        Event::ChatClicked,
+        Event::ChatInputChanged,
+        Event::CommandSuggest,
+        Event::FrameCaptured,
+        Event::ScreenTransitioned,
+        Event::ActorHurt,
+        Event::ActorEffectStart,
+        Event::SoundStarting,
+        Event::LocalAttack,
+        Event::PotionChanged,
+        Event::TotemUsed,
+        Event::LocalBlockBroken,
+        Event::LocalBlockPlaced,
+        Event::EquipmentChanged,
+        Event::PlayerListed,
+        Event::BossbarChanged,
+        Event::ScoreboardChanged,
+        Event::ServerCorrection,
+        Event::KnockbackReceived,
+        Event::OptionChanged,
+        Event::MediaChanged,
         Event::BeforeHandTick,
         Event::AfterHandTick,
         Event::AsyncTask,
@@ -9813,5 +12766,12 @@ namespace perlin::abi {
         Event::ContentActors,
         Event::PluginBusMessage,
         Event::ProjectileHit,
+        Event::PacketIntercept,
+        Event::PacketRuleHit,
+        Event::LocalFormAnswer,
+        Event::FormShown,
+        Event::ActionPressed,
+        Event::WheelInput,
+        Event::ScreenKey,
     };
 }

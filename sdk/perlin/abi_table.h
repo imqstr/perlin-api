@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 25
+#define PERLIN_ABI_VERSION 26
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -530,7 +530,162 @@
     X(AudioEmitterRemove, 0x9A0D, AudioEmitterRemoveRequest, Nothing, Control, Client) \
     X(ClientWaypointSet, 0x9A0E, ClientWaypointSetRequest, Nothing, Control, Client) \
     X(ClientWaypointRemove, 0x9A0F, ClientWaypointRemoveRequest, Nothing, Control, Client) \
-    X(ClientWaypointClear, 0x9A10, Nothing, Nothing, Control, Client)
+    X(ClientWaypointClear, 0x9A10, Nothing, Nothing, Control, Client) \
+    X(PacketInterceptSet, 0x9B00, PacketInterceptSetRequest, Nothing, Packets | Control, Client) \
+    X(PacketInterceptReplace, 0x9B01, PacketInterceptReplaceRequest, Nothing, Packets | Control, Client) \
+    X(PacketInterceptAppend, 0x9B02, PacketInterceptAppendRequest, Nothing, Packets | Control, Client) \
+    X(PacketRuleSet, 0x9B03, PacketRuleSetRequest, Nothing, Packets | Control, Client) \
+    X(PacketRuleRemove, 0x9B04, PacketRuleRemoveRequest, Nothing, Packets | Control, Client) \
+    X(PacketRuleList, 0x9B05, Nothing, PacketRuleListResponse, Packets, Client) \
+    X(PacketHeldList, 0x9B06, PacketHeldListRequest, PacketHeldListResponse, Packets | Control, Client) \
+    X(PacketHeldRead, 0x9B07, PacketHeldReadRequest, PacketHeldReadResponse, Packets | Control, Client) \
+    X(PacketHeldReplace, 0x9B08, PacketHeldReplaceRequest, Nothing, Packets | Control, Client) \
+    X(PacketHeldRelease, 0x9B09, PacketHeldReleaseRequest, Nothing, Packets | Control, Client) \
+    X(PacketHeldFlush, 0x9B0A, PacketHeldFlushRequest, PacketHeldFlushResponse, Packets | Control, Client) \
+    X(PacketDecode, 0x9B0B, PacketDecodeRequest, PacketDecodeResponse, Packets, Client) \
+    X(PacketEncode, 0x9B0C, PacketEncodeRequest, PacketEncodeResponse, Packets, Client) \
+    X(PacketFieldsSet, 0x9B0D, PacketFieldsSetRequest, PacketFieldsSetResponse, Packets, Client) \
+    X(PacketTypes, 0x9B0E, Nothing, PacketTypesResponse, None, Client) \
+    X(PacketSendMany, 0x9B0F, PacketSendManyRequest, Nothing, Packets, Client) \
+    X(LocalFormShow, 0x9B20, LocalFormShowRequest, Nothing, None, Client) \
+    X(LocalFormClose, 0x9B21, LocalFormCloseRequest, Nothing, None, Client) \
+    X(FormButtonsGet, 0x9B22, FormButtonsGetRequest, FormButtonsGetResponse, Control, Client) \
+    X(FormTextSet, 0x9B23, FormTextSetRequest, Nothing, Control, Client) \
+    X(GamepadList, 0x9B30, Nothing, GamepadListResponse, None, Client) \
+    X(GamepadRumble, 0x9B31, GamepadRumbleRequest, Nothing, None, Client) \
+    X(GamepadLight, 0x9B32, GamepadLightRequest, Nothing, None, Client) \
+    X(MotionSensorGet, 0x9B33, Nothing, MotionSensorGetResponse, None, Client) \
+    X(TouchPointsGet, 0x9B34, Nothing, TouchPointsGetResponse, None, Client) \
+    X(KeyboardShow, 0x9B35, KeyboardShowRequest, Nothing, None, Client) \
+    X(KeyboardStateGet, 0x9B36, Nothing, KeyboardStateGetResponse, None, Client) \
+    X(ActionConsume, 0x9B37, ActionConsumeRequest, Nothing, Control, Client) \
+    X(ActionPress, 0x9B38, ActionPressRequest, Nothing, Control, Client) \
+    X(MoveInputSet, 0x9B39, MoveInputSetRequest, Nothing, Control, Client) \
+    X(MoveInputGet, 0x9B3A, Nothing, MoveInputGetResponse, None, Client) \
+    X(ScreenMovementSet, 0x9B3B, ScreenMovementSetRequest, Nothing, Control, Client) \
+    X(CursorSet, 0x9B3C, CursorSetRequest, Nothing, Control, Client) \
+    X(PointerMove, 0x9B3D, PointerMoveRequest, Nothing, Control, Client) \
+    X(PointerSlotGet, 0x9B40, Nothing, PointerSlot, None, Client) \
+    X(SlotRectsGet, 0x9B41, Nothing, SlotRectsGetResponse, None, Client) \
+    X(ItemDetailsGet, 0x9B42, ItemDetailsGetRequest, ItemDetails, None, Client) \
+    X(ItemNbtGet, 0x9B43, ItemNbtGetRequest, ItemNbtGetResponse, None, Client) \
+    X(ActorItemDetails, 0x9B44, ActorItemDetailsRequest, ItemDetails, None, Client) \
+    X(ItemTraitsGet, 0x9B45, ItemTraitsGetRequest, ItemTraits, None, Client) \
+    X(BlockEntityDetailsGet, 0x9B46, BlockEntityDetailsGetRequest, BlockEntityDetails, None, Client) \
+    X(LastContainerGet, 0x9B47, LastContainerGetRequest, EventContainerContent, None, Client) \
+    X(SlotMoveMany, 0x9B48, SlotMoveManyRequest, SlotMoveManyResponse, Control, Client) \
+    X(SlotLockSet, 0x9B49, SlotLockSetRequest, Nothing, Control, Client) \
+    X(RecipeBookSet, 0x9B4A, RecipeBookSetRequest, Nothing, Control, Client) \
+    X(RecipeBookGet, 0x9B4B, Nothing, RecipeBookGetResponse, None, Client) \
+    X(TooltipStyleSet, 0x9B50, TooltipStyleSetRequest, Nothing, None, Client) \
+    X(TooltipReplace, 0x9B51, TooltipReplaceRequest, Nothing, None, Client) \
+    X(TooltipItems, 0x9B52, TooltipItemsRequest, Nothing, None, Client) \
+    X(TooltipImageAdd, 0x9B53, TooltipImageAddRequest, Nothing, None, Client) \
+    X(TooltipRectGet, 0x9B54, Nothing, TooltipRectGetResponse, None, Client) \
+    X(ChatShow, 0x9B60, ChatShowRequest, ChatShowResponse, None, Client) \
+    X(ChatLinesGet, 0x9B61, ChatLinesGetRequest, ChatLinesGetResponse, None, Client) \
+    X(ChatLineEdit, 0x9B62, ChatLineEditRequest, Nothing, Control, Client) \
+    X(ChatLineRemove, 0x9B63, ChatLineRemoveRequest, Nothing, Control, Client) \
+    X(ChatLineStylesSet, 0x9B64, ChatLineStylesSetRequest, Nothing, None, Client) \
+    X(ChatInputGet, 0x9B65, Nothing, ChatInputGetResponse, Control, Client) \
+    X(ChatInputSet, 0x9B66, ChatInputSetRequest, Nothing, Control, Client) \
+    X(ChatViewGet, 0x9B67, Nothing, ChatView, None, Client) \
+    X(ChatScrollSet, 0x9B68, ChatScrollSetRequest, Nothing, None, Client) \
+    X(ChatSuggestionsSet, 0x9B69, ChatSuggestionsSetRequest, Nothing, None, Client) \
+    X(CommandArguments, 0x9B70, CommandArgumentsRequest, Nothing, None, Client) \
+    X(CommandSuggestReply, 0x9B71, CommandSuggestReplyRequest, Nothing, None, Client) \
+    X(HudControlsSet, 0x9B80, HudControlsSetRequest, Nothing, None, Client) \
+    X(HudControlsGet, 0x9B81, Nothing, HudControlsGetResponse, None, Client) \
+    X(HotbarViewSet, 0x9B82, HotbarViewSetRequest, Nothing, None, Client) \
+    X(HudBarSet, 0x9B83, HudBarSetRequest, Nothing, None, Client) \
+    X(HudTextSet, 0x9B84, HudTextSetRequest, Nothing, None, Client) \
+    X(ScoreboardStyleSet, 0x9B85, ScoreboardStyleSetRequest, Nothing, None, Client) \
+    X(ActionBarSet, 0x9B86, ActionBarSetRequest, Nothing, None, Client) \
+    X(BossbarAdd, 0x9B87, BossbarAddRequest, Nothing, None, Client) \
+    X(BossbarDrop, 0x9B88, BossbarDropRequest, Nothing, None, Client) \
+    X(LayerBlendSet, 0x9B90, LayerBlendSetRequest, Nothing, None, Client) \
+    X(LayerClipSet, 0x9B91, LayerClipSetRequest, Nothing, None, Client) \
+    X(LayerTransformSet, 0x9B92, LayerTransformSetRequest, Nothing, None, Client) \
+    X(LayerBlurSet, 0x9B93, LayerBlurSetRequest, Nothing, None, Client) \
+    X(GameTextDraw, 0x9B94, GameTextDrawRequest, Nothing, None, Client) \
+    X(GameTextMeasure, 0x9B95, GameTextMeasureRequest, GameTextMeasureResponse, None, Client) \
+    X(FontLoad, 0x9B96, FontLoadRequest, Nothing, None, Client) \
+    X(FontGlyphsGet, 0x9B97, FontGlyphsGetRequest, FontGlyphsGetResponse, None, Client) \
+    X(PackTextureUse, 0x9B98, PackTextureUseRequest, PackTextureUseResponse, None, Client) \
+    X(ItemIconsDraw, 0x9B99, ItemIconsDrawRequest, Nothing, None, Client) \
+    X(DollSet, 0x9B9A, DollSetRequest, Nothing, None, Client) \
+    X(DollClear, 0x9B9B, DollClearRequest, Nothing, None, Client) \
+    X(NativeDollSet, 0x9B9C, NativeDollSetRequest, Nothing, None, Client) \
+    X(FrameCapture, 0x9B9D, FrameCaptureRequest, Nothing, Gpu, Client) \
+    X(ScreenTransitionSet, 0x9BA0, ScreenTransitionSetRequest, Nothing, Control, Client) \
+    X(ScreenViewSet, 0x9BA1, ScreenViewSetRequest, Nothing, Control, Client) \
+    X(ScreenWidgetsGet, 0x9BA2, Nothing, ScreenWidgetsGetResponse, Control, Client) \
+    X(ScreenWidgetPress, 0x9BA3, ScreenWidgetPressRequest, Nothing, Control, Client) \
+    X(ScreenClose, 0x9BA4, Nothing, Nothing, Control, Client) \
+    X(ScreenRouteOpen, 0x9BA5, ScreenRouteOpenRequest, ScreenRouteOpenResponse, Control, Client) \
+    X(ScreenRoutes, 0x9BA6, Nothing, ScreenRoutesResponse, None, Client) \
+    X(WindowDrag, 0x9BA7, WindowDragRequest, Nothing, None, Client) \
+    X(WindowDragGet, 0x9BA8, WindowDragGetRequest, WindowDragGetResponse, None, Client) \
+    X(JsonUiPatch, 0x9BA9, JsonUiPatchRequest, Nothing, Control, Client) \
+    X(JsonUiBindingSet, 0x9BAA, JsonUiBindingSetRequest, Nothing, Control, Client) \
+    X(SkyStyleSet, 0x9BB0, SkyStyleSetRequest, Nothing, None, Client) \
+    X(LiquidStyleSet, 0x9BB1, LiquidStyleSetRequest, Nothing, None, Client) \
+    X(FoliageStyleSet, 0x9BB2, FoliageStyleSetRequest, Nothing, None, Client) \
+    X(AmbientDustSet, 0x9BB3, AmbientDustSetRequest, Nothing, None, Client) \
+    X(FogStateGet, 0x9BB4, Nothing, FogState, None, Client) \
+    X(FogDensitySet, 0x9BB5, FogDensitySetRequest, Nothing, None, Client) \
+    X(ColorGradeSet, 0x9BB6, ColorGradeSetRequest, Nothing, None, Client) \
+    X(BlockTintSet, 0x9BB7, BlockTintSetRequest, Nothing, None, Client) \
+    X(LightmapSet, 0x9BB8, LightmapSetRequest, Nothing, None, Client) \
+    X(RenderSwitchesSet, 0x9BC0, RenderSwitchesSetRequest, Nothing, None, Client) \
+    X(RenderLimitsSet, 0x9BC1, RenderLimitsSetRequest, Nothing, None, Client) \
+    X(ParticleFilterSet, 0x9BC2, ParticleFilterSetRequest, Nothing, None, Client) \
+    X(ActorFilterSet, 0x9BC3, ActorFilterSetRequest, Nothing, None, Client) \
+    X(HandAxesSet, 0x9BC4, HandAxesSetRequest, Nothing, None, Client) \
+    X(HandUsePoseSet, 0x9BC5, HandUsePoseSetRequest, Nothing, None, Client) \
+    X(GlintStyleSet, 0x9BC6, GlintStyleSetRequest, Nothing, None, Client) \
+    X(ActorMaterialSet, 0x9BC7, ActorMaterialSetRequest, Nothing, None, Client) \
+    X(ActorMaterialClear, 0x9BC8, ActorMaterialClearRequest, Nothing, None, Client) \
+    X(NameTagSet, 0x9BC9, NameTagSetRequest, Nothing, None, Client) \
+    X(WorldTextSet, 0x9BCA, WorldTextSetRequest, Nothing, None, Client) \
+    X(WorldItemSet, 0x9BCB, WorldItemSetRequest, Nothing, None, Client) \
+    X(WorldPieceClear, 0x9BCC, WorldPieceClearRequest, Nothing, None, Client) \
+    X(GhostBlocksSet, 0x9BCD, GhostBlocksSetRequest, Nothing, None, Client) \
+    X(BlockHighlightSet, 0x9BCE, BlockHighlightSetRequest, Nothing, None, Client) \
+    X(ItemPhysicsTune, 0x9BCF, ItemPhysicsTuneRequest, Nothing, None, Client) \
+    X(ActorCapeSet, 0x9BD0, ActorCapeSetRequest, Nothing, None, Client) \
+    X(ActorArmorSet, 0x9BD1, ActorArmorSetRequest, Nothing, None, Client) \
+    X(ActorDetailsGet, 0x9BE0, ActorDetailsGetRequest, ActorDetails, None, Client) \
+    X(ActorHistoryGet, 0x9BE1, ActorHistoryGetRequest, ActorHistoryGetResponse, None, Client) \
+    X(ActorHurtShow, 0x9BE2, ActorHurtShowRequest, Nothing, None, Client) \
+    X(ActorCritShow, 0x9BE3, ActorCritShowRequest, Nothing, None, Client) \
+    X(HurtFlashTune, 0x9BE4, HurtFlashTuneRequest, Nothing, None, Client) \
+    X(SoundStartingEdit, 0x9BE5, SoundStartingEditRequest, Nothing, None, Client) \
+    X(MovementRulesGet, 0x9BF0, Nothing, MovementRules, None, Client) \
+    X(MovementRulesSet, 0x9BF1, MovementRulesSetRequest, Nothing, Control, Client) \
+    X(MovementPredict, 0x9BF2, MovementPredictRequest, MovementPredictResponse, None, Client) \
+    X(TrajectoryPredict, 0x9BF3, TrajectoryPredictRequest, TrajectoryPredictResponse, None, Client) \
+    X(InteractionStateGet, 0x9BF4, Nothing, InteractionStateGetResponse, None, Client) \
+    X(ItemCooldownGet, 0x9BF5, ItemCooldownGetRequest, ItemCooldownGetResponse, None, Client) \
+    X(PackDetailsGet, 0x9C00, PackDetailsGetRequest, PackDetailsGetResponse, None, Client) \
+    X(PackIconGet, 0x9C01, PackIconGetRequest, PixelImage, None, Client) \
+    X(PackFileRead, 0x9C02, PackFileReadRequest, PackFileReadResponse, Files, Client) \
+    X(PackScreenOpen, 0x9C03, PackScreenOpenRequest, Nothing, None, Client) \
+    X(OptionInfoGet, 0x9C04, Nothing, OptionInfoGetResponse, None, Client) \
+    X(OptionOverride, 0x9C05, OptionOverrideRequest, Nothing, Control, Client) \
+    X(ServerListGet, 0x9C06, Nothing, ServerListGetResponse, Control, Client) \
+    X(ServerListSet, 0x9C07, ServerListSetRequest, ServerListSetResponse, Control, Client) \
+    X(SkinDetailsGet, 0x9C08, SkinDetailsGetRequest, SkinDetails, None, Client) \
+    X(SkinImageGet, 0x9C09, SkinImageGetRequest, PixelImage, None, Client) \
+    X(TabListStyleSet, 0x9C0A, TabListStyleSetRequest, Nothing, None, Client) \
+    X(SystemInfoGet, 0x9C10, Nothing, SystemInfo, None, Client) \
+    X(MediaStateGet, 0x9C11, Nothing, MediaState, Control, Client) \
+    X(MediaCoverGet, 0x9C12, MediaCoverGetRequest, PixelImage, Control, Client) \
+    X(MediaControl, 0x9C13, MediaControlRequest, Nothing, Control, Client) \
+    X(NarratorSay, 0x9C14, NarratorSayRequest, Nothing, None, Client) \
+    X(NotificationShow, 0x9C15, NotificationShowRequest, Nothing, Control, Client) \
+    X(MusicControl, 0x9C16, MusicControlRequest, Nothing, Control, Client) \
+    X(MusicStateGet, 0x9C17, Nothing, MusicStateGetResponse, None, Client)
 
 #define PERLIN_ABI_EVENTS(X) \
     X(Load, 1, EventNothing, Both, Internal) \
@@ -613,12 +768,44 @@
     X(ModChannel, 78, EventModChannel, Both, Method) \
     X(ContentAnnounced, 79, EventContentAnnounced, Client, Method) \
     X(ScreenReplaceFrame, 80, EventScreenReplace, Client, Method) \
+    X(GamepadInput, 81, EventGamepadInput, Client, Method) \
+    X(TouchInput, 82, EventTouchInput, Client, Method) \
+    X(ContainerContent, 83, EventContainerContent, Client, Method) \
+    X(ChatLineAdded, 84, EventChatLine, Client, Method) \
+    X(ChatClicked, 85, EventChatClicked, Client, Method) \
+    X(ChatInputChanged, 86, EventChatInput, Client, Method) \
+    X(CommandSuggest, 87, EventCommandSuggest, Client, Method) \
+    X(FrameCaptured, 88, EventFrameCaptured, Client, Method) \
+    X(ScreenTransitioned, 89, EventScreenTransition, Client, Method) \
+    X(ActorHurt, 90, EventActorHurt, Client, Method) \
+    X(ActorEffectStart, 91, EventActorEffect, Client, Method) \
+    X(SoundStarting, 92, EventSoundStarting, Client, Method) \
+    X(LocalAttack, 93, EventLocalAttack, Client, Method) \
+    X(PotionChanged, 94, EventPotion, Client, Method) \
+    X(TotemUsed, 95, EventTotem, Client, Method) \
+    X(LocalBlockBroken, 96, EventLocalBlock, Client, Method) \
+    X(LocalBlockPlaced, 97, EventLocalBlock, Client, Method) \
+    X(EquipmentChanged, 98, EventEquipment, Client, Method) \
+    X(PlayerListed, 99, EventPlayerListed, Client, Method) \
+    X(BossbarChanged, 100, EventBossbar, Client, Method) \
+    X(ScoreboardChanged, 101, EventScoreboard, Client, Method) \
+    X(ServerCorrection, 102, EventCorrection, Client, Method) \
+    X(KnockbackReceived, 103, EventKnockback, Client, Method) \
+    X(OptionChanged, 104, EventOptionChanged, Client, Method) \
+    X(MediaChanged, 105, MediaState, Client, Method) \
     X(BeforeHandTick, 110, EventTick, Client, Method) \
     X(AfterHandTick, 111, EventTick, Client, Method) \
     X(AsyncTask, 116, AsyncWork, Client, Method) \
     X(ItemUse, 117, EventItemUse, Server, Method) \
     X(ContentActors, 118, EventContentActors, Server, Method) \
     X(PluginBusMessage, 119, EventPluginBusMessage, Both, Method) \
-    X(ProjectileHit, 120, EventProjectileHit, Server, Method)
+    X(ProjectileHit, 120, EventProjectileHit, Server, Method) \
+    X(PacketIntercept, 121, EventPacketIntercept, Client, Method) \
+    X(PacketRuleHit, 122, EventPacketRuleHit, Client, Method) \
+    X(LocalFormAnswer, 123, EventLocalForm, Client, Method) \
+    X(FormShown, 124, EventFormShown, Client, Method) \
+    X(ActionPressed, 125, EventActionPressed, Client, Method) \
+    X(WheelInput, 126, EventWheelInput, Client, Method) \
+    X(ScreenKey, 127, EventScreenKey, Client, Method)
 
 #endif
