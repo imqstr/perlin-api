@@ -2535,6 +2535,47 @@
    ]
   },
   {
+   "name": "PrecipitationKind",
+   "base": "i32",
+   "flags": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      25
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Client-side precipitation override mode"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Default",
+     "value": 0,
+     "tags": []
+    },
+    {
+     "name": "Clear",
+     "value": 1,
+     "tags": []
+    },
+    {
+     "name": "Rain",
+     "value": 2,
+     "tags": []
+    },
+    {
+     "name": "Snow",
+     "value": 3,
+     "tags": []
+    }
+   ]
+  },
+  {
    "name": "GpuFormat",
    "base": "u8",
    "flags": false,
@@ -15335,6 +15376,87 @@
        "name": "doc",
        "args": [
         "Ticks before the override expires (1..200); 0 clears/releases immediately. Also released on plugin unload"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientPrecipitationData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      25
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "kind",
+     "type": "PrecipitationKind",
+     "default": {
+      "kind": "ident",
+      "value": "Default",
+      "text": "Default"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Which precipitation to render regardless of biome"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "intensity",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Precipitation intensity multiplier, 0.0..1.0"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 2,
+      "text": "2"
+     },
+     "tags": [
+      {
+       "name": "unit",
+       "args": [
+        "ticks"
+       ]
+      },
+      {
+       "name": "doc",
+       "args": [
+        "Ticks before the override expires; refresh each frame to hold it"
        ]
       }
      ]
@@ -49524,6 +49646,42 @@
      "name": "doc",
      "args": [
       "Override item and armor enchantment glint tint, opacity, scroll speed, UV scale, and optional custom texture. Released when ticks is 0, expired, or on plugin unload."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientPrecipitation",
+   "id": 4284,
+   "request": "ClientPrecipitationData",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      25
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Override client-side precipitation type and intensity regardless of biome. Existing ClientWeather remains unchanged."
      ]
     }
    ]

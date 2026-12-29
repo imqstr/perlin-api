@@ -232,6 +232,20 @@ struct GlintOverrideData @since(24) {
     ticks: i32 = 0 @doc("Ticks before the override expires (1..200); 0 clears/releases immediately. Also released on plugin unload");
 }
 op GlintOverride = 0x10BB @since(24) @hosts(client) @permission(Control) @category(render) GlintOverrideData @doc("Override item and armor enchantment glint tint, opacity, scroll speed, UV scale, and optional custom texture. Released when ticks is 0, expired, or on plugin unload.");
+
+enum PrecipitationKind: i32 @since(25) @doc("Client-side precipitation override mode") {
+    Default = 0;
+    Clear = 1;
+    Rain = 2;
+    Snow = 3;
+}
+struct ClientPrecipitationData @since(25) {
+    enabled: bool = false;
+    kind: PrecipitationKind = Default @doc("Which precipitation to render regardless of biome");
+    intensity: f32 = 1.0 @doc("Precipitation intensity multiplier, 0.0..1.0");
+    ticks: i32 = 2 @unit(ticks) @doc("Ticks before the override expires; refresh each frame to hold it");
+}
+op ClientPrecipitation = 0x10BC @since(25) @hosts(client) @category(render) ClientPrecipitationData @doc("Override client-side precipitation type and intensity regardless of biome. Existing ClientWeather remains unchanged.");
 op ApiInfo = 0x0004 @hosts(client, server) @category(core) -> (major: u32, revision: u32, oldest: u32, plugin: u32 @doc("the revision this plugin was built for"));
 
 op Capabilities = 0x0005 @hosts(client, server) @category(core) -> CapabilityList;

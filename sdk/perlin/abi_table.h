@@ -166,6 +166,7 @@
     X(HotbarSelectionOverride, 0x10B9, HotbarSelectionData, Nothing, None, Client) \
     X(DiscordPresenceSet, 0x10BA, DiscordPresenceData, Nothing, None, Client) \
     X(GlintOverride, 0x10BB, GlintOverrideData, Nothing, Control, Client) \
+    X(ClientPrecipitation, 0x10BC, ClientPrecipitationData, Nothing, None, Client) \
     X(SocketOpen, 0x1100, SocketOpenRequest, Nothing, Sockets, Both) \
     X(SocketSend, 0x1101, SocketSendRequest, Nothing, Sockets, Both) \
     X(SocketClose, 0x1102, SocketCloseRequest, Nothing, Sockets, Both) \

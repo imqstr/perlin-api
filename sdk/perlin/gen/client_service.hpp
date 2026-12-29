@@ -168,6 +168,7 @@ namespace perlin::abi::host {
         virtual Result<void> OpHotbarSelectionOverride(Ctx&, const HotbarSelectionData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpDiscordPresenceSet(Ctx&, const DiscordPresenceData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpGlintOverride(Ctx&, const GlintOverrideData&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientPrecipitation(Ctx&, const ClientPrecipitationData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketOpen(Ctx&, const SocketOpenRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketSend(Ctx&, const SocketSendRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketClose(Ctx&, const SocketCloseRequest&) { return std::unexpected(Status::Unavailable); }
@@ -748,6 +749,7 @@ namespace perlin::abi::host {
             table.template Handle<Op::HotbarSelectionOverride>([this](Ctx& c, const HotbarSelectionData& r) { return OpHotbarSelectionOverride(c, r); });
             table.template Handle<Op::DiscordPresenceSet>([this](Ctx& c, const DiscordPresenceData& r) { return OpDiscordPresenceSet(c, r); });
             table.template Handle<Op::GlintOverride>([this](Ctx& c, const GlintOverrideData& r) { return OpGlintOverride(c, r); });
+            table.template Handle<Op::ClientPrecipitation>([this](Ctx& c, const ClientPrecipitationData& r) { return OpClientPrecipitation(c, r); });
             table.template Handle<Op::SocketOpen>([this](Ctx& c, const SocketOpenRequest& r) { return OpSocketOpen(c, r); });
             table.template Handle<Op::SocketSend>([this](Ctx& c, const SocketSendRequest& r) { return OpSocketSend(c, r); });
             table.template Handle<Op::SocketClose>([this](Ctx& c, const SocketCloseRequest& r) { return OpSocketClose(c, r); });

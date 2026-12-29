@@ -454,6 +454,13 @@ namespace perlin::abi {
         Title = uint32_t{1} << 1,
     };
 
+    enum class PrecipitationKind : int32_t {
+        Default = 0,
+        Clear = 1,
+        Rain = 2,
+        Snow = 3,
+    };
+
     enum class GpuFormat : uint8_t {
         None = 0,
         Screen = 1,
@@ -2494,6 +2501,13 @@ namespace perlin::abi {
         bool applyArmor = true;
         std::string texture;
         int32_t ticks = 0;
+    };
+
+    struct ClientPrecipitationData {
+        bool enabled = false;
+        PrecipitationKind kind = PrecipitationKind::Default;
+        float intensity = 1.0f;
+        int32_t ticks = 2;
     };
 
     struct ApiInfoResponse {

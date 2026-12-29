@@ -488,6 +488,9 @@ namespace perlin::api {
     inline ::perlin::Result<void> glint_override(const ::perlin::abi::GlintOverrideData& request) {
         return ::perlin::call<::perlin::abi::Op::GlintOverride>(request);
     }
+    inline ::perlin::Result<void> client_precipitation(const ::perlin::abi::ClientPrecipitationData& request) {
+        return ::perlin::call<::perlin::abi::Op::ClientPrecipitation>(request);
+    }
     inline ::perlin::Result<void> socket_open(const ::perlin::abi::SocketOpenRequest& request) {
         return ::perlin::call<::perlin::abi::Op::SocketOpen>(request);
     }
