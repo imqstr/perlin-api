@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v26)
+# Perlin mod API reference (schema v27)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -575,10 +575,10 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9B23 | FormTextSet | `perlin_form_text_set` | [FormTextSetRequest](#formtextsetrequest) | - | client | Control | Change what the open server form shows. An empty title, body or list keeps the current one. The answer keeps the original indices `@since(26)` `@category(ui)` |
 | 0x9B30 | GamepadList | `perlin_gamepad_list` | - | [GamepadListResponse](#gamepadlistresponse) | client | - | `@since(26)` `@category(input)` |
 | 0x9B31 | GamepadRumble | `perlin_gamepad_rumble` | [GamepadRumbleRequest](#gamepadrumblerequest) | - | client | - | `@since(26)` `@category(input)` |
-| 0x9B32 | GamepadLight | `perlin_gamepad_light` | [GamepadLightRequest](#gamepadlightrequest) | - | client | - | `@since(26)` `@category(input)` |
+| 0x9B32 | GamepadLight | `perlin_gamepad_light` | [GamepadLightRequest](#gamepadlightrequest) | - | client | - | The default colour returns when the plugin stops `@since(26)` `@category(input)` |
 | 0x9B33 | MotionSensorGet | `perlin_motion_sensor_get` | - | [MotionSensorGetResponse](#motionsensorgetresponse) | client | - | Radians per second and metres per second squared, from the gamepad in use or the device `@since(26)` `@category(input)` |
 | 0x9B34 | TouchPointsGet | `perlin_touch_points_get` | - | [TouchPointsGetResponse](#touchpointsgetresponse) | client | - | `@since(26)` `@category(input)` |
-| 0x9B35 | KeyboardShow | `perlin_keyboard_show` | [KeyboardShowRequest](#keyboardshowrequest) | - | client | - | On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle `@since(26)` `@category(input)` |
+| 0x9B35 | KeyboardShow | `perlin_keyboard_show` | [KeyboardShowRequest](#keyboardshowrequest) | - | client | - | On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle. The plugin must hold the keyboard, and text arrives as its text input `@since(26)` `@category(input)` |
 | 0x9B36 | KeyboardStateGet | `perlin_keyboard_state_get` | - | [KeyboardStateGetResponse](#keyboardstategetresponse) | client | - | `@since(26)` `@category(input)` |
 | 0x9B37 | ActionConsume | `perlin_action_consume` | [ActionConsumeRequest](#actionconsumerequest) | - | client | Control | Keep an action from the game while the lease lasts, in play and in screens; 0 ends it `@since(26)` `@category(input)` |
 | 0x9B38 | ActionPress | `perlin_action_press` | [ActionPressRequest](#actionpressrequest) | - | client | Control | Hold a native action by name for a number of ticks `@since(26)` `@category(input)` |
@@ -610,31 +610,31 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9B63 | ChatLineRemove | `perlin_chat_line_remove` | [ChatLineRemoveRequest](#chatlineremoverequest) | - | client | Control | Empty clears the chat `@since(26)` `@category(chat)` |
 | 0x9B64 | ChatLineStylesSet | `perlin_chat_line_styles_set` | [ChatLineStylesSetRequest](#chatlinestylessetrequest) | - | client | - | Move, fade and scale single lines, for entrance animations. Replaces the previous list `@since(26)` `@category(chat)` `@hot` |
 | 0x9B65 | ChatInputGet | `perlin_chat_input_get` | - | [ChatInputGetResponse](#chatinputgetresponse) | client | Control | `@since(26)` `@category(chat)` |
-| 0x9B66 | ChatInputSet | `perlin_chat_input_set` | [ChatInputSetRequest](#chatinputsetrequest) | - | client | Control | With open the chat screen opens. The text is not sent `@since(26)` `@category(chat)` |
+| 0x9B66 | ChatInputSet | `perlin_chat_input_set` | [ChatInputSetRequest](#chatinputsetrequest) | - | client | Control | With open the chat screen opens. The text is not sent. caret counts bytes `@since(26)` `@category(chat)` |
 | 0x9B67 | ChatViewGet | `perlin_chat_view_get` | - | [ChatView](#chatview) | client | - | `@since(26)` `@category(chat)` |
 | 0x9B68 | ChatScrollSet | `perlin_chat_scroll_set` | [ChatScrollSetRequest](#chatscrollsetrequest) | - | client | - | `@since(26)` `@category(chat)` |
 | 0x9B69 | ChatSuggestionsSet | `perlin_chat_suggestions_set` | [ChatSuggestionsSetRequest](#chatsuggestionssetrequest) | - | client | - | Offer completions for the text after replaceFrom while the chat is open `@since(26)` `@category(chat)` |
 | 0x9B70 | CommandArguments | `perlin_command_arguments` | [CommandArgumentsRequest](#commandargumentsrequest) | - | client | - | Arguments of a command this plugin registered, for highlighting and completion `@since(26)` `@category(chat)` |
 | 0x9B71 | CommandSuggestReply | `perlin_command_suggest_reply` | [CommandSuggestReplyRequest](#commandsuggestreplyrequest) | - | client | - | `@since(26)` `@category(chat)` |
-| 0x9B80 | HudControlsSet | `perlin_hud_controls_set` | [HudControlsSetRequest](#hudcontrolssetrequest) | - | client | - | Replaces this plugin's list. Covers coordinates, day counter, boss bars, scoreboard, titles, and controls added by packs `@since(26)` `@category(ui)` |
-| 0x9B81 | HudControlsGet | `perlin_hud_controls_get` | - | [HudControlsGetResponse](#hudcontrolsgetresponse) | client | - | `@since(26)` `@category(ui)` |
+| 0x9B80 | HudControlsSet | `perlin_hud_controls_set` | [HudControlsSetRequest](#hudcontrolssetrequest) | - | client | - | Replaces this plugin's list. Covers boss bars, scoreboard, titles, and controls added by packs. Changing both boss_bars and its JSON control covers every boss bar `@since(26)` `@category(ui)` |
+| 0x9B81 | HudControlsGet | `perlin_hud_controls_get` | - | [HudControlsGetResponse](#hudcontrolsgetresponse) | client | - | The first call starts the collection and answers Unavailable; ask again some ticks later `@since(26)` `@category(ui)` |
 | 0x9B82 | HotbarViewSet | `perlin_hotbar_view_set` | [HotbarViewSetRequest](#hotbarviewsetrequest) | - | client | - | Presentation only; the selected slot of the game stays `@since(26)` `@category(ui)` |
 | 0x9B83 | HudBarSet | `perlin_hud_bar_set` | [HudBarSetRequest](#hudbarsetrequest) | - | client | - | `@since(26)` `@category(ui)` |
 | 0x9B84 | HudTextSet | `perlin_hud_text_set` | [HudTextSetRequest](#hudtextsetrequest) | - | client | - | Replace the text of a HUD label. Empty restores it `@since(26)` `@category(ui)` |
 | 0x9B85 | ScoreboardStyleSet | `perlin_scoreboard_style_set` | [ScoreboardStyleSetRequest](#scoreboardstylesetrequest) | - | client | - | `@since(26)` `@category(ui)` |
 | 0x9B86 | ActionBarSet | `perlin_action_bar_set` | [ActionBarSetRequest](#actionbarsetrequest) | - | client | - | `@since(26)` `@category(ui)` |
-| 0x9B87 | BossbarAdd | `perlin_bossbar_add` | [BossbarAddRequest](#bossbaraddrequest) | - | client | - | Local boss bar. Create or replace `@since(26)` `@category(ui)` |
+| 0x9B87 | BossbarAdd | `perlin_bossbar_add` | [BossbarAddRequest](#bossbaraddrequest) | - | client | - | Local boss bar. Create or replace. notches is 0, 6, 10, 12 or 20 `@since(26)` `@category(ui)` |
 | 0x9B88 | BossbarDrop | `perlin_bossbar_drop` | [BossbarDropRequest](#bossbardroprequest) | - | client | - | `@since(26)` `@category(ui)` |
 | 0x9B90 | LayerBlendSet | `perlin_layer_blend_set` | [LayerBlendSetRequest](#layerblendsetrequest) | - | client | - | `@since(26)` `@category(gfx)` |
 | 0x9B91 | LayerClipSet | `perlin_layer_clip_set` | [LayerClipSetRequest](#layerclipsetrequest) | - | client | - | Rounded clip of a gfx or ui layer. Zero width removes it `@since(26)` `@category(gfx)` |
 | 0x9B92 | LayerTransformSet | `perlin_layer_transform_set` | [LayerTransformSetRequest](#layertransformsetrequest) | - | client | - | Move, scale, turn or fade a retained layer without sending it again `@since(26)` `@category(gfx)` `@hot` |
-| 0x9B93 | LayerBlurSet | `perlin_layer_blur_set` | [LayerBlurSetRequest](#layerblursetrequest) | - | client | - | Blur what lies below the layer inside these rectangles, before the layer is drawn `@since(26)` `@category(gfx)` `@hot` |
-| 0x9B94 | GameTextDraw | `perlin_game_text_draw` | [GameTextDrawRequest](#gametextdrawrequest) | - | client | - | Text with formatting codes in the font of the game, in GUI pixels `@since(26)` `@category(gfx)` `@hot` |
+| 0x9B93 | LayerBlurSet | `perlin_layer_blur_set` | [LayerBlurSetRequest](#layerblursetrequest) | - | client | - | Blur what lies below the layer inside these rectangles, before the layer is drawn. Regions are framebuffer pixels, also for a ui layer `@since(26)` `@category(gfx)` `@hot` |
+| 0x9B94 | GameTextDraw | `perlin_game_text_draw` | [GameTextDrawRequest](#gametextdrawrequest) | - | client | - | Text with formatting codes in the font of the game, in GUI pixels. An empty list clears it `@since(26)` `@category(gfx)` `@hot` |
 | 0x9B95 | GameTextMeasure | `perlin_game_text_measure` | [GameTextMeasureRequest](#gametextmeasurerequest) | [GameTextMeasureResponse](#gametextmeasureresponse) | client | - | `@since(26)` `@category(gfx)` |
 | 0x9B96 | FontLoad | `perlin_font_load` | [FontLoadRequest](#fontloadrequest) | - | client | - | Font file of the plugin for GameTextRun `@since(26)` `@category(gfx)` |
 | 0x9B97 | FontGlyphsGet | `perlin_font_glyphs_get` | [FontGlyphsGetRequest](#fontglyphsgetrequest) | [FontGlyphsGetResponse](#fontglyphsgetresponse) | client | - | `@since(26)` `@category(gfx)` |
 | 0x9B98 | PackTextureUse | `perlin_pack_texture_use` | [PackTextureUseRequest](#packtextureuserequest) | [PackTextureUseResponse](#packtextureuseresponse) | client | - | Texture of the active packs as a gfx texture. It follows pack changes `@since(26)` `@category(gfx)` |
-| 0x9B99 | ItemIconsDraw | `perlin_item_icons_draw` | [ItemIconsDrawRequest](#itemiconsdrawrequest) | - | client | - | Items as the game draws them, 3D blocks and glint included `@since(26)` `@category(gfx)` `@hot` |
+| 0x9B99 | ItemIconsDraw | `perlin_item_icons_draw` | [ItemIconsDrawRequest](#itemiconsdrawrequest) | - | client | - | Items as the game draws them, 3D blocks and glint included, in GUI pixels. An empty list clears them `@since(26)` `@category(gfx)` `@hot` |
 | 0x9B9A | DollSet | `perlin_doll_set` | [DollSetRequest](#dollsetrequest) | - | client | - | Draw an actor into a rectangle of the screen. At most 16 per plugin `@since(26)` `@category(render)` `@hot` |
 | 0x9B9B | DollClear | `perlin_doll_clear` | [DollClearRequest](#dollclearrequest) | - | client | - | `@since(26)` `@category(render)` |
 | 0x9B9C | NativeDollSet | `perlin_native_doll_set` | [NativeDollSetRequest](#nativedollsetrequest) | - | client | - | The paper doll of the HUD `@since(26)` `@category(ui)` |
@@ -655,13 +655,13 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9BB2 | FoliageStyleSet | `perlin_foliage_style_set` | [FoliageStyleSetRequest](#foliagestylesetrequest) | - | client | - | `@since(26)` `@category(render)` |
 | 0x9BB3 | AmbientDustSet | `perlin_ambient_dust_set` | [AmbientDustSetRequest](#ambientdustsetrequest) | - | client | - | `@since(26)` `@category(render)` |
 | 0x9BB4 | FogStateGet | `perlin_fog_state_get` | - | [FogState](#fogstate) | client | - | Fog of the last frame before overrides of plugins `@since(26)` `@category(render)` |
-| 0x9BB5 | FogDensitySet | `perlin_fog_density_set` | [FogDensitySetRequest](#fogdensitysetrequest) | - | client | - | Multiply the fog of the game; height adds ground fog up to that level `@since(26)` `@category(render)` |
+| 0x9BB5 | FogDensitySet | `perlin_fog_density_set` | [FogDensitySetRequest](#fogdensitysetrequest) | - | client | - | Multiply the fog of the game; height adds ground fog up to that level, 0 adds none `@since(26)` `@category(render)` |
 | 0x9BB6 | ColorGradeSet | `perlin_color_grade_set` | [ColorGradeSetRequest](#colorgradesetrequest) | - | client | - | `@since(26)` `@category(render)` |
 | 0x9BB7 | BlockTintSet | `perlin_block_tint_set` | [BlockTintSetRequest](#blocktintsetrequest) | - | client | - | Colour multiplied with blocks by name, custom blocks included. Replaces the previous list `@since(26)` `@category(render)` |
 | 0x9BB8 | LightmapSet | `perlin_lightmap_set` | [LightmapSetRequest](#lightmapsetrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BC0 | RenderSwitchesSet | `perlin_render_switches_set` | [RenderSwitchesSetRequest](#renderswitchessetrequest) | - | client | - | Something is drawn only when no plugin turned it off `@since(26)` `@category(render)` |
-| 0x9BC1 | RenderLimitsSet | `perlin_render_limits_set` | [RenderLimitsSetRequest](#renderlimitssetrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BC2 | ParticleFilterSet | `perlin_particle_filter_set` | [ParticleFilterSetRequest](#particlefiltersetrequest) | - | client | - | Particle effects by name; * is the default for the rest `@since(26)` `@category(render)` |
+| 0x9BC0 | RenderSwitchesSet | `perlin_render_switches_set` | [RenderSwitchesSetRequest](#renderswitchessetrequest) | - | client | - | Something is drawn only when no plugin turned it off. The defaults clear it `@since(26)` `@category(render)` |
+| 0x9BC1 | RenderLimitsSet | `perlin_render_limits_set` | [RenderLimitsSetRequest](#renderlimitssetrequest) | - | client | - | The defaults clear it `@since(26)` `@category(render)` |
+| 0x9BC2 | ParticleFilterSet | `perlin_particle_filter_set` | [ParticleFilterSetRequest](#particlefiltersetrequest) | - | client | - | Particle effects by name; * is the default for the rest and for bursts without a name `@since(26)` `@category(render)` |
 | 0x9BC3 | ActorFilterSet | `perlin_actor_filter_set` | [ActorFilterSetRequest](#actorfiltersetrequest) | - | client | - | Not drawn; they still exist and can be hit `@since(26)` `@category(render)` |
 | 0x9BC4 | HandAxesSet | `perlin_hand_axes_set` | [HandAxesSetRequest](#handaxessetrequest) | - | client | - | `@since(26)` `@category(render)` |
 | 0x9BC5 | HandUsePoseSet | `perlin_hand_use_pose_set` | [HandUsePoseSetRequest](#handuseposesetrequest) | - | client | - | Pose of a used item in first and third person. active holds the pose without using the item `@since(26)` `@category(render)` |
@@ -677,6 +677,15 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9BCF | ItemPhysicsTune | `perlin_item_physics_tune` | [ItemPhysicsTuneRequest](#itemphysicstunerequest) | - | client | - | Added to ItemPhysicsOverride `@since(26)` `@category(render)` |
 | 0x9BD0 | ActorCapeSet | `perlin_actor_cape_set` | [ActorCapeSetRequest](#actorcapesetrequest) | - | client | - | `@since(26)` `@category(render)` |
 | 0x9BD1 | ActorArmorSet | `perlin_actor_armor_set` | [ActorArmorSetRequest](#actorarmorsetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BD2 | CullViewGet | `perlin_cull_view_get` | - | [CullView](#cullview) | client | - | `@since(27)` `@category(render)` `@hot` |
+| 0x9BD3 | CullActorsGet | `perlin_cull_actors_get` | [CullActorsGetRequest](#cullactorsgetrequest) | [CullActorsGetResponse](#cullactorsgetresponse) | client | - | Nearest first, without the local player `@since(27)` `@category(render)` `@hot` |
+| 0x9BD4 | CullBoxesTest | `perlin_cull_boxes_test` | [CullBoxesTestRequest](#cullboxestestrequest) | [CullBoxesTestResponse](#cullboxestestresponse) | client | - | Occlusion asks whether full opaque blocks hide every tested point of the box from the camera. A box around the camera is visible `@since(27)` `@category(render)` `@hot` |
+| 0x9BD5 | CullActorsSet | `perlin_cull_actors_set` | [CullActorsSetRequest](#cullactorssetrequest) | - | client | - | Leave actors out of the picture, shadows included. They still move, are heard and can be hit. Replaces the previous list `@since(27)` `@category(render)` `@hot` |
+| 0x9BD6 | CullBlockEntitiesGet | `perlin_cull_block_entities_get` | [CullBlockEntitiesGetRequest](#cullblockentitiesgetrequest) | [CullBlockEntitiesGetResponse](#cullblockentitiesgetresponse) | client | - | Chests, signs, heads and others with a renderer of their own, nearest first `@since(27)` `@category(render)` |
+| 0x9BD7 | CullBlockEntitiesSet | `perlin_cull_block_entities_set` | [CullBlockEntitiesSetRequest](#cullblockentitiessetrequest) | - | client | - | Replaces the previous list `@since(27)` `@category(render)` |
+| 0x9BD8 | CullSectionsGet | `perlin_cull_sections_get` | [CullSectionsGetRequest](#cullsectionsgetrequest) | [CullSectionsGetResponse](#cullsectionsgetresponse) | client | - | Meshed terrain sections, nearest first `@since(27)` `@category(render)` |
+| 0x9BD9 | CullSectionsSet | `perlin_cull_sections_set` | [CullSectionsSetRequest](#cullsectionssetrequest) | - | client | - | Leave terrain sections out of the picture. Collision and actors stay. Replaces the previous list `@since(27)` `@category(render)` |
+| 0x9BDA | CullStatsGet | `perlin_cull_stats_get` | - | [CullStats](#cullstats) | client | - | `@since(27)` `@category(render)` `@hot` |
 | 0x9BE0 | ActorDetailsGet | `perlin_actor_details_get` | [ActorDetailsGetRequest](#actordetailsgetrequest) | [ActorDetails](#actordetails) | client | - | `@since(26)` `@category(entity)` |
 | 0x9BE1 | ActorHistoryGet | `perlin_actor_history_get` | [ActorHistoryGetRequest](#actorhistorygetrequest) | [ActorHistoryGetResponse](#actorhistorygetresponse) | client | - | Positions the server sent, newest first, before interpolation `@since(26)` `@category(entity)` |
 | 0x9BE2 | ActorHurtShow | `perlin_actor_hurt_show` | [ActorHurtShowRequest](#actorhurtshowrequest) | - | client | - | Play the hurt flash. Nothing is sent and health stays `@since(26)` `@category(entity)` |
@@ -699,7 +708,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9C07 | ServerListSet | `perlin_server_list_set` | [ServerListSetRequest](#serverlistsetrequest) | [ServerListSetResponse](#serverlistsetresponse) | client | Control | `@since(26)` `@category(network)` |
 | 0x9C08 | SkinDetailsGet | `perlin_skin_details_get` | [SkinDetailsGetRequest](#skindetailsgetrequest) | [SkinDetails](#skindetails) | client | - | `@since(26)` `@category(entity)` |
 | 0x9C09 | SkinImageGet | `perlin_skin_image_get` | [SkinImageGetRequest](#skinimagegetrequest) | [PixelImage](#pixelimage) | client | - | `@since(26)` `@category(entity)` |
-| 0x9C0A | TabListStyleSet | `perlin_tab_list_style_set` | [TabListStyleSetRequest](#tabliststylesetrequest) | - | client | - | Empty text and 0 columns keep what the server sent `@since(26)` `@category(ui)` |
+| 0x9C0A | TabListStyleSet | `perlin_tab_list_style_set` | [TabListStyleSetRequest](#tabliststylesetrequest) | - | client | - | Empty text and 0 columns keep what the server sent. faces false hides the faces `@since(26)` `@category(ui)` |
 | 0x9C10 | SystemInfoGet | `perlin_system_info_get` | - | [SystemInfo](#systeminfo) | client | - | `@since(26)` `@category(core)` |
 | 0x9C11 | MediaStateGet | `perlin_media_state_get` | - | [MediaState](#mediastate) | client | Control | Player of the operating system. Needs Control because it tells what the user listens to `@since(26)` `@category(audio)` |
 | 0x9C12 | MediaCoverGet | `perlin_media_cover_get` | [MediaCoverGetRequest](#mediacovergetrequest) | [PixelImage](#pixelimage) | client | Control | `@since(26)` `@category(audio)` |
@@ -7655,7 +7664,7 @@ One decoded value. Nested values use a path such as items.0.count
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | path | `string` |  |  |
-| type | `string` |  | wire type, such as varint, f32, string, bytes |
+| type | `string` |  | value type, such as i32, f32, string, bytes, list; case names the alternative of a variant and absent marks an optional value |
 | value | `string` |  | text form; bytes as hexadecimal |
 
 ### PacketTypeInfo
@@ -8095,7 +8104,7 @@ One decoded value. Nested values use a path such as items.0.count
 |---|---|---|---|
 | supported | `bool` |  |  |
 | visible | `bool` |  |  |
-| height | `f32` |  |  |
+| height | `f32` |  | 0 when the system does not tell |
 | composing | `string` |  |  |
 
 ### ActionConsumeRequest
@@ -8189,7 +8198,7 @@ One decoded value. Nested values use a path such as items.0.count
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| slot | `i32` |  |  |
+| slot | `i32` |  | index inside the container |
 | item | [Item](#item) |  |  |
 
 ### ItemDetails
@@ -8346,7 +8355,7 @@ Everything the client knows of a stack
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | open | `bool` |  |  |
-| tab | `string` |  |  |
+| tab | `string` |  | construction, equipment, items or nature |
 | search | `string` |  |  |
 | craftableOnly | `bool` |  |  |
 
@@ -8361,6 +8370,8 @@ Everything the client knows of a stack
 | craftableOnly | `bool` |  |  |
 
 ### TooltipStyle
+
+Colours are ARGB
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
@@ -8637,9 +8648,9 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| selected | `f32` |  | fractional while it moves |
+| selected | `f32` | -1 | fractional while it moves; negative keeps it |
 | scroll | `f32` |  |  |
-| itemScale | `f32` |  |  |
+| itemScale | `f32` | 1 |  |
 | bob | `f32` |  |  |
 
 ### BarStyle
@@ -8674,7 +8685,7 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| bar | `string` |  | xp, mount_jump, boss:<index> |
+| bar | `string` |  | xp, boss:<index> |
 | style | [BarStyle](#barstyle) |  |  |
 | ticks | `i32` |  |  |
 
@@ -8693,7 +8704,7 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 | hideNumbers | `bool` |  |  |
 | background | `u32` |  |  |
 | header | `u32` |  |  |
-| custom | `bool` |  |  |
+| custom | `bool` |  | use the two colours |
 | maxLines | `i32` |  |  |
 
 ### ActionBarSetRequest
@@ -8746,9 +8757,9 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 | width | `f32` |  |  |
 | height | `f32` |  |  |
 | bearingX | `f32` |  |  |
-| bearingY | `f32` |  |  |
+| bearingY | `f32` |  | from the top of the line |
 | advance | `f32` |  |  |
-| page | `u32` |  |  |
+| page | `u32` |  | gfx texture id |
 
 ### GameTextRun
 
@@ -8949,7 +8960,7 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 | scaleFrom | `f32` | 1 |  |
 | offsetX | `f32` |  |  |
 | offsetY | `f32` |  |  |
-| easing | `string` |  |  |
+| easing | `string` |  | smooth, linear, sine, cubic, quint or out; empty is smooth |
 | fadeBackground | `bool` | true |  |
 
 ### ScreenView
@@ -8977,7 +8988,7 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | id | `string` |  |  |
-| kind | `i32` |  |  |
+| kind | `i32` |  | 0 other, 1 button, 2 slider, 3 slot, 4 control of JSON UI |
 | text | `string` |  |  |
 | x | `f32` |  |  |
 | y | `f32` |  |  |
@@ -9085,7 +9096,7 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 | moonPhase | `i32` | -1 |  |
 | sunSize | `f32` | 1 |  |
 | moonSize | `f32` | 1 |  |
-| celestialAngle | `f32` |  |  |
+| celestialAngle | `f32` |  | degrees from noon |
 | cloudColor | `u32` |  |  |
 | cloudHeight | `f32` |  |  |
 | cloudOpacity | `f32` | 1 |  |
@@ -9157,7 +9168,7 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 | chromatic | `f32` |  |  |
 | pixelate | `f32` |  |  |
 | motionBlur | `f32` |  |  |
-| includeUi | `bool` |  |  |
+| includeUi | `bool` |  | needs includeHand |
 | includeHand | `bool` | true |  |
 
 ### SkyStyleSetRequest
@@ -9219,7 +9230,7 @@ Change a control of the HUD by its hud_screen name, or by a native name from Hud
 
 ### RenderSwitches
 
-false leaves it out of the picture
+false leaves it out of the picture. A game ignores switches for things it does not draw
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
@@ -9248,7 +9259,7 @@ false leaves it out of the picture
 
 ### RenderLimits
 
-negative keeps the option of the player
+negative keeps the option of the player. particles is 0 to 200 percent, fireHeight 1 is usual
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
@@ -9280,7 +9291,7 @@ negative keeps the option of the player
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| color | `u32` |  |  |
+| color | `u32` |  | 0 keeps the colour of the game |
 | uiColor | `u32` |  |  |
 | armorColor | `u32` |  |  |
 | speed | `f32` | 1 |  |
@@ -9532,7 +9543,7 @@ negative keeps the option of the player
 | z | `f64` |  |  |
 | volume | `f32` |  |  |
 | pitch | `f32` |  |  |
-| actor | `u64` |  |  |
+| actor | `u64` |  | 0 when the game does not know it |
 | category | [AudioCategory](#audiocategory) |  |  |
 | fromServer | `bool` |  |  |
 
@@ -9842,7 +9853,7 @@ RGBA, 8 bits each, top row first; empty when there is none
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| id | `string` |  | empty adds a new one |
+| id | `string` |  | empty adds a new one; changes with the address |
 | name | `string` |  |  |
 | address | `string` |  |  |
 | port | `i32` |  |  |
@@ -10056,6 +10067,158 @@ RGBA, 8 bits each, top row first; empty when there is none
 | track | `string` |  |  |
 | positionMs | `u64` |  |  |
 | durationMs | `u64` |  |  |
+
+### CullBox
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| minX | `f64` |  |  |
+| minY | `f64` |  |  |
+| minZ | `f64` |  |  |
+| maxX | `f64` |  |  |
+| maxY | `f64` |  |  |
+| maxZ | `f64` |  |  |
+
+### CullCell
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `i32` |  |  |
+| y | `i32` |  |  |
+| z | `i32` |  |  |
+
+### CullView
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| x | `f64` |  | camera |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| planes | array&lt;`f32`, 24&gt; |  | six planes a b c d relative to the camera; a point is inside when ax + by + cz + d >= 0 for all six |
+| renderDistance | `i32` |  | `@unit(chunks)` |
+
+### CullActor
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| type | `string` |  |  |
+| box | [CullBox](#cullbox) |  | bounds used for drawing, at the drawn position |
+| distance | `f32` |  | camera to the nearest point of box |
+| player | `bool` |  |  |
+| inView | `bool` |  | box touches the view frustum |
+| drawn | `bool` |  | drawn in the last frame |
+| hidden | `bool` |  | hidden by a plugin |
+
+### CullBlockEntity
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| cell | [CullCell](#cullcell) |  |  |
+| block | `string` |  |  |
+| box | [CullBox](#cullbox) |  |  |
+| drawn | `bool` |  |  |
+| hidden | `bool` |  |  |
+
+### CullSection
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| cell | [CullCell](#cullcell) |  | section coordinates, block coordinates divided by 16 |
+| drawn | `bool` |  | selected for drawing in the last frame |
+| hidden | `bool` |  |  |
+
+### CullStats
+
+Counts of the last frame
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actors | `u32` |  |  |
+| actorsDrawn | `u32` |  |  |
+| actorsHidden | `u32` |  | by plugins |
+| blockEntities | `u32` |  |  |
+| blockEntitiesDrawn | `u32` |  |  |
+| blockEntitiesHidden | `u32` |  |  |
+| sections | `u32` |  |  |
+| sectionsDrawn | `u32` |  |  |
+| sectionsHidden | `u32` |  |  |
+
+### CullActorsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| radius | `f32` |  | 0 is every loaded actor |
+| limit | `u32` |  | `@max(4096)` |
+
+### CullActorsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actors | list&lt;[CullActor](#cullactor)&gt; |  |  |
+
+### CullBoxesTestRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| boxes | list&lt;[CullBox](#cullbox)&gt; |  | `@max(4096)` |
+| frustum | `bool` |  |  |
+| occlusion | `bool` |  |  |
+| maxDistance | `f32` |  | a box farther away counts as visible to the occlusion test; 0 is no limit |
+
+### CullBoxesTestResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| visible | `bytes` |  | one byte per box, 1 when visible |
+
+### CullActorsSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hidden | list&lt;`u64`&gt; |  | `@max(4096)` |
+| nameTags | `bool` |  | keep drawing their name tags |
+| ticks | `i32` |  |  |
+
+### CullBlockEntitiesGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| radius | `f32` |  |  |
+| limit | `u32` |  | `@max(4096)` |
+
+### CullBlockEntitiesGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| blockEntities | list&lt;[CullBlockEntity](#cullblockentity)&gt; |  |  |
+
+### CullBlockEntitiesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hidden | list&lt;[CullCell](#cullcell)&gt; |  | `@max(4096)` |
+| ticks | `i32` |  |  |
+
+### CullSectionsGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| radius | `i32` |  | `@unit(chunks)` `@max(64)` |
+| limit | `u32` |  | `@max(16384)` |
+
+### CullSectionsGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| sections | list&lt;[CullSection](#cullsection)&gt; |  |  |
+
+### CullSectionsSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hidden | list&lt;[CullCell](#cullcell)&gt; |  | `@max(16384)` |
+| ticks | `i32` |  |  |
 
 ### TimerSpec
 

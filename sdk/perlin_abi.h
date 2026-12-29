@@ -174,9 +174,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 26
+#define PERLIN_SCHEMA_VERSION 27
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (26u)
+#define PERLIN_API_REVISION (27u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -1596,6 +1596,15 @@ enum PerlinOpId {
     PERLIN_OP_ITEM_PHYSICS_TUNE = 0x9BCF,
     PERLIN_OP_ACTOR_CAPE_SET = 0x9BD0,
     PERLIN_OP_ACTOR_ARMOR_SET = 0x9BD1,
+    PERLIN_OP_CULL_VIEW_GET = 0x9BD2,
+    PERLIN_OP_CULL_ACTORS_GET = 0x9BD3,
+    PERLIN_OP_CULL_BOXES_TEST = 0x9BD4,
+    PERLIN_OP_CULL_ACTORS_SET = 0x9BD5,
+    PERLIN_OP_CULL_BLOCK_ENTITIES_GET = 0x9BD6,
+    PERLIN_OP_CULL_BLOCK_ENTITIES_SET = 0x9BD7,
+    PERLIN_OP_CULL_SECTIONS_GET = 0x9BD8,
+    PERLIN_OP_CULL_SECTIONS_SET = 0x9BD9,
+    PERLIN_OP_CULL_STATS_GET = 0x9BDA,
     PERLIN_OP_ACTOR_DETAILS_GET = 0x9BE0,
     PERLIN_OP_ACTOR_HISTORY_GET = 0x9BE1,
     PERLIN_OP_ACTOR_HURT_SHOW = 0x9BE2,
@@ -2735,6 +2744,24 @@ typedef struct PerlinNarratorSayRequest PerlinNarratorSayRequest;
 typedef struct PerlinNotificationShowRequest PerlinNotificationShowRequest;
 typedef struct PerlinMusicControlRequest PerlinMusicControlRequest;
 typedef struct PerlinMusicStateGetResponse PerlinMusicStateGetResponse;
+typedef struct PerlinCullBox PerlinCullBox;
+typedef struct PerlinCullCell PerlinCullCell;
+typedef struct PerlinCullView PerlinCullView;
+typedef struct PerlinCullActor PerlinCullActor;
+typedef struct PerlinCullBlockEntity PerlinCullBlockEntity;
+typedef struct PerlinCullSection PerlinCullSection;
+typedef struct PerlinCullStats PerlinCullStats;
+typedef struct PerlinCullActorsGetRequest PerlinCullActorsGetRequest;
+typedef struct PerlinCullActorsGetResponse PerlinCullActorsGetResponse;
+typedef struct PerlinCullBoxesTestRequest PerlinCullBoxesTestRequest;
+typedef struct PerlinCullBoxesTestResponse PerlinCullBoxesTestResponse;
+typedef struct PerlinCullActorsSetRequest PerlinCullActorsSetRequest;
+typedef struct PerlinCullBlockEntitiesGetRequest PerlinCullBlockEntitiesGetRequest;
+typedef struct PerlinCullBlockEntitiesGetResponse PerlinCullBlockEntitiesGetResponse;
+typedef struct PerlinCullBlockEntitiesSetRequest PerlinCullBlockEntitiesSetRequest;
+typedef struct PerlinCullSectionsGetRequest PerlinCullSectionsGetRequest;
+typedef struct PerlinCullSectionsGetResponse PerlinCullSectionsGetResponse;
+typedef struct PerlinCullSectionsSetRequest PerlinCullSectionsSetRequest;
 typedef struct PerlinTimerSpec PerlinTimerSpec;
 typedef struct PerlinTimerInfo PerlinTimerInfo;
 typedef struct PerlinTimerListResponse PerlinTimerListResponse;
@@ -2908,6 +2935,11 @@ typedef struct PerlinList_PredictedStep { PerlinPredictedStep* data; uint32_t le
 typedef struct PerlinList_PackDetails { PerlinPackDetails* data; uint32_t len; } PerlinList_PackDetails;
 typedef struct PerlinList_OptionInfo { PerlinOptionInfo* data; uint32_t len; } PerlinList_OptionInfo;
 typedef struct PerlinList_ServerListEntry { PerlinServerListEntry* data; uint32_t len; } PerlinList_ServerListEntry;
+typedef struct PerlinList_CullActor { PerlinCullActor* data; uint32_t len; } PerlinList_CullActor;
+typedef struct PerlinList_CullBox { PerlinCullBox* data; uint32_t len; } PerlinList_CullBox;
+typedef struct PerlinList_CullBlockEntity { PerlinCullBlockEntity* data; uint32_t len; } PerlinList_CullBlockEntity;
+typedef struct PerlinList_CullCell { PerlinCullCell* data; uint32_t len; } PerlinList_CullCell;
+typedef struct PerlinList_CullSection { PerlinCullSection* data; uint32_t len; } PerlinList_CullSection;
 typedef struct PerlinList_TimerInfo { PerlinTimerInfo* data; uint32_t len; } PerlinList_TimerInfo;
 typedef struct PerlinList_DataJobInfo { PerlinDataJobInfo* data; uint32_t len; } PerlinList_DataJobInfo;
 typedef struct PerlinList_ServerMobStatus { PerlinServerMobStatus* data; uint32_t len; } PerlinList_ServerMobStatus;
@@ -8668,6 +8700,102 @@ struct PerlinMusicStateGetResponse {
     uint64_t positionMs;
     uint64_t durationMs;
 };
+struct PerlinCullBox {
+    double minX;
+    double minY;
+    double minZ;
+    double maxX;
+    double maxY;
+    double maxZ;
+};
+struct PerlinCullCell {
+    int32_t x;
+    int32_t y;
+    int32_t z;
+};
+struct PerlinCullView {
+    double x;
+    double y;
+    double z;
+    float planes[24];
+    int32_t renderDistance;
+};
+struct PerlinCullActor {
+    uint64_t id;
+    perlin_str type;
+    PerlinCullBox box;
+    float distance;
+    uint8_t player;
+    uint8_t inView;
+    uint8_t drawn;
+    uint8_t hidden;
+};
+struct PerlinCullBlockEntity {
+    PerlinCullCell cell;
+    perlin_str block;
+    PerlinCullBox box;
+    uint8_t drawn;
+    uint8_t hidden;
+};
+struct PerlinCullSection {
+    PerlinCullCell cell;
+    uint8_t drawn;
+    uint8_t hidden;
+};
+struct PerlinCullStats {
+    uint32_t actors;
+    uint32_t actorsDrawn;
+    uint32_t actorsHidden;
+    uint32_t blockEntities;
+    uint32_t blockEntitiesDrawn;
+    uint32_t blockEntitiesHidden;
+    uint32_t sections;
+    uint32_t sectionsDrawn;
+    uint32_t sectionsHidden;
+};
+struct PerlinCullActorsGetRequest {
+    float radius;
+    uint32_t limit;
+};
+struct PerlinCullActorsGetResponse {
+    PerlinList_CullActor actors;
+};
+struct PerlinCullBoxesTestRequest {
+    PerlinList_CullBox boxes;
+    uint8_t frustum;
+    uint8_t occlusion;
+    float maxDistance;
+};
+struct PerlinCullBoxesTestResponse {
+    perlin_bytes visible;
+};
+struct PerlinCullActorsSetRequest {
+    PerlinList_U64 hidden;
+    uint8_t nameTags;
+    int32_t ticks;
+};
+struct PerlinCullBlockEntitiesGetRequest {
+    float radius;
+    uint32_t limit;
+};
+struct PerlinCullBlockEntitiesGetResponse {
+    PerlinList_CullBlockEntity blockEntities;
+};
+struct PerlinCullBlockEntitiesSetRequest {
+    PerlinList_CullCell hidden;
+    int32_t ticks;
+};
+struct PerlinCullSectionsGetRequest {
+    int32_t radius;
+    uint32_t limit;
+};
+struct PerlinCullSectionsGetResponse {
+    PerlinList_CullSection sections;
+};
+struct PerlinCullSectionsSetRequest {
+    PerlinList_CullCell hidden;
+    int32_t ticks;
+};
 struct PerlinTimerSpec {
     uint32_t id;
     uint32_t delayMs;
@@ -10731,6 +10859,42 @@ static inline void perlin_write_MusicControlRequest(perlin_writer* w, const Perl
 static inline void perlin_read_MusicControlRequest(perlin_reader* r, PerlinMusicControlRequest* v, perlin_arena* a);
 static inline void perlin_write_MusicStateGetResponse(perlin_writer* w, const PerlinMusicStateGetResponse* v);
 static inline void perlin_read_MusicStateGetResponse(perlin_reader* r, PerlinMusicStateGetResponse* v, perlin_arena* a);
+static inline void perlin_write_CullBox(perlin_writer* w, const PerlinCullBox* v);
+static inline void perlin_read_CullBox(perlin_reader* r, PerlinCullBox* v, perlin_arena* a);
+static inline void perlin_write_CullCell(perlin_writer* w, const PerlinCullCell* v);
+static inline void perlin_read_CullCell(perlin_reader* r, PerlinCullCell* v, perlin_arena* a);
+static inline void perlin_write_CullView(perlin_writer* w, const PerlinCullView* v);
+static inline void perlin_read_CullView(perlin_reader* r, PerlinCullView* v, perlin_arena* a);
+static inline void perlin_write_CullActor(perlin_writer* w, const PerlinCullActor* v);
+static inline void perlin_read_CullActor(perlin_reader* r, PerlinCullActor* v, perlin_arena* a);
+static inline void perlin_write_CullBlockEntity(perlin_writer* w, const PerlinCullBlockEntity* v);
+static inline void perlin_read_CullBlockEntity(perlin_reader* r, PerlinCullBlockEntity* v, perlin_arena* a);
+static inline void perlin_write_CullSection(perlin_writer* w, const PerlinCullSection* v);
+static inline void perlin_read_CullSection(perlin_reader* r, PerlinCullSection* v, perlin_arena* a);
+static inline void perlin_write_CullStats(perlin_writer* w, const PerlinCullStats* v);
+static inline void perlin_read_CullStats(perlin_reader* r, PerlinCullStats* v, perlin_arena* a);
+static inline void perlin_write_CullActorsGetRequest(perlin_writer* w, const PerlinCullActorsGetRequest* v);
+static inline void perlin_read_CullActorsGetRequest(perlin_reader* r, PerlinCullActorsGetRequest* v, perlin_arena* a);
+static inline void perlin_write_CullActorsGetResponse(perlin_writer* w, const PerlinCullActorsGetResponse* v);
+static inline void perlin_read_CullActorsGetResponse(perlin_reader* r, PerlinCullActorsGetResponse* v, perlin_arena* a);
+static inline void perlin_write_CullBoxesTestRequest(perlin_writer* w, const PerlinCullBoxesTestRequest* v);
+static inline void perlin_read_CullBoxesTestRequest(perlin_reader* r, PerlinCullBoxesTestRequest* v, perlin_arena* a);
+static inline void perlin_write_CullBoxesTestResponse(perlin_writer* w, const PerlinCullBoxesTestResponse* v);
+static inline void perlin_read_CullBoxesTestResponse(perlin_reader* r, PerlinCullBoxesTestResponse* v, perlin_arena* a);
+static inline void perlin_write_CullActorsSetRequest(perlin_writer* w, const PerlinCullActorsSetRequest* v);
+static inline void perlin_read_CullActorsSetRequest(perlin_reader* r, PerlinCullActorsSetRequest* v, perlin_arena* a);
+static inline void perlin_write_CullBlockEntitiesGetRequest(perlin_writer* w, const PerlinCullBlockEntitiesGetRequest* v);
+static inline void perlin_read_CullBlockEntitiesGetRequest(perlin_reader* r, PerlinCullBlockEntitiesGetRequest* v, perlin_arena* a);
+static inline void perlin_write_CullBlockEntitiesGetResponse(perlin_writer* w, const PerlinCullBlockEntitiesGetResponse* v);
+static inline void perlin_read_CullBlockEntitiesGetResponse(perlin_reader* r, PerlinCullBlockEntitiesGetResponse* v, perlin_arena* a);
+static inline void perlin_write_CullBlockEntitiesSetRequest(perlin_writer* w, const PerlinCullBlockEntitiesSetRequest* v);
+static inline void perlin_read_CullBlockEntitiesSetRequest(perlin_reader* r, PerlinCullBlockEntitiesSetRequest* v, perlin_arena* a);
+static inline void perlin_write_CullSectionsGetRequest(perlin_writer* w, const PerlinCullSectionsGetRequest* v);
+static inline void perlin_read_CullSectionsGetRequest(perlin_reader* r, PerlinCullSectionsGetRequest* v, perlin_arena* a);
+static inline void perlin_write_CullSectionsGetResponse(perlin_writer* w, const PerlinCullSectionsGetResponse* v);
+static inline void perlin_read_CullSectionsGetResponse(perlin_reader* r, PerlinCullSectionsGetResponse* v, perlin_arena* a);
+static inline void perlin_write_CullSectionsSetRequest(perlin_writer* w, const PerlinCullSectionsSetRequest* v);
+static inline void perlin_read_CullSectionsSetRequest(perlin_reader* r, PerlinCullSectionsSetRequest* v, perlin_arena* a);
 static inline void perlin_write_TimerSpec(perlin_writer* w, const PerlinTimerSpec* v);
 static inline void perlin_read_TimerSpec(perlin_reader* r, PerlinTimerSpec* v, perlin_arena* a);
 static inline void perlin_write_TimerInfo(perlin_writer* w, const PerlinTimerInfo* v);
@@ -11075,6 +11239,16 @@ static inline void perlin_write_List_OptionInfo(perlin_writer* w, const PerlinLi
 static inline void perlin_read_List_OptionInfo(perlin_reader* r, PerlinList_OptionInfo* v, perlin_arena* a);
 static inline void perlin_write_List_ServerListEntry(perlin_writer* w, const PerlinList_ServerListEntry* v);
 static inline void perlin_read_List_ServerListEntry(perlin_reader* r, PerlinList_ServerListEntry* v, perlin_arena* a);
+static inline void perlin_write_List_CullActor(perlin_writer* w, const PerlinList_CullActor* v);
+static inline void perlin_read_List_CullActor(perlin_reader* r, PerlinList_CullActor* v, perlin_arena* a);
+static inline void perlin_write_List_CullBox(perlin_writer* w, const PerlinList_CullBox* v);
+static inline void perlin_read_List_CullBox(perlin_reader* r, PerlinList_CullBox* v, perlin_arena* a);
+static inline void perlin_write_List_CullBlockEntity(perlin_writer* w, const PerlinList_CullBlockEntity* v);
+static inline void perlin_read_List_CullBlockEntity(perlin_reader* r, PerlinList_CullBlockEntity* v, perlin_arena* a);
+static inline void perlin_write_List_CullCell(perlin_writer* w, const PerlinList_CullCell* v);
+static inline void perlin_read_List_CullCell(perlin_reader* r, PerlinList_CullCell* v, perlin_arena* a);
+static inline void perlin_write_List_CullSection(perlin_writer* w, const PerlinList_CullSection* v);
+static inline void perlin_read_List_CullSection(perlin_reader* r, PerlinList_CullSection* v, perlin_arena* a);
 static inline void perlin_write_List_TimerInfo(perlin_writer* w, const PerlinList_TimerInfo* v);
 static inline void perlin_read_List_TimerInfo(perlin_reader* r, PerlinList_TimerInfo* v, perlin_arena* a);
 static inline void perlin_write_List_DataJobInfo(perlin_writer* w, const PerlinList_DataJobInfo* v);
@@ -27524,6 +27698,292 @@ static inline void perlin_read_MusicStateGetResponse(perlin_reader* r, PerlinMus
     v->positionMs = (uint64_t)perlin_r_u64(r);
     v->durationMs = (uint64_t)perlin_r_u64(r);
 }
+static inline void perlin_write_CullBox(perlin_writer* w, const PerlinCullBox* v) {
+    (void)w;
+    (void)v;
+    perlin_w_f64(w, (double)(v->minX));
+    perlin_w_f64(w, (double)(v->minY));
+    perlin_w_f64(w, (double)(v->minZ));
+    perlin_w_f64(w, (double)(v->maxX));
+    perlin_w_f64(w, (double)(v->maxY));
+    perlin_w_f64(w, (double)(v->maxZ));
+}
+static inline void perlin_read_CullBox(perlin_reader* r, PerlinCullBox* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->minX = (double)perlin_r_f64(r);
+    v->minY = (double)perlin_r_f64(r);
+    v->minZ = (double)perlin_r_f64(r);
+    v->maxX = (double)perlin_r_f64(r);
+    v->maxY = (double)perlin_r_f64(r);
+    v->maxZ = (double)perlin_r_f64(r);
+}
+static inline void perlin_write_CullCell(perlin_writer* w, const PerlinCullCell* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->x));
+    perlin_w_i32(w, (int32_t)(v->y));
+    perlin_w_i32(w, (int32_t)(v->z));
+}
+static inline void perlin_read_CullCell(perlin_reader* r, PerlinCullCell* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->x = (int32_t)perlin_r_i32(r);
+    v->y = (int32_t)perlin_r_i32(r);
+    v->z = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_CullView(perlin_writer* w, const PerlinCullView* v) {
+    (void)w;
+    (void)v;
+    perlin_w_f64(w, (double)(v->x));
+    perlin_w_f64(w, (double)(v->y));
+    perlin_w_f64(w, (double)(v->z));
+    for (uint32_t i_ = 0; i_ < 24; i_++) {
+        perlin_w_f32(w, (float)(v->planes[i_]));
+    }
+    perlin_w_i32(w, (int32_t)(v->renderDistance));
+}
+static inline void perlin_read_CullView(perlin_reader* r, PerlinCullView* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->x = (double)perlin_r_f64(r);
+    v->y = (double)perlin_r_f64(r);
+    v->z = (double)perlin_r_f64(r);
+    for (uint32_t i_ = 0; i_ < 24; i_++) {
+        v->planes[i_] = (float)perlin_r_f32(r);
+    }
+    v->renderDistance = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_CullActor(perlin_writer* w, const PerlinCullActor* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+    perlin_w_str(w, v->type);
+    perlin_write_CullBox(w, &v->box);
+    perlin_w_f32(w, (float)(v->distance));
+    perlin_w_u8(w, (uint8_t)(v->player));
+    perlin_w_u8(w, (uint8_t)(v->inView));
+    perlin_w_u8(w, (uint8_t)(v->drawn));
+    perlin_w_u8(w, (uint8_t)(v->hidden));
+}
+static inline void perlin_read_CullActor(perlin_reader* r, PerlinCullActor* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+    v->type = perlin_r_str(r);
+    perlin_read_CullBox(r, &v->box, a);
+    v->distance = (float)perlin_r_f32(r);
+    v->player = (uint8_t)perlin_r_u8(r);
+    v->inView = (uint8_t)perlin_r_u8(r);
+    v->drawn = (uint8_t)perlin_r_u8(r);
+    v->hidden = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_CullBlockEntity(perlin_writer* w, const PerlinCullBlockEntity* v) {
+    (void)w;
+    (void)v;
+    perlin_write_CullCell(w, &v->cell);
+    perlin_w_str(w, v->block);
+    perlin_write_CullBox(w, &v->box);
+    perlin_w_u8(w, (uint8_t)(v->drawn));
+    perlin_w_u8(w, (uint8_t)(v->hidden));
+}
+static inline void perlin_read_CullBlockEntity(perlin_reader* r, PerlinCullBlockEntity* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_CullCell(r, &v->cell, a);
+    v->block = perlin_r_str(r);
+    perlin_read_CullBox(r, &v->box, a);
+    v->drawn = (uint8_t)perlin_r_u8(r);
+    v->hidden = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_CullSection(perlin_writer* w, const PerlinCullSection* v) {
+    (void)w;
+    (void)v;
+    perlin_write_CullCell(w, &v->cell);
+    perlin_w_u8(w, (uint8_t)(v->drawn));
+    perlin_w_u8(w, (uint8_t)(v->hidden));
+}
+static inline void perlin_read_CullSection(perlin_reader* r, PerlinCullSection* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_CullCell(r, &v->cell, a);
+    v->drawn = (uint8_t)perlin_r_u8(r);
+    v->hidden = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_CullStats(perlin_writer* w, const PerlinCullStats* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u32(w, (uint32_t)(v->actors));
+    perlin_w_u32(w, (uint32_t)(v->actorsDrawn));
+    perlin_w_u32(w, (uint32_t)(v->actorsHidden));
+    perlin_w_u32(w, (uint32_t)(v->blockEntities));
+    perlin_w_u32(w, (uint32_t)(v->blockEntitiesDrawn));
+    perlin_w_u32(w, (uint32_t)(v->blockEntitiesHidden));
+    perlin_w_u32(w, (uint32_t)(v->sections));
+    perlin_w_u32(w, (uint32_t)(v->sectionsDrawn));
+    perlin_w_u32(w, (uint32_t)(v->sectionsHidden));
+}
+static inline void perlin_read_CullStats(perlin_reader* r, PerlinCullStats* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->actors = (uint32_t)perlin_r_u32(r);
+    v->actorsDrawn = (uint32_t)perlin_r_u32(r);
+    v->actorsHidden = (uint32_t)perlin_r_u32(r);
+    v->blockEntities = (uint32_t)perlin_r_u32(r);
+    v->blockEntitiesDrawn = (uint32_t)perlin_r_u32(r);
+    v->blockEntitiesHidden = (uint32_t)perlin_r_u32(r);
+    v->sections = (uint32_t)perlin_r_u32(r);
+    v->sectionsDrawn = (uint32_t)perlin_r_u32(r);
+    v->sectionsHidden = (uint32_t)perlin_r_u32(r);
+}
+static inline void perlin_write_CullActorsGetRequest(perlin_writer* w, const PerlinCullActorsGetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_f32(w, (float)(v->radius));
+    perlin_w_u32(w, (uint32_t)(v->limit));
+}
+static inline void perlin_read_CullActorsGetRequest(perlin_reader* r, PerlinCullActorsGetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->radius = (float)perlin_r_f32(r);
+    v->limit = (uint32_t)perlin_r_u32(r);
+}
+static inline void perlin_write_CullActorsGetResponse(perlin_writer* w, const PerlinCullActorsGetResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_CullActor(w, &v->actors);
+}
+static inline void perlin_read_CullActorsGetResponse(perlin_reader* r, PerlinCullActorsGetResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_CullActor(r, &v->actors, a);
+}
+static inline void perlin_write_CullBoxesTestRequest(perlin_writer* w, const PerlinCullBoxesTestRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_CullBox(w, &v->boxes);
+    perlin_w_u8(w, (uint8_t)(v->frustum));
+    perlin_w_u8(w, (uint8_t)(v->occlusion));
+    perlin_w_f32(w, (float)(v->maxDistance));
+}
+static inline void perlin_read_CullBoxesTestRequest(perlin_reader* r, PerlinCullBoxesTestRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_CullBox(r, &v->boxes, a);
+    v->frustum = (uint8_t)perlin_r_u8(r);
+    v->occlusion = (uint8_t)perlin_r_u8(r);
+    v->maxDistance = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_CullBoxesTestResponse(perlin_writer* w, const PerlinCullBoxesTestResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_w_bytes(w, v->visible);
+}
+static inline void perlin_read_CullBoxesTestResponse(perlin_reader* r, PerlinCullBoxesTestResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->visible = perlin_r_bytes(r);
+}
+static inline void perlin_write_CullActorsSetRequest(perlin_writer* w, const PerlinCullActorsSetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_U64(w, &v->hidden);
+    perlin_w_u8(w, (uint8_t)(v->nameTags));
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_CullActorsSetRequest(perlin_reader* r, PerlinCullActorsSetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_U64(r, &v->hidden, a);
+    v->nameTags = (uint8_t)perlin_r_u8(r);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_CullBlockEntitiesGetRequest(perlin_writer* w, const PerlinCullBlockEntitiesGetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_f32(w, (float)(v->radius));
+    perlin_w_u32(w, (uint32_t)(v->limit));
+}
+static inline void perlin_read_CullBlockEntitiesGetRequest(perlin_reader* r, PerlinCullBlockEntitiesGetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->radius = (float)perlin_r_f32(r);
+    v->limit = (uint32_t)perlin_r_u32(r);
+}
+static inline void perlin_write_CullBlockEntitiesGetResponse(perlin_writer* w, const PerlinCullBlockEntitiesGetResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_CullBlockEntity(w, &v->blockEntities);
+}
+static inline void perlin_read_CullBlockEntitiesGetResponse(perlin_reader* r, PerlinCullBlockEntitiesGetResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_CullBlockEntity(r, &v->blockEntities, a);
+}
+static inline void perlin_write_CullBlockEntitiesSetRequest(perlin_writer* w, const PerlinCullBlockEntitiesSetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_CullCell(w, &v->hidden);
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_CullBlockEntitiesSetRequest(perlin_reader* r, PerlinCullBlockEntitiesSetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_CullCell(r, &v->hidden, a);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_CullSectionsGetRequest(perlin_writer* w, const PerlinCullSectionsGetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->radius));
+    perlin_w_u32(w, (uint32_t)(v->limit));
+}
+static inline void perlin_read_CullSectionsGetRequest(perlin_reader* r, PerlinCullSectionsGetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->radius = (int32_t)perlin_r_i32(r);
+    v->limit = (uint32_t)perlin_r_u32(r);
+}
+static inline void perlin_write_CullSectionsGetResponse(perlin_writer* w, const PerlinCullSectionsGetResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_CullSection(w, &v->sections);
+}
+static inline void perlin_read_CullSectionsGetResponse(perlin_reader* r, PerlinCullSectionsGetResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_CullSection(r, &v->sections, a);
+}
+static inline void perlin_write_CullSectionsSetRequest(perlin_writer* w, const PerlinCullSectionsSetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_CullCell(w, &v->hidden);
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_CullSectionsSetRequest(perlin_reader* r, PerlinCullSectionsSetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_CullCell(r, &v->hidden, a);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
 static inline void perlin_write_TimerSpec(perlin_writer* w, const PerlinTimerSpec* v) {
     (void)w;
     (void)v;
@@ -30318,6 +30778,91 @@ static inline void perlin_read_List_ServerListEntry(perlin_reader* r, PerlinList
     if (!v->data) { r->failed = 1; v->len = 0; return; }
     for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
         perlin_read_ServerListEntry(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_CullActor(perlin_writer* w, const PerlinList_CullActor* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_CullActor(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_CullActor(perlin_reader* r, PerlinList_CullActor* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinCullActor*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_CullActor(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_CullBox(perlin_writer* w, const PerlinList_CullBox* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_CullBox(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_CullBox(perlin_reader* r, PerlinList_CullBox* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinCullBox*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_CullBox(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_CullBlockEntity(perlin_writer* w, const PerlinList_CullBlockEntity* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_CullBlockEntity(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_CullBlockEntity(perlin_reader* r, PerlinList_CullBlockEntity* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinCullBlockEntity*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_CullBlockEntity(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_CullCell(perlin_writer* w, const PerlinList_CullCell* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_CullCell(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_CullCell(perlin_reader* r, PerlinList_CullCell* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinCullCell*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_CullCell(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_CullSection(perlin_writer* w, const PerlinList_CullSection* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_CullSection(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_CullSection(perlin_reader* r, PerlinList_CullSection* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinCullSection*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_CullSection(r, &v->data[k_], a);
     }
 }
 static inline void perlin_write_List_TimerInfo(perlin_writer* w, const PerlinList_TimerInfo* v) {
@@ -38320,6 +38865,121 @@ static inline int32_t perlin_actor_armor_set(const PerlinActorArmorSetRequest* i
     int32_t rc_ = perlin_invoke(PERLIN_OP_ACTOR_ARMOR_SET, &wb_, &rb_, a);
     if (rc_ < 0) return rc_;
     return 0;
+}
+static inline int32_t perlin_cull_view_get(PerlinCullView* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_VIEW_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_CullView(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_cull_actors_get(const PerlinCullActorsGetRequest* in, PerlinCullActorsGetResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_CullActorsGetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_ACTORS_GET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_CullActorsGetResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_cull_boxes_test(const PerlinCullBoxesTestRequest* in, PerlinCullBoxesTestResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_CullBoxesTestRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_BOXES_TEST, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_CullBoxesTestResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_cull_actors_set(const PerlinCullActorsSetRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_CullActorsSetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_ACTORS_SET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_cull_block_entities_get(const PerlinCullBlockEntitiesGetRequest* in, PerlinCullBlockEntitiesGetResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_CullBlockEntitiesGetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_BLOCK_ENTITIES_GET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_CullBlockEntitiesGetResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_cull_block_entities_set(const PerlinCullBlockEntitiesSetRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_CullBlockEntitiesSetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_BLOCK_ENTITIES_SET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_cull_sections_get(const PerlinCullSectionsGetRequest* in, PerlinCullSectionsGetResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_CullSectionsGetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_SECTIONS_GET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_CullSectionsGetResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_cull_sections_set(const PerlinCullSectionsSetRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_CullSectionsSetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_SECTIONS_SET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_cull_stats_get(PerlinCullStats* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CULL_STATS_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_CullStats(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
 }
 static inline int32_t perlin_actor_details_get(const PerlinActorDetailsGetRequest* in, PerlinActorDetails* out, perlin_arena* a) {
     size_t mark_ = a->used;

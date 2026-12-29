@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 26,
+ "version": 27,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 26,
-    "text": "26"
+    "value": 27,
+    "text": "27"
    },
    "tags": [
     {
@@ -34004,7 +34004,7 @@
       {
        "name": "doc",
        "args": [
-        "wire type, such as varint, f32, string, bytes"
+        "value type, such as i32, f32, string, bytes, list; case names the alternative of a variant and absent marks an optional value"
        ]
       }
      ]
@@ -35863,7 +35863,14 @@
      "name": "height",
      "type": "f32",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "0 when the system does not tell"
+       ]
+      }
+     ]
     },
     {
      "name": "composing",
@@ -36216,7 +36223,14 @@
      "name": "slot",
      "type": "i32",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "index inside the container"
+       ]
+      }
+     ]
     },
     {
      "name": "item",
@@ -36980,7 +36994,14 @@
      "name": "tab",
      "type": "string",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "construction, equipment, items or nature"
+       ]
+      }
+     ]
     },
     {
      "name": "search",
@@ -37041,6 +37062,12 @@
      "name": "since",
      "args": [
       26
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Colours are ARGB"
      ]
     }
    ],
@@ -38213,12 +38240,16 @@
     {
      "name": "selected",
      "type": "f32",
-     "default": null,
+     "default": {
+      "kind": "int",
+      "value": -1,
+      "text": "-1"
+     },
      "tags": [
       {
        "name": "doc",
        "args": [
-        "fractional while it moves"
+        "fractional while it moves; negative keeps it"
        ]
       }
      ]
@@ -38232,7 +38263,11 @@
     {
      "name": "itemScale",
      "type": "f32",
-     "default": null,
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
      "tags": []
     },
     {
@@ -38375,7 +38410,7 @@
       {
        "name": "doc",
        "args": [
-        "xp, mount_jump, boss:<index>"
+        "xp, boss:<index>"
        ]
       }
      ]
@@ -38446,7 +38481,14 @@
      "name": "custom",
      "type": "bool",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "use the two colours"
+       ]
+      }
+     ]
     },
     {
      "name": "maxLines",
@@ -38692,7 +38734,14 @@
      "name": "bearingY",
      "type": "f32",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "from the top of the line"
+       ]
+      }
+     ]
     },
     {
      "name": "advance",
@@ -38704,7 +38753,14 @@
      "name": "page",
      "type": "u32",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "gfx texture id"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -39596,7 +39652,14 @@
      "name": "easing",
      "type": "string",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "smooth, linear, sine, cubic, quint or out; empty is smooth"
+       ]
+      }
+     ]
     },
     {
      "name": "fadeBackground",
@@ -39754,7 +39817,14 @@
      "name": "kind",
      "type": "i32",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "0 other, 1 button, 2 slider, 3 slot, 4 control of JSON UI"
+       ]
+      }
+     ]
     },
     {
      "name": "text",
@@ -40148,7 +40218,14 @@
      "name": "celestialAngle",
      "type": "f32",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "degrees from noon"
+       ]
+      }
+     ]
     },
     {
      "name": "cloudColor",
@@ -40587,7 +40664,14 @@
      "name": "includeUi",
      "type": "bool",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "needs includeHand"
+       ]
+      }
+     ]
     },
     {
      "name": "includeHand",
@@ -40797,7 +40881,7 @@
     {
      "name": "doc",
      "args": [
-      "false leaves it out of the picture"
+      "false leaves it out of the picture. A game ignores switches for things it does not draw"
      ]
     }
    ],
@@ -41037,7 +41121,7 @@
     {
      "name": "doc",
      "args": [
-      "negative keeps the option of the player"
+      "negative keeps the option of the player. particles is 0 to 200 percent, fireHeight 1 is usual"
      ]
     }
    ],
@@ -41268,7 +41352,14 @@
      "name": "color",
      "type": "u32",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "0 keeps the colour of the game"
+       ]
+      }
+     ]
     },
     {
      "name": "uiColor",
@@ -42406,7 +42497,14 @@
      "name": "actor",
      "type": "u64",
      "default": null,
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "0 when the game does not know it"
+       ]
+      }
+     ]
     },
     {
      "name": "category",
@@ -43733,7 +43831,7 @@
       {
        "name": "doc",
        "args": [
-        "empty adds a new one"
+        "empty adds a new one; changes with the address"
        ]
       }
      ]
@@ -44560,6 +44658,755 @@
     {
      "name": "durationMs",
      "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullBox",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "minX",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "minY",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "minZ",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxX",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxY",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxZ",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullCell",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "x",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullView",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "camera"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "planes",
+     "type": {
+      "generic": "array",
+      "args": [
+       "f32",
+       24
+      ]
+     },
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "six planes a b c d relative to the camera; a point is inside when ax + by + cz + d >= 0 for all six"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "renderDistance",
+     "type": "i32",
+     "default": null,
+     "tags": [
+      {
+       "name": "unit",
+       "args": [
+        "chunks"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullActor",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "type",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "box",
+     "type": "CullBox",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "bounds used for drawing, at the drawn position"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "distance",
+     "type": "f32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "camera to the nearest point of box"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "player",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "inView",
+     "type": "bool",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "box touches the view frustum"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "drawn",
+     "type": "bool",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "drawn in the last frame"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hidden",
+     "type": "bool",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "hidden by a plugin"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullBlockEntity",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "cell",
+     "type": "CullCell",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "block",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "box",
+     "type": "CullBox",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "drawn",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hidden",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullSection",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "cell",
+     "type": "CullCell",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "section coordinates, block coordinates divided by 16"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "drawn",
+     "type": "bool",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "selected for drawing in the last frame"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hidden",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullStats",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Counts of the last frame"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "actors",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "actorsDrawn",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "actorsHidden",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "by plugins"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "blockEntities",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "blockEntitiesDrawn",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "blockEntitiesHidden",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sections",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sectionsDrawn",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sectionsHidden",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullActorsGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "radius",
+     "type": "f32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "0 is every loaded actor"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        4096
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullActorsGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actors",
+     "type": {
+      "generic": "list",
+      "args": [
+       "CullActor"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullBoxesTestRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "boxes",
+     "type": {
+      "generic": "list",
+      "args": [
+       "CullBox"
+      ]
+     },
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        4096
+       ]
+      }
+     ]
+    },
+    {
+     "name": "frustum",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "occlusion",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxDistance",
+     "type": "f32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "a box farther away counts as visible to the occlusion test; 0 is no limit"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullBoxesTestResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "visible",
+     "type": "bytes",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "one byte per box, 1 when visible"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullActorsSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "hidden",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u64"
+      ]
+     },
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        4096
+       ]
+      }
+     ]
+    },
+    {
+     "name": "nameTags",
+     "type": "bool",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "keep drawing their name tags"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullBlockEntitiesGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "radius",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        4096
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullBlockEntitiesGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "blockEntities",
+     "type": {
+      "generic": "list",
+      "args": [
+       "CullBlockEntity"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullBlockEntitiesSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "hidden",
+     "type": {
+      "generic": "list",
+      "args": [
+       "CullCell"
+      ]
+     },
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        4096
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullSectionsGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "radius",
+     "type": "i32",
+     "default": null,
+     "tags": [
+      {
+       "name": "unit",
+       "args": [
+        "chunks"
+       ]
+      },
+      {
+       "name": "max",
+       "args": [
+        64
+       ]
+      }
+     ]
+    },
+    {
+     "name": "limit",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        16384
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullSectionsGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "sections",
+     "type": {
+      "generic": "list",
+      "args": [
+       "CullSection"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "CullSectionsSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "hidden",
+     "type": {
+      "generic": "list",
+      "args": [
+       "CullCell"
+      ]
+     },
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        16384
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
      "default": null,
      "tags": []
     }
@@ -63759,6 +64606,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The default colour returns when the plugin stops"
+     ]
     }
    ]
   },
@@ -63859,7 +64712,7 @@
     {
      "name": "doc",
      "args": [
-      "On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle"
+      "On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle. The plugin must hold the keyboard, and text arrives as its text input"
      ]
     }
    ]
@@ -65053,7 +65906,7 @@
     {
      "name": "doc",
      "args": [
-      "With open the chat screen opens. The text is not sent"
+      "With open the chat screen opens. The text is not sent. caret counts bytes"
      ]
     }
    ]
@@ -65251,7 +66104,7 @@
     {
      "name": "doc",
      "args": [
-      "Replaces this plugin's list. Covers coordinates, day counter, boss bars, scoreboard, titles, and controls added by packs"
+      "Replaces this plugin's list. Covers boss bars, scoreboard, titles, and controls added by packs. Changing both boss_bars and its JSON control covers every boss bar"
      ]
     }
    ]
@@ -65282,6 +66135,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The first call starts the collection and answers Unavailable; ask again some ticks later"
      ]
     }
    ]
@@ -65479,7 +66338,7 @@
     {
      "name": "doc",
      "args": [
-      "Local boss bar. Create or replace"
+      "Local boss bar. Create or replace. notches is 0, 6, 10, 12 or 20"
      ]
     }
    ]
@@ -65655,7 +66514,7 @@
     {
      "name": "doc",
      "args": [
-      "Blur what lies below the layer inside these rectangles, before the layer is drawn"
+      "Blur what lies below the layer inside these rectangles, before the layer is drawn. Regions are framebuffer pixels, also for a ui layer"
      ]
     }
    ]
@@ -65695,7 +66554,7 @@
     {
      "name": "doc",
      "args": [
-      "Text with formatting codes in the font of the game, in GUI pixels"
+      "Text with formatting codes in the font of the game, in GUI pixels. An empty list clears it"
      ]
     }
    ]
@@ -65867,7 +66726,7 @@
     {
      "name": "doc",
      "args": [
-      "Items as the game draws them, 3D blocks and glint included"
+      "Items as the game draws them, 3D blocks and glint included, in GUI pixels. An empty list clears them"
      ]
     }
    ]
@@ -66665,7 +67524,7 @@
     {
      "name": "doc",
      "args": [
-      "Multiply the fog of the game; height adds ground fog up to that level"
+      "Multiply the fog of the game; height adds ground fog up to that level, 0 adds none"
      ]
     }
    ]
@@ -66797,7 +67656,7 @@
     {
      "name": "doc",
      "args": [
-      "Something is drawn only when no plugin turned it off"
+      "Something is drawn only when no plugin turned it off. The defaults clear it"
      ]
     }
    ]
@@ -66828,6 +67687,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The defaults clear it"
      ]
     }
    ]
@@ -66863,7 +67728,7 @@
     {
      "name": "doc",
      "args": [
-      "Particle effects by name; * is the default for the rest"
+      "Particle effects by name; * is the default for the rest and for bursts without a name"
      ]
     }
    ]
@@ -67365,6 +68230,338 @@
      "args": [
       "render"
      ]
+    }
+   ]
+  },
+  {
+   "name": "CullViewGet",
+   "id": 39890,
+   "request": null,
+   "response": "CullView",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "CullActorsGet",
+   "id": 39891,
+   "request": "CullActorsGetRequest",
+   "response": "CullActorsGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Nearest first, without the local player"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullBoxesTest",
+   "id": 39892,
+   "request": "CullBoxesTestRequest",
+   "response": "CullBoxesTestResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Occlusion asks whether full opaque blocks hide every tested point of the box from the camera. A box around the camera is visible"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullActorsSet",
+   "id": 39893,
+   "request": "CullActorsSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Leave actors out of the picture, shadows included. They still move, are heard and can be hit. Replaces the previous list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullBlockEntitiesGet",
+   "id": 39894,
+   "request": "CullBlockEntitiesGetRequest",
+   "response": "CullBlockEntitiesGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Chests, signs, heads and others with a renderer of their own, nearest first"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullBlockEntitiesSet",
+   "id": 39895,
+   "request": "CullBlockEntitiesSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replaces the previous list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullSectionsGet",
+   "id": 39896,
+   "request": "CullSectionsGetRequest",
+   "response": "CullSectionsGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Meshed terrain sections, nearest first"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullSectionsSet",
+   "id": 39897,
+   "request": "CullSectionsSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Leave terrain sections out of the picture. Collision and actors stay. Replaces the previous list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CullStatsGet",
+   "id": 39898,
+   "request": null,
+   "response": "CullStats",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      27
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
     }
    ]
   },
@@ -68165,7 +69362,7 @@
     {
      "name": "doc",
      "args": [
-      "Empty text and 0 columns keep what the server sent"
+      "Empty text and 0 columns keep what the server sent. faces false hides the faces"
      ]
     }
    ]

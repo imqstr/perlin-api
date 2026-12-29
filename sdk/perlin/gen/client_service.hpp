@@ -554,6 +554,15 @@ namespace perlin::abi::host {
         virtual Result<void> OpItemPhysicsTune(Ctx&, const ItemPhysicsTuneRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpActorCapeSet(Ctx&, const ActorCapeSetRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpActorArmorSet(Ctx&, const ActorArmorSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<CullView> OpCullViewGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<CullActorsGetResponse> OpCullActorsGet(Ctx&, const CullActorsGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<CullBoxesTestResponse> OpCullBoxesTest(Ctx&, const CullBoxesTestRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpCullActorsSet(Ctx&, const CullActorsSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<CullBlockEntitiesGetResponse> OpCullBlockEntitiesGet(Ctx&, const CullBlockEntitiesGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpCullBlockEntitiesSet(Ctx&, const CullBlockEntitiesSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<CullSectionsGetResponse> OpCullSectionsGet(Ctx&, const CullSectionsGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpCullSectionsSet(Ctx&, const CullSectionsSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<CullStats> OpCullStatsGet(Ctx&) { return std::unexpected(Status::Unavailable); }
         virtual Result<ActorDetails> OpActorDetailsGet(Ctx&, const ActorDetailsGetRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<ActorHistoryGetResponse> OpActorHistoryGet(Ctx&, const ActorHistoryGetRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpActorHurtShow(Ctx&, const ActorHurtShowRequest&) { return std::unexpected(Status::Unavailable); }
@@ -1135,6 +1144,15 @@ namespace perlin::abi::host {
             table.template Handle<Op::ItemPhysicsTune>([this](Ctx& c, const ItemPhysicsTuneRequest& r) { return OpItemPhysicsTune(c, r); });
             table.template Handle<Op::ActorCapeSet>([this](Ctx& c, const ActorCapeSetRequest& r) { return OpActorCapeSet(c, r); });
             table.template Handle<Op::ActorArmorSet>([this](Ctx& c, const ActorArmorSetRequest& r) { return OpActorArmorSet(c, r); });
+            table.template Handle<Op::CullViewGet>([this](Ctx& c) { return OpCullViewGet(c); });
+            table.template Handle<Op::CullActorsGet>([this](Ctx& c, const CullActorsGetRequest& r) { return OpCullActorsGet(c, r); });
+            table.template Handle<Op::CullBoxesTest>([this](Ctx& c, const CullBoxesTestRequest& r) { return OpCullBoxesTest(c, r); });
+            table.template Handle<Op::CullActorsSet>([this](Ctx& c, const CullActorsSetRequest& r) { return OpCullActorsSet(c, r); });
+            table.template Handle<Op::CullBlockEntitiesGet>([this](Ctx& c, const CullBlockEntitiesGetRequest& r) { return OpCullBlockEntitiesGet(c, r); });
+            table.template Handle<Op::CullBlockEntitiesSet>([this](Ctx& c, const CullBlockEntitiesSetRequest& r) { return OpCullBlockEntitiesSet(c, r); });
+            table.template Handle<Op::CullSectionsGet>([this](Ctx& c, const CullSectionsGetRequest& r) { return OpCullSectionsGet(c, r); });
+            table.template Handle<Op::CullSectionsSet>([this](Ctx& c, const CullSectionsSetRequest& r) { return OpCullSectionsSet(c, r); });
+            table.template Handle<Op::CullStatsGet>([this](Ctx& c) { return OpCullStatsGet(c); });
             table.template Handle<Op::ActorDetailsGet>([this](Ctx& c, const ActorDetailsGetRequest& r) { return OpActorDetailsGet(c, r); });
             table.template Handle<Op::ActorHistoryGet>([this](Ctx& c, const ActorHistoryGetRequest& r) { return OpActorHistoryGet(c, r); });
             table.template Handle<Op::ActorHurtShow>([this](Ctx& c, const ActorHurtShowRequest& r) { return OpActorHurtShow(c, r); });

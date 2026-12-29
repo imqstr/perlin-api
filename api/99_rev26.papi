@@ -34,7 +34,7 @@ struct PacketRule @since(26) {
 struct PacketRuleState @since(26) { id: string; hits: u64; queued: u32; queuedBytes: u32; }
 struct PacketHeldEntry @since(26) { token: u64; rule: string; direction: PacketDirection; id: u32; size: u32; ageUs: u64; }
 struct PacketField @since(26) @doc("One decoded value. Nested values use a path such as items.0.count") {
-    path: string; type: string @doc("wire type, such as varint, f32, string, bytes"); value: string @doc("text form; bytes as hexadecimal");
+    path: string; type: string @doc("value type, such as i32, f32, string, bytes, list; case names the alternative of a variant and absent marks an optional value"); value: string @doc("text form; bytes as hexadecimal");
 }
 struct PacketTypeInfo @since(26) { id: u32; name: string; direction: PacketDirection; decodable: bool; encodable: bool; }
 struct EventPacketIntercept @since(26) { token: u64; direction: PacketDirection; id: u32; name: string; body: bytes; sequence: u64; }
@@ -100,11 +100,11 @@ struct EventScreenKey @since(26) { screen: Screen = None; key: i32; button: i32 
 struct MoveInput @since(26) { active: bool; forward: f32; strafe: f32; jump: bool; sneak: bool; sprint: bool; }
 op GamepadList = 0x9B30 @since(26) @hosts(client) @category(input) -> (pads: list<GamepadState>);
 op GamepadRumble = 0x9B31 @since(26) @hosts(client) @category(input) (index: i32, low: f32, high: f32, durationMs: u32);
-op GamepadLight = 0x9B32 @since(26) @hosts(client) @category(input) (index: i32, color: u32);
+op GamepadLight = 0x9B32 @since(26) @hosts(client) @category(input) (index: i32, color: u32) @doc("The default colour returns when the plugin stops");
 op MotionSensorGet = 0x9B33 @since(26) @hosts(client) @category(input) -> (available: bool, gyroX: f32, gyroY: f32, gyroZ: f32, accelX: f32, accelY: f32, accelZ: f32) @doc("Radians per second and metres per second squared, from the gamepad in use or the device");
 op TouchPointsGet = 0x9B34 @since(26) @hosts(client) @category(input) -> (points: list<TouchPoint>);
-op KeyboardShow = 0x9B35 @since(26) @hosts(client) @category(input) (show: bool, x: f32, y: f32, width: f32, height: f32) @doc("On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle");
-op KeyboardStateGet = 0x9B36 @since(26) @hosts(client) @category(input) -> (supported: bool, visible: bool, height: f32, composing: string);
+op KeyboardShow = 0x9B35 @since(26) @hosts(client) @category(input) (show: bool, x: f32, y: f32, width: f32, height: f32) @doc("On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle. The plugin must hold the keyboard, and text arrives as its text input");
+op KeyboardStateGet = 0x9B36 @since(26) @hosts(client) @category(input) -> (supported: bool, visible: bool, height: f32 @doc("0 when the system does not tell"), composing: string);
 op ActionConsume = 0x9B37 @since(26) @hosts(client) @permission(Control) @category(input) (action: string, ticks: i32) @doc("Keep an action from the game while the lease lasts, in play and in screens; 0 ends it");
 op ActionPress = 0x9B38 @since(26) @hosts(client) @permission(Control) @category(input) (action: string, ticks: i32) @doc("Hold a native action by name for a number of ticks");
 op MoveInputSet = 0x9B39 @since(26) @hosts(client) @permission(Control) @category(input) (input: MoveInput, ticks: i32) @doc("Replace the movement input before the movement step. Collision and speed rules stay those of the server");
@@ -123,7 +123,7 @@ struct PointerSlot @since(26) { found: bool; slot: i32 = -1 @doc("same slot addr
 struct SlotRect @since(26) { slot: i32; x: f32 @doc("GUI pixels"); y: f32; width: f32; height: f32; item: Item; }
 struct EnchantmentDetail @since(26) { id: i32; name: string; level: i32; label: string; }
 struct BannerLayer @since(26) { pattern: string; color: i32; }
-struct ContainerStack @since(26) { slot: i32; item: Item; }
+struct ContainerStack @since(26) { slot: i32 @doc("index inside the container"); item: Item; }
 struct ItemDetails @since(26) @doc("Everything the client knows of a stack") {
     item: Item; numericId: i32; blockRuntimeId: i32; maxCount: i32; maxDurability: i32; repairCost: i32; unbreakable: bool;
     colored: bool; color: u32 @doc("0xRRGGBB of dyed leather"); trimPattern: string; trimMaterial: string;
@@ -151,12 +151,12 @@ op BlockEntityDetailsGet = 0x9B46 @since(26) @hosts(client) @category(world) (x:
 op LastContainerGet = 0x9B47 @since(26) @hosts(client) @category(inventory) (ender: bool) -> EventContainerContent @doc("Contents of the container, or of the ender chest, opened last in this session");
 op SlotMoveMany = 0x9B48 @since(26) @hosts(client) @permission(Control) @category(inventory) (moves: list<pair<i32, i32>>, perTick: u32) -> (queued: u32) @doc("Queue swaps between slot addresses through native inventory actions");
 op SlotLockSet = 0x9B49 @since(26) @hosts(client) @permission(Control) @category(inventory) (slots: list<i32>) @doc("The player cannot move, drop or swap these slots. Replaces the previous list");
-op RecipeBookSet = 0x9B4A @since(26) @hosts(client) @permission(Control) @category(inventory) (open: bool, tab: string, search: string, craftableOnly: bool);
+op RecipeBookSet = 0x9B4A @since(26) @hosts(client) @permission(Control) @category(inventory) (open: bool, tab: string @doc("construction, equipment, items or nature"), search: string, craftableOnly: bool);
 op RecipeBookGet = 0x9B4B @since(26) @hosts(client) @category(inventory) -> (available: bool, open: bool, tab: string, search: string, craftableOnly: bool);
 event ContainerContent = 83 @since(26) @hosts(client) @category(inventory) EventContainerContent @doc("Contents of an opened container arrived");
 
 # ---- Tooltips ----
-struct TooltipStyle @since(26) {
+struct TooltipStyle @since(26) @doc("Colours are ARGB") {
     scale: f32 = 1; scrollX: f32; scrollY: f32; wrapWidth: f32 @doc("GUI pixels, 0 is no wrap"); background: u32; border: u32; borderEnd: u32; custom: bool @doc("use the three colours"); alpha: f32 = 1;
 }
 struct TooltipImage @since(26) { texture: u32 @doc("gfx texture id"); width: f32; height: f32; above: bool; }
@@ -181,7 +181,7 @@ op ChatLineEdit = 0x9B62 @since(26) @hosts(client) @permission(Control) @categor
 op ChatLineRemove = 0x9B63 @since(26) @hosts(client) @permission(Control) @category(chat) (ids: list<u64>) @doc("Empty clears the chat");
 op ChatLineStylesSet = 0x9B64 @since(26) @hosts(client) @category(chat) @hot (styles: list<ChatLineStyle>) @doc("Move, fade and scale single lines, for entrance animations. Replaces the previous list");
 op ChatInputGet = 0x9B65 @since(26) @hosts(client) @permission(Control) @category(chat) -> (open: bool, text: string, caret: i32, selection: i32);
-op ChatInputSet = 0x9B66 @since(26) @hosts(client) @permission(Control) @category(chat) (text: string, caret: i32, open: bool) @doc("With open the chat screen opens. The text is not sent");
+op ChatInputSet = 0x9B66 @since(26) @hosts(client) @permission(Control) @category(chat) (text: string, caret: i32, open: bool) @doc("With open the chat screen opens. The text is not sent. caret counts bytes");
 op ChatViewGet = 0x9B67 @since(26) @hosts(client) @category(chat) -> ChatView;
 op ChatScrollSet = 0x9B68 @since(26) @hosts(client) @category(chat) (lines: f32, smoothMs: u32);
 op ChatSuggestionsSet = 0x9B69 @since(26) @hosts(client) @category(chat) (entries: list<string>, replaceFrom: i32) @doc("Offer completions for the text after replaceFrom while the chat is open");
@@ -203,22 +203,22 @@ struct HudControl @since(26) @doc("Change a control of the HUD by its hud_screen
     control: string @max(64); hidden: bool; dx: f32; dy: f32; scale: f32 = 1; scaleY: f32 = 0 @doc("0 follows scale"); alpha: f32 = 1; rotation: f32 @unit(degrees); tint: u32 = 0xFFFFFFFF; layer: i32;
 }
 struct HudControlInfo @since(26) { control: string; element: i32 = -1 @doc("HudElement or -1"); drawn: bool; x: f32; y: f32; width: f32; height: f32; text: string; }
-struct HotbarView @since(26) { selected: f32 @doc("fractional while it moves"); scroll: f32; itemScale: f32; bob: f32; }
+struct HotbarView @since(26) { selected: f32 = -1 @doc("fractional while it moves; negative keeps it"); scroll: f32; itemScale: f32 = 1; bob: f32; }
 struct BarStyle @since(26) { value: f32 = -1 @doc("shown fill 0 to 1; negative keeps the real value"); color: u32 = 0xFFFFFFFF; background: u32 = 0xFFFFFFFF; hideText: bool; }
-op HudControlsSet = 0x9B80 @since(26) @hosts(client) @category(ui) (controls: list<HudControl> @max(256)) @doc("Replaces this plugin's list. Covers coordinates, day counter, boss bars, scoreboard, titles, and controls added by packs");
-op HudControlsGet = 0x9B81 @since(26) @hosts(client) @category(ui) -> (controls: list<HudControlInfo>);
+op HudControlsSet = 0x9B80 @since(26) @hosts(client) @category(ui) (controls: list<HudControl> @max(256)) @doc("Replaces this plugin's list. Covers boss bars, scoreboard, titles, and controls added by packs. Changing both boss_bars and its JSON control covers every boss bar");
+op HudControlsGet = 0x9B81 @since(26) @hosts(client) @category(ui) -> (controls: list<HudControlInfo>) @doc("The first call starts the collection and answers Unavailable; ask again some ticks later");
 op HotbarViewSet = 0x9B82 @since(26) @hosts(client) @category(ui) (view: HotbarView, ticks: i32) @doc("Presentation only; the selected slot of the game stays");
-op HudBarSet = 0x9B83 @since(26) @hosts(client) @category(ui) (bar: string @doc("xp, mount_jump, boss:<index>"), style: BarStyle, ticks: i32);
+op HudBarSet = 0x9B83 @since(26) @hosts(client) @category(ui) (bar: string @doc("xp, boss:<index>"), style: BarStyle, ticks: i32);
 op HudTextSet = 0x9B84 @since(26) @hosts(client) @category(ui) (control: string, text: string, ticks: i32) @doc("Replace the text of a HUD label. Empty restores it");
-op ScoreboardStyleSet = 0x9B85 @since(26) @hosts(client) @category(ui) (hideNumbers: bool, background: u32, header: u32, custom: bool, maxLines: i32);
+op ScoreboardStyleSet = 0x9B85 @since(26) @hosts(client) @category(ui) (hideNumbers: bool, background: u32, header: u32, custom: bool @doc("use the two colours"), maxLines: i32);
 op ActionBarSet = 0x9B86 @since(26) @hosts(client) @category(ui) (text: string, stayMs: u32, background: bool);
-op BossbarAdd = 0x9B87 @since(26) @hosts(client) @category(ui) (id: string, title: string, progress: f32, color: i32, notches: i32) @doc("Local boss bar. Create or replace");
+op BossbarAdd = 0x9B87 @since(26) @hosts(client) @category(ui) (id: string, title: string, progress: f32, color: i32, notches: i32) @doc("Local boss bar. Create or replace. notches is 0, 6, 10, 12 or 20");
 op BossbarDrop = 0x9B88 @since(26) @hosts(client) @category(ui) (id: string);
 
 # ---- 2D drawing ----
 enum LayerBlend: u8 @since(26) { Alpha = 0; Add = 1; Invert = 2 @doc("inverts what is below where the layer is white"); Multiply = 3; Screen = 4; Difference = 5; Replace = 6; }
 struct BlurRegion @since(26) { x: f32 @doc("framebuffer pixels"); y: f32; width: f32; height: f32; radius: f32 @doc("rounded corners"); strength: f32 @doc("blur radius in pixels"); tint: u32; saturation: f32 = 1; alpha: f32 = 1; }
-struct FontGlyph @since(26) { codepoint: u32; u0: f32; v0: f32; u1: f32; v1: f32; width: f32; height: f32; bearingX: f32; bearingY: f32; advance: f32; page: u32; }
+struct FontGlyph @since(26) { codepoint: u32; u0: f32; v0: f32; u1: f32; v1: f32; width: f32; height: f32; bearingX: f32; bearingY: f32 @doc("from the top of the line"); advance: f32; page: u32 @doc("gfx texture id"); }
 struct GameTextRun @since(26) { text: string; x: f32; y: f32; scale: f32 = 1; color: u32 = 0xFFFFFFFF; shadow: bool = true; align: f32 @doc("0 left, 0.5 centre, 1 right"); font: string @doc("empty is the game font of the active packs"); }
 struct DollView @since(26) {
     id: string @max(64); actor: u64 @doc("0 is the local player"); x: f32 @doc("framebuffer pixels"); y: f32; width: f32; height: f32; zoom: f32 = 1;
@@ -228,13 +228,13 @@ struct ItemIconRequest @since(26) { item: Item; x: f32; y: f32; size: f32; rotat
 op LayerBlendSet = 0x9B90 @since(26) @hosts(client) @category(gfx) (layer: string, blend: LayerBlend);
 op LayerClipSet = 0x9B91 @since(26) @hosts(client) @category(gfx) (layer: string, x: f32, y: f32, width: f32, height: f32, radius: f32) @doc("Rounded clip of a gfx or ui layer. Zero width removes it");
 op LayerTransformSet = 0x9B92 @since(26) @hosts(client) @category(gfx) @hot (layer: string, matrix: list<f32> @doc("a b c d tx ty"), alpha: f32) @doc("Move, scale, turn or fade a retained layer without sending it again");
-op LayerBlurSet = 0x9B93 @since(26) @hosts(client) @category(gfx) @hot (layer: string, regions: list<BlurRegion> @max(64)) @doc("Blur what lies below the layer inside these rectangles, before the layer is drawn");
-op GameTextDraw = 0x9B94 @since(26) @hosts(client) @category(gfx) @hot (layer: string, z: i32, runs: list<GameTextRun>) @doc("Text with formatting codes in the font of the game, in GUI pixels");
+op LayerBlurSet = 0x9B93 @since(26) @hosts(client) @category(gfx) @hot (layer: string, regions: list<BlurRegion> @max(64)) @doc("Blur what lies below the layer inside these rectangles, before the layer is drawn. Regions are framebuffer pixels, also for a ui layer");
+op GameTextDraw = 0x9B94 @since(26) @hosts(client) @category(gfx) @hot (layer: string, z: i32, runs: list<GameTextRun>) @doc("Text with formatting codes in the font of the game, in GUI pixels. An empty list clears it");
 op GameTextMeasure = 0x9B95 @since(26) @hosts(client) @category(gfx) (runs: list<GameTextRun>, wrapWidth: f32) -> (sizes: list<pair<f32, f32>>);
 op FontLoad = 0x9B96 @since(26) @hosts(client) @category(gfx) (name: string, path: string, size: f32) @doc("Font file of the plugin for GameTextRun");
 op FontGlyphsGet = 0x9B97 @since(26) @hosts(client) @category(gfx) (font: string, text: string) -> (glyphs: list<FontGlyph>, lineHeight: f32);
 op PackTextureUse = 0x9B98 @since(26) @hosts(client) @category(gfx) (path: string) -> (texture: u32, width: i32, height: i32, frames: i32) @doc("Texture of the active packs as a gfx texture. It follows pack changes");
-op ItemIconsDraw = 0x9B99 @since(26) @hosts(client) @category(gfx) @hot (layer: string, z: i32, icons: list<ItemIconRequest>) @doc("Items as the game draws them, 3D blocks and glint included");
+op ItemIconsDraw = 0x9B99 @since(26) @hosts(client) @category(gfx) @hot (layer: string, z: i32, icons: list<ItemIconRequest>) @doc("Items as the game draws them, 3D blocks and glint included, in GUI pixels. An empty list clears them");
 op DollSet = 0x9B9A @since(26) @hosts(client) @category(render) @hot (doll: DollView) @doc("Draw an actor into a rectangle of the screen. At most 16 per plugin");
 op DollClear = 0x9B9B @since(26) @hosts(client) @category(render) (id: string);
 op NativeDollSet = 0x9B9C @since(26) @hosts(client) @category(ui) (hidden: bool, dx: f32, dy: f32, scale: f32, yaw: f32, ticks: i32) @doc("The paper doll of the HUD");
@@ -243,10 +243,10 @@ struct EventFrameCaptured @since(26) { id: u32; width: i32; height: i32; rgba: b
 event FrameCaptured = 88 @since(26) @hosts(client) @category(gfx) EventFrameCaptured;
 
 # ---- Screens and transitions ----
-struct ScreenTransition @since(26) { openMs: u32; closeMs: u32; fade: bool = true; scaleFrom: f32 = 1; offsetX: f32; offsetY: f32; easing: string; fadeBackground: bool = true; }
+struct ScreenTransition @since(26) { openMs: u32; closeMs: u32; fade: bool = true; scaleFrom: f32 = 1; offsetX: f32; offsetY: f32; easing: string @doc("smooth, linear, sine, cubic, quint or out; empty is smooth"); fadeBackground: bool = true; }
 struct ScreenView @since(26) { alpha: f32 = 1; scale: f32 = 1; dx: f32; dy: f32; dim: f32 = -1 @doc("darkening behind the screen, negative keeps it"); blur: f32 = -1; }
 struct EventScreenTransition @since(26) { screen: Screen = None; route: string; opening: bool; server: bool @doc("form or container of the server"); }
-struct ScreenWidgetRect @since(26) { id: string; kind: i32; text: string; x: f32; y: f32; width: f32; height: f32; enabled: bool; hovered: bool; focused: bool; }
+struct ScreenWidgetRect @since(26) { id: string; kind: i32 @doc("0 other, 1 button, 2 slider, 3 slot, 4 control of JSON UI"); text: string; x: f32; y: f32; width: f32; height: f32; enabled: bool; hovered: bool; focused: bool; }
 op ScreenTransitionSet = 0x9BA0 @since(26) @hosts(client) @permission(Control) @category(ui) (screens: list<Screen> @doc("empty means all"), transition: ScreenTransition) @doc("Entrance and exit animation of native screens. Zero times remove it");
 op ScreenViewSet = 0x9BA1 @since(26) @hosts(client) @permission(Control) @category(ui) @hot (view: ScreenView, ticks: i32) @doc("Opacity and placement of the open screen, player model and items included");
 op ScreenWidgetsGet = 0x9BA2 @since(26) @hosts(client) @permission(Control) @category(ui) -> (widgets: list<ScreenWidgetRect>) @doc("Interactive widgets of the open screen; typed text is left out");
@@ -262,7 +262,7 @@ event ScreenTransitioned = 89 @since(26) @hosts(client) @category(ui) EventScree
 
 # ---- Sky, fog, water, weather and post effects ----
 struct SkyStyle @since(26) {
-    fields: SkyFields; sky: u32; horizon: u32; sunset: u32; sun: u32; moon: u32; stars: f32 = 1; moonPhase: i32 = -1; sunSize: f32 = 1; moonSize: f32 = 1; celestialAngle: f32;
+    fields: SkyFields; sky: u32; horizon: u32; sunset: u32; sun: u32; moon: u32; stars: f32 = 1; moonPhase: i32 = -1; sunSize: f32 = 1; moonSize: f32 = 1; celestialAngle: f32 @doc("degrees from noon");
     cloudColor: u32; cloudHeight: f32; cloudOpacity: f32 = 1; cloudSpeed: f32 = 1; cloudThickness: f32 = 1;
 }
 flags SkyField: u32 @since(26) {
@@ -276,32 +276,32 @@ struct AmbientDust @since(26) { ash: f32; whiteAsh: f32; crimsonSpores: f32; war
 struct FogState @since(26) { medium: i32 @doc("0 air, 1 water, 2 lava, 3 powder snow"); color: u32; start: f32; end: f32; density: f32; }
 struct ColorGrade @since(26) {
     hue: f32 @unit(degrees); hueSpeed: f32 @doc("degrees per second"); saturation: f32 = 1; brightness: f32 = 1; contrast: f32 = 1; gamma: f32 = 1; temperature: f32; tint: u32 = 0xFFFFFFFF;
-    vignette: f32; vignetteColor: u32; vignetteSoftness: f32 = 0.5; bloom: f32; sharpen: f32; grain: f32; chromatic: f32; pixelate: f32; motionBlur: f32; includeUi: bool; includeHand: bool = true;
+    vignette: f32; vignetteColor: u32; vignetteSoftness: f32 = 0.5; bloom: f32; sharpen: f32; grain: f32; chromatic: f32; pixelate: f32; motionBlur: f32; includeUi: bool @doc("needs includeHand"); includeHand: bool = true;
 }
 op SkyStyleSet = 0x9BB0 @since(26) @hosts(client) @category(render) (style: SkyStyle, ticks: i32) @doc("Only the chosen fields change");
 op LiquidStyleSet = 0x9BB1 @since(26) @hosts(client) @category(render) (lava: bool, style: LiquidStyle, ticks: i32);
 op FoliageStyleSet = 0x9BB2 @since(26) @hosts(client) @category(render) (style: FoliageStyle, ticks: i32);
 op AmbientDustSet = 0x9BB3 @since(26) @hosts(client) @category(render) (dust: AmbientDust, ticks: i32);
 op FogStateGet = 0x9BB4 @since(26) @hosts(client) @category(render) -> FogState @doc("Fog of the last frame before overrides of plugins");
-op FogDensitySet = 0x9BB5 @since(26) @hosts(client) @category(render) (factor: f32, height: f32, ticks: i32) @doc("Multiply the fog of the game; height adds ground fog up to that level");
+op FogDensitySet = 0x9BB5 @since(26) @hosts(client) @category(render) (factor: f32, height: f32, ticks: i32) @doc("Multiply the fog of the game; height adds ground fog up to that level, 0 adds none");
 op ColorGradeSet = 0x9BB6 @since(26) @hosts(client) @category(render) (grade: ColorGrade, ticks: i32);
 op BlockTintSet = 0x9BB7 @since(26) @hosts(client) @category(render) (tints: list<pair<string, u32>> @max(1024)) @doc("Colour multiplied with blocks by name, custom blocks included. Replaces the previous list");
 op LightmapSet = 0x9BB8 @since(26) @hosts(client) @category(render) (rgba: bytes @doc("16 by 16 RGBA: block light across, sky light down; empty restores it"), ticks: i32);
 
 # ---- What is rendered ----
-struct RenderSwitches @since(26) @doc("false leaves it out of the picture") {
+struct RenderSwitches @since(26) @doc("false leaves it out of the picture. A game ignores switches for things it does not draw") {
     blockEntities: bool = true; particles: bool = true; vignette: bool = true; clouds: bool = true; sky: bool = true; weather: bool = true; entityShadows: bool = true; nameTags: bool = true;
     fireOverlay: bool = true; pumpkinOverlay: bool = true; liquidOverlay: bool = true; portalOverlay: bool = true; totemEffect: bool = true; hand: bool = true; enchantGlint: bool = true; armor: bool = true;
     itemFrames: bool = true; signsText: bool = true; beaconBeams: bool = true; breakParticles: bool = true; droppedItems: bool = true; arrowsInPlayers: bool = true;
 }
-struct RenderLimits @since(26) @doc("negative keeps the option of the player") {
+struct RenderLimits @since(26) @doc("negative keeps the option of the player. particles is 0 to 200 percent, fireHeight 1 is usual") {
     entityDistance: f32 = -1; blockEntityDistance: f32 = -1; nameTagDistance: f32 = -1; particles: i32 = -1; textureFps: f32 = -1 @doc("rate of animated textures, 0 stops them"); fireHeight: f32 = -1; overlayAlpha: f32 = -1;
 }
 struct HandAxes @since(26) {
     scaleX: f32 = 1; scaleY: f32 = 1; scaleZ: f32 = 1; offX: f32 = 1 @doc("scale of the off hand item"); offY: f32 = 1; offZ: f32 = 1; swingSpeed: f32 = 1; swingAngle: f32 = 1; equip: bool = true; bob: f32 = 1; sway: f32 = 1;
 }
 enum HandUsePose: u8 @since(26) { Default = 0; SwordBlock = 1; Eat = 2; Bow = 3; None = 4; }
-struct GlintStyle @since(26) { color: u32; uiColor: u32; armorColor: u32; speed: f32 = 1; scale: f32 = 1; strength: f32 = 1; texture: string; }
+struct GlintStyle @since(26) { color: u32 @doc("0 keeps the colour of the game"); uiColor: u32; armorColor: u32; speed: f32 = 1; scale: f32 = 1; strength: f32 = 1; texture: string; }
 struct ActorMaterial @since(26) {
     actor: u64 @doc("0 is the local player"); type: string @doc("every actor of this type when set"); overlay: u32; overlayAmount: f32; outline: bool; outlineColor: u32; outlineWidth: f32 = 1; throughWalls: bool;
     alpha: f32 = 1; fullbright: bool; wireframe: bool; texture: u32 @doc("gfx texture id, 0 keeps it"); ticks: i32;
@@ -310,9 +310,9 @@ struct NameTagStyle @since(26) { actor: u64; text: string; hidden: bool; self: b
 struct WorldText @since(26) { id: string @max(64); text: string; x: f64; y: f64; z: f64; actor: u64 @doc("coordinates are an offset when set"); scale: f32 = 1; color: u32 = 0xFFFFFFFF; background: u32; billboard: bool = true; yaw: f32; pitch: f32; throughWalls: bool; maxDistance: f32; ticks: i32; }
 struct WorldItem @since(26) { id: string @max(64); item: Item; x: f64; y: f64; z: f64; yaw: f32; pitch: f32; roll: f32; scale: f32 = 1; light: i32 = -1; ticks: i32; }
 struct GhostBlock @since(26) { x: i32; y: i32; z: i32; name: string; color: u32 = 0x80FFFFFF; }
-op RenderSwitchesSet = 0x9BC0 @since(26) @hosts(client) @category(render) (switches: RenderSwitches) @doc("Something is drawn only when no plugin turned it off");
-op RenderLimitsSet = 0x9BC1 @since(26) @hosts(client) @category(render) (limits: RenderLimits);
-op ParticleFilterSet = 0x9BC2 @since(26) @hosts(client) @category(render) (hidden: list<string>, multipliers: list<pair<string, f32>>) @doc("Particle effects by name; * is the default for the rest");
+op RenderSwitchesSet = 0x9BC0 @since(26) @hosts(client) @category(render) (switches: RenderSwitches) @doc("Something is drawn only when no plugin turned it off. The defaults clear it");
+op RenderLimitsSet = 0x9BC1 @since(26) @hosts(client) @category(render) (limits: RenderLimits) @doc("The defaults clear it");
+op ParticleFilterSet = 0x9BC2 @since(26) @hosts(client) @category(render) (hidden: list<string>, multipliers: list<pair<string, f32>>) @doc("Particle effects by name; * is the default for the rest and for bursts without a name");
 op ActorFilterSet = 0x9BC3 @since(26) @hosts(client) @category(render) (hiddenTypes: list<string>, hiddenActors: list<u64>) @doc("Not drawn; they still exist and can be hit");
 op HandAxesSet = 0x9BC4 @since(26) @hosts(client) @category(render) (axes: HandAxes, ticks: i32);
 op HandUsePoseSet = 0x9BC5 @since(26) @hosts(client) @category(render) (item: string @doc("item name, or a tag such as #swords"), pose: HandUsePose, active: bool) @doc("Pose of a used item in first and third person. active holds the pose without using the item");
@@ -332,7 +332,7 @@ op ActorArmorSet = 0x9BD1 @since(26) @hosts(client) @category(render) (actor: u6
 # ---- Combat feedback, actors and world events ----
 struct EventActorHurt @since(26) { actor: u64; attacker: u64 @doc("0 when the server does not say"); own: bool; critical: bool; x: f64; y: f64; z: f64; }
 struct EventActorEffect @since(26) { name: string; levelEvent: i32; data: i32; x: f64; y: f64; z: f64; actor: u64; count: i32; fromServer: bool; }
-struct EventSoundStarting @since(26) { id: u64; name: string; x: f64; y: f64; z: f64; volume: f32; pitch: f32; actor: u64; category: AudioCategory; fromServer: bool; }
+struct EventSoundStarting @since(26) { id: u64; name: string; x: f64; y: f64; z: f64; volume: f32; pitch: f32; actor: u64 @doc("0 when the game does not know it"); category: AudioCategory; fromServer: bool; }
 struct EventLocalAttack @since(26) { actor: u64; x: f64 @doc("where the ray met the box"); y: f64; z: f64; reach: f32; critical: bool; sprinting: bool; }
 struct EventPotion @since(26) { actor: u64; effect: EffectId; amplifier: i32; ticks: i32; added: bool; }
 struct EventTotem @since(26) { actor: u64; self: bool; }
@@ -385,7 +385,7 @@ event KnockbackReceived = 103 @since(26) @hosts(client) @category(player) EventK
 # ---- Packs, options, servers, skins ----
 struct PixelImage @since(26) @doc("RGBA, 8 bits each, top row first; empty when there is none") { width: i32; height: i32; rgba: bytes; }
 struct PackDetails @since(26) { id: string; name: string; description: string; version: string; uuid: string; subpack: string; active: bool; server: bool; icon: bool; bytes: u64; }
-struct ServerListEntry @since(26) { id: string @doc("empty adds a new one"); name: string; address: string; port: i32; java: bool; }
+struct ServerListEntry @since(26) { id: string @doc("empty adds a new one; changes with the address"); name: string; address: string; port: i32; java: bool; }
 struct OptionInfo @since(26) { key: string; label: string; kind: SettingKind; low: f64; high: f64; step: f64; choices: list<string>; value: string; fallback: string; }
 struct SkinDetails @since(26) { found: bool; slim: bool; cape: bool; persona: bool; width: i32; height: i32; geometry: string; }
 struct EventOptionChanged @since(26) { key: string; from: string; to: string; }
@@ -399,7 +399,7 @@ op ServerListGet = 0x9C06 @since(26) @hosts(client) @permission(Control) @catego
 op ServerListSet = 0x9C07 @since(26) @hosts(client) @permission(Control) @category(network) (entry: ServerListEntry, remove: bool) -> (id: string);
 op SkinDetailsGet = 0x9C08 @since(26) @hosts(client) @category(entity) (actor: u64) -> SkinDetails;
 op SkinImageGet = 0x9C09 @since(26) @hosts(client) @category(entity) (uuid: string @doc("of a listed player; empty is the local player"), part: string @doc("skin, cape, face or face_hat")) -> PixelImage;
-op TabListStyleSet = 0x9C0A @since(26) @hosts(client) @category(ui) (header: string, footer: string, columns: i32, faces: bool, latencyNumbers: bool) @doc("Empty text and 0 columns keep what the server sent");
+op TabListStyleSet = 0x9C0A @since(26) @hosts(client) @category(ui) (header: string, footer: string, columns: i32, faces: bool, latencyNumbers: bool) @doc("Empty text and 0 columns keep what the server sent. faces false hides the faces");
 event OptionChanged = 104 @since(26) @hosts(client) @category(options) EventOptionChanged;
 
 # ---- System, media, narration ----
