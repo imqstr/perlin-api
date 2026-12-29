@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 24;
+    inline constexpr uint32_t kSchemaVersion = 25;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 24;
+    inline constexpr uint32_t kApiRevision = 25;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -452,6 +452,13 @@ namespace perlin::abi {
         None = 0,
         Fullscreen = uint32_t{1} << 0,
         Title = uint32_t{1} << 1,
+    };
+
+    enum class PrecipitationKind : int32_t {
+        Default = 0,
+        Clear = 1,
+        Rain = 2,
+        Snow = 3,
     };
 
     enum class GpuFormat : uint8_t {
@@ -2404,6 +2411,13 @@ namespace perlin::abi {
         bool applyArmor = true;
         std::string texture;
         int32_t ticks = 0;
+    };
+
+    struct ClientPrecipitationData {
+        bool enabled = false;
+        PrecipitationKind kind = PrecipitationKind::Default;
+        float intensity = 1.0f;
+        int32_t ticks = 2;
     };
 
     struct ApiInfoResponse {

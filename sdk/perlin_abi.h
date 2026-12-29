@@ -174,9 +174,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 24
+#define PERLIN_SCHEMA_VERSION 25
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (24u)
+#define PERLIN_API_REVISION (25u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -619,6 +619,13 @@ enum {
     PERLIN_WINDOW_FIELD_FULLSCREEN = (1u << 0),
     PERLIN_WINDOW_FIELD_TITLE = (1u << 1),
 };
+typedef int32_t PerlinPrecipitationKind;
+enum {
+    PERLIN_PRECIPITATION_KIND_DEFAULT = 0,
+    PERLIN_PRECIPITATION_KIND_CLEAR = 1,
+    PERLIN_PRECIPITATION_KIND_RAIN = 2,
+    PERLIN_PRECIPITATION_KIND_SNOW = 3,
+};
 typedef uint8_t PerlinGpuFormat;
 enum {
     PERLIN_GPU_FORMAT_NONE = 0,
@@ -1012,6 +1019,7 @@ enum PerlinOpId {
     PERLIN_OP_HOTBAR_SELECTION_OVERRIDE = 0x10B9,
     PERLIN_OP_DISCORD_PRESENCE_SET = 0x10BA,
     PERLIN_OP_GLINT_OVERRIDE = 0x10BB,
+    PERLIN_OP_CLIENT_PRECIPITATION = 0x10BC,
     PERLIN_OP_SOCKET_OPEN = 0x1100,
     PERLIN_OP_SOCKET_SEND = 0x1101,
     PERLIN_OP_SOCKET_CLOSE = 0x1102,
@@ -1707,6 +1715,7 @@ typedef struct PerlinHudTransform PerlinHudTransform;
 typedef struct PerlinHotbarSelectionData PerlinHotbarSelectionData;
 typedef struct PerlinDiscordPresenceData PerlinDiscordPresenceData;
 typedef struct PerlinGlintOverrideData PerlinGlintOverrideData;
+typedef struct PerlinClientPrecipitationData PerlinClientPrecipitationData;
 typedef struct PerlinApiInfoResponse PerlinApiInfoResponse;
 typedef struct PerlinItemInfoRequest PerlinItemInfoRequest;
 typedef struct PerlinItemNamesResponse PerlinItemNamesResponse;
@@ -3749,6 +3758,12 @@ struct PerlinGlintOverrideData {
     uint8_t applyItems;
     uint8_t applyArmor;
     perlin_str texture;
+    int32_t ticks;
+};
+struct PerlinClientPrecipitationData {
+    uint8_t enabled;
+    PerlinPrecipitationKind kind;
+    float intensity;
     int32_t ticks;
 };
 struct PerlinApiInfoResponse {
@@ -7003,6 +7018,8 @@ static inline void perlin_write_DiscordPresenceData(perlin_writer* w, const Perl
 static inline void perlin_read_DiscordPresenceData(perlin_reader* r, PerlinDiscordPresenceData* v, perlin_arena* a);
 static inline void perlin_write_GlintOverrideData(perlin_writer* w, const PerlinGlintOverrideData* v);
 static inline void perlin_read_GlintOverrideData(perlin_reader* r, PerlinGlintOverrideData* v, perlin_arena* a);
+static inline void perlin_write_ClientPrecipitationData(perlin_writer* w, const PerlinClientPrecipitationData* v);
+static inline void perlin_read_ClientPrecipitationData(perlin_reader* r, PerlinClientPrecipitationData* v, perlin_arena* a);
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v);
 static inline void perlin_read_ApiInfoResponse(perlin_reader* r, PerlinApiInfoResponse* v, perlin_arena* a);
 static inline void perlin_write_ItemInfoRequest(perlin_writer* w, const PerlinItemInfoRequest* v);
@@ -12291,6 +12308,23 @@ static inline void perlin_read_GlintOverrideData(perlin_reader* r, PerlinGlintOv
     v->applyItems = (uint8_t)perlin_r_u8(r);
     v->applyArmor = (uint8_t)perlin_r_u8(r);
     v->texture = perlin_r_str(r);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_ClientPrecipitationData(perlin_writer* w, const PerlinClientPrecipitationData* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->enabled));
+    perlin_w_i32(w, (int32_t)(v->kind));
+    perlin_w_f32(w, (float)(v->intensity));
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_ClientPrecipitationData(perlin_reader* r, PerlinClientPrecipitationData* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->enabled = (uint8_t)perlin_r_u8(r);
+    v->kind = (PerlinPrecipitationKind)perlin_r_i32(r);
+    v->intensity = (float)perlin_r_f32(r);
     v->ticks = (int32_t)perlin_r_i32(r);
 }
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v) {
@@ -24120,6 +24154,19 @@ static inline int32_t perlin_glint_override(const PerlinGlintOverrideData* in, p
     a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
     perlin_reader rb_;
     int32_t rc_ = perlin_invoke(PERLIN_OP_GLINT_OVERRIDE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_client_precipitation(const PerlinClientPrecipitationData* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ClientPrecipitationData(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CLIENT_PRECIPITATION, &wb_, &rb_, a);
     if (rc_ < 0) return rc_;
     return 0;
 }
