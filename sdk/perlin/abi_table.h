@@ -550,7 +550,6 @@
     X(LocalFormClose, 0x9B21, LocalFormCloseRequest, Nothing, None, Client) \
     X(FormButtonsGet, 0x9B22, FormButtonsGetRequest, FormButtonsGetResponse, Control, Client) \
     X(FormTextSet, 0x9B23, FormTextSetRequest, Nothing, Control, Client) \
-    X(FormReopen, 0x9B24, FormReopenRequest, FormReopenResponse, Control, Client) \
     X(GamepadList, 0x9B30, Nothing, GamepadListResponse, None, Client) \
     X(GamepadRumble, 0x9B31, GamepadRumbleRequest, Nothing, None, Client) \
     X(GamepadLight, 0x9B32, GamepadLightRequest, Nothing, None, Client) \

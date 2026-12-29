@@ -1640,9 +1640,6 @@ namespace perlin::api {
     inline ::perlin::Result<void> form_text_set(uint64_t token, std::string title, std::string body, std::vector<std::string> buttons) {
         return ::perlin::call<::perlin::abi::Op::FormTextSet>(::perlin::abi::FormTextSetRequest{token, std::move(title), std::move(body), std::move(buttons)});
     }
-    inline ::perlin::Result<::perlin::abi::FormReopenResponse> form_reopen() {
-        return ::perlin::call<::perlin::abi::Op::FormReopen>(::perlin::abi::FormReopenRequest{});
-    }
     inline ::perlin::Result<::perlin::abi::GamepadListResponse> gamepad_list() {
         return ::perlin::call<::perlin::abi::Op::GamepadList>();
     }

@@ -556,7 +556,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9B01 | PacketInterceptReplace | `perlin_packet_intercept_replace` | [PacketInterceptReplaceRequest](#packetinterceptreplacerequest) | - | client | Packets, Control | Inside PacketIntercept: deliver this in place of the original `@since(26)` `@category(network)` |
 | 0x9B02 | PacketInterceptAppend | `perlin_packet_intercept_append` | [PacketInterceptAppendRequest](#packetinterceptappendrequest) | - | client | Packets, Control | Inside PacketIntercept: deliver another packet of the same direction right before or after it `@since(26)` `@category(network)` |
 | 0x9B03 | PacketRuleSet | `perlin_packet_rule_set` | [PacketRuleSetRequest](#packetrulesetrequest) | - | client | Packets, Control | Create or replace a rule that runs in the client without a call per packet. At most 64 per plugin `@since(26)` `@category(network)` |
-| 0x9B04 | PacketRuleRemove | `perlin_packet_rule_remove` | [PacketRuleRemoveRequest](#packetruleremoverequest) | - | client | Packets, Control | Empty id removes all. flush delivers queued packets, otherwise they are discarded `@since(26)` `@category(network)` |
+| 0x9B04 | PacketRuleRemove | `perlin_packet_rule_remove` | [PacketRuleRemoveRequest](#packetruleremoverequest) | - | client | Packets, Control | Empty id removes all of this plugin. flush delivers queued packets, otherwise they are discarded `@since(26)` `@category(network)` |
 | 0x9B05 | PacketRuleList | `perlin_packet_rule_list` | - | [PacketRuleListResponse](#packetrulelistresponse) | client | Packets | `@since(26)` `@category(network)` |
 | 0x9B06 | PacketHeldList | `perlin_packet_held_list` | [PacketHeldListRequest](#packetheldlistrequest) | [PacketHeldListResponse](#packetheldlistresponse) | client | Packets, Control | `@since(26)` `@category(network)` |
 | 0x9B07 | PacketHeldRead | `perlin_packet_held_read` | [PacketHeldReadRequest](#packetheldreadrequest) | [PacketHeldReadResponse](#packetheldreadresponse) | client | Packets, Control | `@since(26)` `@category(network)` |
@@ -567,12 +567,11 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9B0C | PacketEncode | `perlin_packet_encode` | [PacketEncodeRequest](#packetencoderequest) | [PacketEncodeResponse](#packetencoderesponse) | client | Packets | Build a packet of the connected protocol version. Fields left out keep their wire default `@since(26)` `@category(network)` |
 | 0x9B0D | PacketFieldsSet | `perlin_packet_fields_set` | [PacketFieldsSetRequest](#packetfieldssetrequest) | [PacketFieldsSetResponse](#packetfieldssetresponse) | client | Packets | Change only the listed fields of an existing body `@since(26)` `@category(network)` |
 | 0x9B0E | PacketTypes | `perlin_packet_types` | - | [PacketTypesResponse](#packettypesresponse) | client | - | Packets of the connected protocol version `@since(26)` `@category(network)` |
-| 0x9B0F | PacketSendMany | `perlin_packet_send_many` | [PacketSendManyRequest](#packetsendmanyrequest) | - | client | Packets | Send or, with outgoing false and Control, inject up to 256 packets in one flush. Nothing is submitted when an entry is refused `@since(26)` `@category(network)` |
+| 0x9B0F | PacketSendMany | `perlin_packet_send_many` | [PacketSendManyRequest](#packetsendmanyrequest) | - | client | Packets | Send or, with outgoing false and Control, inject up to 256 packets in one flush. The arguments of all are checked before the first is submitted `@since(26)` `@category(network)` |
 | 0x9B20 | LocalFormShow | `perlin_local_form_show` | [LocalFormShowRequest](#localformshowrequest) | - | client | - | Open or replace a form of this plugin in the same screen that shows forms of servers. Nothing is sent `@since(26)` `@category(ui)` |
-| 0x9B21 | LocalFormClose | `perlin_local_form_close` | [LocalFormCloseRequest](#localformcloserequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B21 | LocalFormClose | `perlin_local_form_close` | [LocalFormCloseRequest](#localformcloserequest) | - | client | - | Raises no LocalFormAnswer `@since(26)` `@category(ui)` |
 | 0x9B22 | FormButtonsGet | `perlin_form_buttons_get` | [FormButtonsGetRequest](#formbuttonsgetrequest) | [FormButtonsGetResponse](#formbuttonsgetresponse) | client | Control | Buttons of the open server form with their pictures; press one with ClientFormChoose `@since(26)` `@category(ui)` |
-| 0x9B23 | FormTextSet | `perlin_form_text_set` | [FormTextSetRequest](#formtextsetrequest) | - | client | Control | Change what the open server form shows. The answer keeps the original indices `@since(26)` `@category(ui)` |
-| 0x9B24 | FormReopen | `perlin_form_reopen` | [FormReopenRequest](#formreopenrequest) | [FormReopenResponse](#formreopenresponse) | client | Control | Show the last server form again if it has not been answered `@since(26)` `@category(ui)` |
+| 0x9B23 | FormTextSet | `perlin_form_text_set` | [FormTextSetRequest](#formtextsetrequest) | - | client | Control | Change what the open server form shows. An empty title, body or list keeps the current one. The answer keeps the original indices `@since(26)` `@category(ui)` |
 | 0x9B30 | GamepadList | `perlin_gamepad_list` | - | [GamepadListResponse](#gamepadlistresponse) | client | - | `@since(26)` `@category(input)` |
 | 0x9B31 | GamepadRumble | `perlin_gamepad_rumble` | [GamepadRumbleRequest](#gamepadrumblerequest) | - | client | - | `@since(26)` `@category(input)` |
 | 0x9B32 | GamepadLight | `perlin_gamepad_light` | [GamepadLightRequest](#gamepadlightrequest) | - | client | - | `@since(26)` `@category(input)` |
@@ -7833,9 +7832,8 @@ One decoded value. Nested values use a path such as items.0.count
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | text | `string` |  |  |
-| image | `string` |  | pack texture path, https address, or gfx:<texture id> |
+| image | `string` |  | pack texture path or https address |
 | enabled | `bool` | true |  |
-| tooltip | `string` |  |  |
 
 ### LocalFormField
 
@@ -7849,9 +7847,8 @@ One decoded value. Nested values use a path such as items.0.count
 | low | `f64` | 0 |  |
 | high | `f64` | 0 |  |
 | step | `f64` | 0 |  |
-| number | `f64` | 0 |  |
+| number | `f64` | 0 | Slider value, or index of the choice |
 | enabled | `bool` | false |  |
-| tooltip | `string` |  |  |
 
 ### LocalFormSlot
 
@@ -7874,7 +7871,7 @@ One decoded value. Nested values use a path such as items.0.count
 | rows | `i32` | 0 | Chest: rows of nine slots, 1 to 6 |
 | slots | list&lt;[LocalFormSlot](#localformslot)&gt; |  |  |
 | canClose | `bool` | true |  |
-| packLayout | `bool` | true | let JSON UI of active packs lay it out like a form of the server |
+| packLayout | `bool` | true | let JSON UI of active packs lay it out like a form of the server. A chest always has the built-in look |
 
 ### EventLocalForm
 
@@ -7882,9 +7879,7 @@ One decoded value. Nested values use a path such as items.0.count
 |---|---|---|---|
 | id | `string` |  |  |
 | closed | `bool` |  |  |
-| button | `i32` | -1 | button or slot index |
-| right | `bool` |  |  |
-| shift | `bool` |  |  |
+| button | `i32` | -1 | index in buttons, or the slot of a chest |
 | fields | list&lt;[LocalFormField](#localformfield)&gt; |  | Custom: current state of every field |
 
 ### EventFormShown
@@ -7937,15 +7932,6 @@ One decoded value. Nested values use a path such as items.0.count
 | title | `string` |  |  |
 | body | `string` |  |  |
 | buttons | list&lt;`string`&gt; |  |  |
-
-### FormReopenRequest
-
-
-### FormReopenResponse
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| token | `u64` |  |  |
 
 ### GamepadState
 

@@ -449,7 +449,6 @@ namespace perlin::abi::host {
         virtual Result<void> OpLocalFormClose(Ctx&, const LocalFormCloseRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<FormButtonsGetResponse> OpFormButtonsGet(Ctx&, const FormButtonsGetRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpFormTextSet(Ctx&, const FormTextSetRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<FormReopenResponse> OpFormReopen(Ctx&, const FormReopenRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<GamepadListResponse> OpGamepadList(Ctx&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpGamepadRumble(Ctx&, const GamepadRumbleRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpGamepadLight(Ctx&, const GamepadLightRequest&) { return std::unexpected(Status::Unavailable); }
@@ -1030,7 +1029,6 @@ namespace perlin::abi::host {
             table.template Handle<Op::LocalFormClose>([this](Ctx& c, const LocalFormCloseRequest& r) { return OpLocalFormClose(c, r); });
             table.template Handle<Op::FormButtonsGet>([this](Ctx& c, const FormButtonsGetRequest& r) { return OpFormButtonsGet(c, r); });
             table.template Handle<Op::FormTextSet>([this](Ctx& c, const FormTextSetRequest& r) { return OpFormTextSet(c, r); });
-            table.template Handle<Op::FormReopen>([this](Ctx& c, const FormReopenRequest& r) { return OpFormReopen(c, r); });
             table.template Handle<Op::GamepadList>([this](Ctx& c) { return OpGamepadList(c); });
             table.template Handle<Op::GamepadRumble>([this](Ctx& c, const GamepadRumbleRequest& r) { return OpGamepadRumble(c, r); });
             table.template Handle<Op::GamepadLight>([this](Ctx& c, const GamepadLightRequest& r) { return OpGamepadLight(c, r); });

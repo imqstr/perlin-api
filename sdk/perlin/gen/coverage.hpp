@@ -448,7 +448,6 @@ inline constexpr std::uint32_t kClientOps[] = {
     0x9B21,
     0x9B22,
     0x9B23,
-    0x9B24,
     0x9B30,
     0x9B31,
     0x9B32,

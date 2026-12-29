@@ -4,11 +4,11 @@
 # ---- Packets: synchronous interception, rules, named fields, delivery out of order ----
 enum PacketDirection: u8 @since(26) { Incoming = 0; Outgoing = 1; }
 enum PacketRuleAction: u8 @since(26) {
-    Pass = 0 @doc("deliver it and report it");
+    Pass = 0 @doc("deliver it and skip the rules after this one");
     Drop = 1;
     Delay = 2 @doc("deliver it after delayMs, in order with the other packets of the same rule");
     Patch = 3 @doc("apply patches, then deliver it");
-    Hold = 4 @doc("queue it until PacketHeldRelease");
+    Hold = 4 @doc("queue it until PacketHeldRelease or the end of the rule, which delivers it");
     Duplicate = 5 @doc("deliver it, then deliver copies more");
 }
 struct PacketMatch @since(26) @doc("Matches when every byte of value, masked, equals the body at offset") {
@@ -43,7 +43,7 @@ op PacketInterceptSet = 0x9B00 @since(26) @hosts(client) @permission(Packets, Co
 op PacketInterceptReplace = 0x9B01 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64, id: u32, body: bytes) @doc("Inside PacketIntercept: deliver this in place of the original");
 op PacketInterceptAppend = 0x9B02 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64, before: bool, id: u32, body: bytes) @doc("Inside PacketIntercept: deliver another packet of the same direction right before or after it");
 op PacketRuleSet = 0x9B03 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: PacketRule) @doc("Create or replace a rule that runs in the client without a call per packet. At most 64 per plugin");
-op PacketRuleRemove = 0x9B04 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (id: string, flush: bool) @doc("Empty id removes all. flush delivers queued packets, otherwise they are discarded");
+op PacketRuleRemove = 0x9B04 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (id: string, flush: bool) @doc("Empty id removes all of this plugin. flush delivers queued packets, otherwise they are discarded");
 op PacketRuleList = 0x9B05 @since(26) @hosts(client) @permission(Packets) @category(network) -> (rules: list<PacketRuleState>);
 op PacketHeldList = 0x9B06 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: string, limit: u32) -> (entries: list<PacketHeldEntry>);
 op PacketHeldRead = 0x9B07 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64) -> (id: u32, body: bytes);
@@ -54,35 +54,34 @@ op PacketDecode = 0x9B0B @since(26) @hosts(client) @permission(Packets) @categor
 op PacketEncode = 0x9B0C @since(26) @hosts(client) @permission(Packets) @category(network) (direction: PacketDirection, name: string, fields: list<PacketField>) -> (id: u32, body: bytes) @doc("Build a packet of the connected protocol version. Fields left out keep their wire default");
 op PacketFieldsSet = 0x9B0D @since(26) @hosts(client) @permission(Packets) @category(network) (direction: PacketDirection, id: u32, body: bytes, fields: list<PacketField>) -> (body: bytes) @doc("Change only the listed fields of an existing body");
 op PacketTypes = 0x9B0E @since(26) @hosts(client) @category(network) -> (types: list<PacketTypeInfo>) @doc("Packets of the connected protocol version");
-op PacketSendMany = 0x9B0F @since(26) @hosts(client) @permission(Packets) @category(network) (packets: list<EventPacket>) @doc("Send or, with outgoing false and Control, inject up to 256 packets in one flush. Nothing is submitted when an entry is refused");
+op PacketSendMany = 0x9B0F @since(26) @hosts(client) @permission(Packets) @category(network) (packets: list<EventPacket>) @doc("Send or, with outgoing false and Control, inject up to 256 packets in one flush. The arguments of all are checked before the first is submitted");
 event PacketIntercept = 121 @since(26) @hosts(client) @cancellable @hot @category(network) EventPacketIntercept @doc("Raised synchronously before a chosen packet is delivered. Cancel drops it. Keep the handler short");
 event PacketRuleHit = 122 @since(26) @hosts(client) @hot @category(network) EventPacketRuleHit @doc("Raised on the plugin pump, at most once per rule and tick");
 
 # ---- Server style forms made by a plugin ----
 enum LocalFormKind: u8 @since(26) { Menu = 0; Message = 1; Custom = 2; Chest = 3 @doc("a grid of item slots with the look of a container"); }
-struct LocalFormButton @since(26) { text: string; image: string @doc("pack texture path, https address, or gfx:<texture id>"); enabled: bool = true; tooltip: string; }
+struct LocalFormButton @since(26) { text: string; image: string @doc("pack texture path or https address"); enabled: bool = true; }
 struct LocalFormField @since(26) {
     kind: FormElement = Label; label: string; placeholder: string; text: string; choices: list<string>;
-    low: f64 = 0; high: f64 = 0; step: f64 = 0; number: f64 = 0; enabled: bool = false; tooltip: string;
+    low: f64 = 0; high: f64 = 0; step: f64 = 0; number: f64 = 0 @doc("Slider value, or index of the choice"); enabled: bool = false;
 }
 struct LocalFormSlot @since(26) { slot: i32; item: Item; image: string @doc("drawn in place of the item when set"); }
 struct LocalForm @since(26) {
     id: string @max(64); kind: LocalFormKind = Menu; title: string; body: string;
     buttons: list<LocalFormButton> @max(1024); fields: list<LocalFormField> @max(256);
     rows: i32 = 0 @doc("Chest: rows of nine slots, 1 to 6"); slots: list<LocalFormSlot>;
-    canClose: bool = true; packLayout: bool = true @doc("let JSON UI of active packs lay it out like a form of the server");
+    canClose: bool = true; packLayout: bool = true @doc("let JSON UI of active packs lay it out like a form of the server. A chest always has the built-in look");
 }
 struct EventLocalForm @since(26) {
-    id: string; closed: bool; button: i32 = -1 @doc("button or slot index"); right: bool; shift: bool;
+    id: string; closed: bool; button: i32 = -1 @doc("index in buttons, or the slot of a chest");
     fields: list<LocalFormField> @doc("Custom: current state of every field");
 }
 struct EventFormShown @since(26) { token: u64; id: u32; kind: u32; title: string; }
 struct FormButtonDetail @since(26) { text: string; image: string; imageKind: string @doc("path, url or empty"); loaded: bool; }
 op LocalFormShow = 0x9B20 @since(26) @hosts(client) @category(ui) (form: LocalForm) @doc("Open or replace a form of this plugin in the same screen that shows forms of servers. Nothing is sent");
-op LocalFormClose = 0x9B21 @since(26) @hosts(client) @category(ui) (id: string);
+op LocalFormClose = 0x9B21 @since(26) @hosts(client) @category(ui) (id: string) @doc("Raises no LocalFormAnswer");
 op FormButtonsGet = 0x9B22 @since(26) @hosts(client) @permission(Control) @category(ui) (token: u64) -> (buttons: list<FormButtonDetail>) @doc("Buttons of the open server form with their pictures; press one with ClientFormChoose");
-op FormTextSet = 0x9B23 @since(26) @hosts(client) @permission(Control) @category(ui) (token: u64, title: string, body: string, buttons: list<string>) @doc("Change what the open server form shows. The answer keeps the original indices");
-op FormReopen = 0x9B24 @since(26) @hosts(client) @permission(Control) @category(ui) () -> (token: u64) @doc("Show the last server form again if it has not been answered");
+op FormTextSet = 0x9B23 @since(26) @hosts(client) @permission(Control) @category(ui) (token: u64, title: string, body: string, buttons: list<string>) @doc("Change what the open server form shows. An empty title, body or list keeps the current one. The answer keeps the original indices");
 event LocalFormAnswer = 123 @since(26) @hosts(client) @category(ui) EventLocalForm @doc("Only for the plugin that opened the form");
 event FormShown = 124 @since(26) @hosts(client) @cancellable @category(ui) EventFormShown @doc("A server form is about to open. Cancel to answer it as closed");
 

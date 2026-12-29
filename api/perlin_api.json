@@ -3628,7 +3628,7 @@
       {
        "name": "doc",
        "args": [
-        "deliver it and report it"
+        "deliver it and skip the rules after this one"
        ]
       }
      ]
@@ -3669,7 +3669,7 @@
       {
        "name": "doc",
        "args": [
-        "queue it until PacketHeldRelease"
+        "queue it until PacketHeldRelease or the end of the rule, which delivers it"
        ]
       }
      ]
@@ -34534,7 +34534,7 @@
       {
        "name": "doc",
        "args": [
-        "pack texture path, https address, or gfx:<texture id>"
+        "pack texture path or https address"
        ]
       }
      ]
@@ -34547,12 +34547,6 @@
       "value": true,
       "text": "true"
      },
-     "tags": []
-    },
-    {
-     "name": "tooltip",
-     "type": "string",
-     "default": null,
      "tags": []
     }
    ]
@@ -34646,7 +34640,14 @@
       "value": 0,
       "text": "0"
      },
-     "tags": []
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Slider value, or index of the choice"
+       ]
+      }
+     ]
     },
     {
      "name": "enabled",
@@ -34656,12 +34657,6 @@
       "value": false,
       "text": "false"
      },
-     "tags": []
-    },
-    {
-     "name": "tooltip",
-     "type": "string",
-     "default": null,
      "tags": []
     }
    ]
@@ -34838,7 +34833,7 @@
       {
        "name": "doc",
        "args": [
-        "let JSON UI of active packs lay it out like a form of the server"
+        "let JSON UI of active packs lay it out like a form of the server. A chest always has the built-in look"
        ]
       }
      ]
@@ -34881,22 +34876,10 @@
       {
        "name": "doc",
        "args": [
-        "button or slot index"
+        "index in buttons, or the slot of a chest"
        ]
       }
      ]
-    },
-    {
-     "name": "right",
-     "type": "bool",
-     "default": null,
-     "tags": []
-    },
-    {
-     "name": "shift",
-     "type": "bool",
-     "default": null,
-     "tags": []
     },
     {
      "name": "fields",
@@ -35089,25 +35072,6 @@
        "string"
       ]
      },
-     "default": null,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "name": "FormReopenRequest",
-   "synthetic": true,
-   "tags": [],
-   "fields": []
-  },
-  {
-   "name": "FormReopenResponse",
-   "synthetic": true,
-   "tags": [],
-   "fields": [
-    {
-     "name": "token",
-     "type": "u64",
      "default": null,
      "tags": []
     }
@@ -62917,7 +62881,7 @@
     {
      "name": "doc",
      "args": [
-      "Empty id removes all. flush delivers queued packets, otherwise they are discarded"
+      "Empty id removes all of this plugin. flush delivers queued packets, otherwise they are discarded"
      ]
     }
    ]
@@ -63385,7 +63349,7 @@
     {
      "name": "doc",
      "args": [
-      "Send or, with outgoing false and Control, inject up to 256 packets in one flush. Nothing is submitted when an entry is refused"
+      "Send or, with outgoing false and Control, inject up to 256 packets in one flush. The arguments of all are checked before the first is submitted"
      ]
     }
    ]
@@ -63452,6 +63416,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Raises no LocalFormAnswer"
      ]
     }
    ]
@@ -63539,51 +63509,7 @@
     {
      "name": "doc",
      "args": [
-      "Change what the open server form shows. The answer keeps the original indices"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "FormReopen",
-   "id": 39716,
-   "request": "FormReopenRequest",
-   "response": "FormReopenResponse",
-   "hosts": [
-    "client"
-   ],
-   "permissions": [
-    "Control"
-   ],
-   "tags": [
-    {
-     "name": "since",
-     "args": [
-      26
-     ]
-    },
-    {
-     "name": "hosts",
-     "args": [
-      "client"
-     ]
-    },
-    {
-     "name": "permission",
-     "args": [
-      "Control"
-     ]
-    },
-    {
-     "name": "category",
-     "args": [
-      "ui"
-     ]
-    },
-    {
-     "name": "doc",
-     "args": [
-      "Show the last server form again if it has not been answered"
+      "Change what the open server form shows. An empty title, body or list keeps the current one. The answer keeps the original indices"
      ]
     }
    ]

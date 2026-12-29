@@ -553,7 +553,6 @@ namespace perlin::abi {
         LocalFormClose = 0x9B21,
         FormButtonsGet = 0x9B22,
         FormTextSet = 0x9B23,
-        FormReopen = 0x9B24,
         GamepadList = 0x9B30,
         GamepadRumble = 0x9B31,
         GamepadLight = 0x9B32,
@@ -6281,16 +6280,6 @@ namespace perlin::abi {
         static constexpr std::string_view kName = "FormTextSet";
         static constexpr std::string_view kCategory = "ui";
     };
-    template <> struct OpSpec<Op::FormReopen> {
-        using Request = FormReopenRequest;
-        using Response = FormReopenResponse;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 26;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "FormReopen";
-        static constexpr std::string_view kCategory = "ui";
-    };
     template <> struct OpSpec<Op::GamepadList> {
         using Request = Nothing;
         using Response = GamepadListResponse;
@@ -9265,7 +9254,6 @@ namespace perlin::abi {
         case Op::LocalFormClose: return OpSpec<Op::LocalFormClose>::kPermission;
         case Op::FormButtonsGet: return OpSpec<Op::FormButtonsGet>::kPermission;
         case Op::FormTextSet: return OpSpec<Op::FormTextSet>::kPermission;
-        case Op::FormReopen: return OpSpec<Op::FormReopen>::kPermission;
         case Op::GamepadList: return OpSpec<Op::GamepadList>::kPermission;
         case Op::GamepadRumble: return OpSpec<Op::GamepadRumble>::kPermission;
         case Op::GamepadLight: return OpSpec<Op::GamepadLight>::kPermission;
@@ -9953,7 +9941,6 @@ namespace perlin::abi {
         case Op::LocalFormClose: return Hosts::Client;
         case Op::FormButtonsGet: return Hosts::Client;
         case Op::FormTextSet: return Hosts::Client;
-        case Op::FormReopen: return Hosts::Client;
         case Op::GamepadList: return Hosts::Client;
         case Op::GamepadRumble: return Hosts::Client;
         case Op::GamepadLight: return Hosts::Client;
@@ -10766,7 +10753,6 @@ namespace perlin::abi {
         case Op::LocalFormClose: return "LocalFormClose";
         case Op::FormButtonsGet: return "FormButtonsGet";
         case Op::FormTextSet: return "FormTextSet";
-        case Op::FormReopen: return "FormReopen";
         case Op::GamepadList: return "GamepadList";
         case Op::GamepadRumble: return "GamepadRumble";
         case Op::GamepadLight: return "GamepadLight";
@@ -11704,7 +11690,6 @@ namespace perlin::abi {
         case Op::LocalFormClose: return "local_form_close";
         case Op::FormButtonsGet: return "form_buttons_get";
         case Op::FormTextSet: return "form_text_set";
-        case Op::FormReopen: return "form_reopen";
         case Op::GamepadList: return "gamepad_list";
         case Op::GamepadRumble: return "gamepad_rumble";
         case Op::GamepadLight: return "gamepad_light";
@@ -11969,7 +11954,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 682> kAllOps = {
+    inline constexpr std::array<Op, 681> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -12516,7 +12501,6 @@ namespace perlin::abi {
         Op::LocalFormClose,
         Op::FormButtonsGet,
         Op::FormTextSet,
-        Op::FormReopen,
         Op::GamepadList,
         Op::GamepadRumble,
         Op::GamepadLight,

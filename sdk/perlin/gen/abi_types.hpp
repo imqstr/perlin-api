@@ -5837,7 +5837,6 @@ namespace perlin::abi {
         std::string text;
         std::string image;
         bool enabled = true;
-        std::string tooltip;
     };
 
     struct LocalFormField {
@@ -5851,7 +5850,6 @@ namespace perlin::abi {
         double step = 0;
         double number = 0;
         bool enabled = false;
-        std::string tooltip;
     };
 
     struct LocalFormSlot {
@@ -5877,8 +5875,6 @@ namespace perlin::abi {
         std::string id;
         bool closed{};
         int32_t button = -1;
-        bool right{};
-        bool shift{};
         std::vector<LocalFormField> fields;
     };
 
@@ -5917,13 +5913,6 @@ namespace perlin::abi {
         std::string title;
         std::string body;
         std::vector<std::string> buttons;
-    };
-
-    struct FormReopenRequest {
-    };
-
-    struct FormReopenResponse {
-        uint64_t token{};
     };
 
     struct GamepadState {

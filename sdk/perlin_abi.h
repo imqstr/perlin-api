@@ -1484,7 +1484,6 @@ enum PerlinOpId {
     PERLIN_OP_LOCAL_FORM_CLOSE = 0x9B21,
     PERLIN_OP_FORM_BUTTONS_GET = 0x9B22,
     PERLIN_OP_FORM_TEXT_SET = 0x9B23,
-    PERLIN_OP_FORM_REOPEN = 0x9B24,
     PERLIN_OP_GAMEPAD_LIST = 0x9B30,
     PERLIN_OP_GAMEPAD_RUMBLE = 0x9B31,
     PERLIN_OP_GAMEPAD_LIGHT = 0x9B32,
@@ -2500,8 +2499,6 @@ typedef struct PerlinLocalFormCloseRequest PerlinLocalFormCloseRequest;
 typedef struct PerlinFormButtonsGetRequest PerlinFormButtonsGetRequest;
 typedef struct PerlinFormButtonsGetResponse PerlinFormButtonsGetResponse;
 typedef struct PerlinFormTextSetRequest PerlinFormTextSetRequest;
-typedef struct PerlinFormReopenRequest PerlinFormReopenRequest;
-typedef struct PerlinFormReopenResponse PerlinFormReopenResponse;
 typedef struct PerlinGamepadState PerlinGamepadState;
 typedef struct PerlinEventGamepadInput PerlinEventGamepadInput;
 typedef struct PerlinTouchPoint PerlinTouchPoint;
@@ -7175,7 +7172,6 @@ struct PerlinLocalFormButton {
     perlin_str text;
     perlin_str image;
     uint8_t enabled;
-    perlin_str tooltip;
 };
 struct PerlinLocalFormField {
     PerlinFormElement kind;
@@ -7188,7 +7184,6 @@ struct PerlinLocalFormField {
     double step;
     double number;
     uint8_t enabled;
-    perlin_str tooltip;
 };
 struct PerlinLocalFormSlot {
     int32_t slot;
@@ -7211,8 +7206,6 @@ struct PerlinEventLocalForm {
     perlin_str id;
     uint8_t closed;
     int32_t button;
-    uint8_t right;
-    uint8_t shift;
     PerlinList_LocalFormField fields;
 };
 struct PerlinEventFormShown {
@@ -7244,12 +7237,6 @@ struct PerlinFormTextSetRequest {
     perlin_str title;
     perlin_str body;
     PerlinList_Str buttons;
-};
-struct PerlinFormReopenRequest {
-    uint8_t unused_;
-};
-struct PerlinFormReopenResponse {
-    uint64_t token;
 };
 struct PerlinGamepadState {
     int32_t index;
@@ -10273,10 +10260,6 @@ static inline void perlin_write_FormButtonsGetResponse(perlin_writer* w, const P
 static inline void perlin_read_FormButtonsGetResponse(perlin_reader* r, PerlinFormButtonsGetResponse* v, perlin_arena* a);
 static inline void perlin_write_FormTextSetRequest(perlin_writer* w, const PerlinFormTextSetRequest* v);
 static inline void perlin_read_FormTextSetRequest(perlin_reader* r, PerlinFormTextSetRequest* v, perlin_arena* a);
-static inline void perlin_write_FormReopenRequest(perlin_writer* w, const PerlinFormReopenRequest* v);
-static inline void perlin_read_FormReopenRequest(perlin_reader* r, PerlinFormReopenRequest* v, perlin_arena* a);
-static inline void perlin_write_FormReopenResponse(perlin_writer* w, const PerlinFormReopenResponse* v);
-static inline void perlin_read_FormReopenResponse(perlin_reader* r, PerlinFormReopenResponse* v, perlin_arena* a);
 static inline void perlin_write_GamepadState(perlin_writer* w, const PerlinGamepadState* v);
 static inline void perlin_read_GamepadState(perlin_reader* r, PerlinGamepadState* v, perlin_arena* a);
 static inline void perlin_write_EventGamepadInput(perlin_writer* w, const PerlinEventGamepadInput* v);
@@ -23348,7 +23331,6 @@ static inline void perlin_write_LocalFormButton(perlin_writer* w, const PerlinLo
     perlin_w_str(w, v->text);
     perlin_w_str(w, v->image);
     perlin_w_u8(w, (uint8_t)(v->enabled));
-    perlin_w_str(w, v->tooltip);
 }
 static inline void perlin_read_LocalFormButton(perlin_reader* r, PerlinLocalFormButton* v, perlin_arena* a) {
     (void)r;
@@ -23357,7 +23339,6 @@ static inline void perlin_read_LocalFormButton(perlin_reader* r, PerlinLocalForm
     v->text = perlin_r_str(r);
     v->image = perlin_r_str(r);
     v->enabled = (uint8_t)perlin_r_u8(r);
-    v->tooltip = perlin_r_str(r);
 }
 static inline void perlin_write_LocalFormField(perlin_writer* w, const PerlinLocalFormField* v) {
     (void)w;
@@ -23372,7 +23353,6 @@ static inline void perlin_write_LocalFormField(perlin_writer* w, const PerlinLoc
     perlin_w_f64(w, (double)(v->step));
     perlin_w_f64(w, (double)(v->number));
     perlin_w_u8(w, (uint8_t)(v->enabled));
-    perlin_w_str(w, v->tooltip);
 }
 static inline void perlin_read_LocalFormField(perlin_reader* r, PerlinLocalFormField* v, perlin_arena* a) {
     (void)r;
@@ -23388,7 +23368,6 @@ static inline void perlin_read_LocalFormField(perlin_reader* r, PerlinLocalFormF
     v->step = (double)perlin_r_f64(r);
     v->number = (double)perlin_r_f64(r);
     v->enabled = (uint8_t)perlin_r_u8(r);
-    v->tooltip = perlin_r_str(r);
 }
 static inline void perlin_write_LocalFormSlot(perlin_writer* w, const PerlinLocalFormSlot* v) {
     (void)w;
@@ -23440,8 +23419,6 @@ static inline void perlin_write_EventLocalForm(perlin_writer* w, const PerlinEve
     perlin_w_str(w, v->id);
     perlin_w_u8(w, (uint8_t)(v->closed));
     perlin_w_i32(w, (int32_t)(v->button));
-    perlin_w_u8(w, (uint8_t)(v->right));
-    perlin_w_u8(w, (uint8_t)(v->shift));
     perlin_write_List_LocalFormField(w, &v->fields);
 }
 static inline void perlin_read_EventLocalForm(perlin_reader* r, PerlinEventLocalForm* v, perlin_arena* a) {
@@ -23451,8 +23428,6 @@ static inline void perlin_read_EventLocalForm(perlin_reader* r, PerlinEventLocal
     v->id = perlin_r_str(r);
     v->closed = (uint8_t)perlin_r_u8(r);
     v->button = (int32_t)perlin_r_i32(r);
-    v->right = (uint8_t)perlin_r_u8(r);
-    v->shift = (uint8_t)perlin_r_u8(r);
     perlin_read_List_LocalFormField(r, &v->fields, a);
 }
 static inline void perlin_write_EventFormShown(perlin_writer* w, const PerlinEventFormShown* v) {
@@ -23549,26 +23524,6 @@ static inline void perlin_read_FormTextSetRequest(perlin_reader* r, PerlinFormTe
     v->title = perlin_r_str(r);
     v->body = perlin_r_str(r);
     perlin_read_List_Str(r, &v->buttons, a);
-}
-static inline void perlin_write_FormReopenRequest(perlin_writer* w, const PerlinFormReopenRequest* v) {
-    (void)w;
-    (void)v;
-}
-static inline void perlin_read_FormReopenRequest(perlin_reader* r, PerlinFormReopenRequest* v, perlin_arena* a) {
-    (void)r;
-    (void)a;
-    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
-}
-static inline void perlin_write_FormReopenResponse(perlin_writer* w, const PerlinFormReopenResponse* v) {
-    (void)w;
-    (void)v;
-    perlin_w_u64(w, (uint64_t)(v->token));
-}
-static inline void perlin_read_FormReopenResponse(perlin_reader* r, PerlinFormReopenResponse* v, perlin_arena* a) {
-    (void)r;
-    (void)a;
-    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
-    v->token = (uint64_t)perlin_r_u64(r);
 }
 static inline void perlin_write_GamepadState(perlin_writer* w, const PerlinGamepadState* v) {
     (void)w;
@@ -37020,21 +36975,6 @@ static inline int32_t perlin_form_text_set(const PerlinFormTextSetRequest* in, p
     int32_t rc_ = perlin_invoke(PERLIN_OP_FORM_TEXT_SET, &wb_, &rb_, a);
     if (rc_ < 0) return rc_;
     return 0;
-}
-static inline int32_t perlin_form_reopen(const PerlinFormReopenRequest* in, PerlinFormReopenResponse* out, perlin_arena* a) {
-    size_t mark_ = a->used;
-    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
-    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
-    perlin_writer* w = &wb_;
-    perlin_write_FormReopenRequest(w, &(*in));
-    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
-    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
-    perlin_reader rb_;
-    int32_t rc_ = perlin_invoke(PERLIN_OP_FORM_REOPEN, &wb_, &rb_, a);
-    if (rc_ < 0) return rc_;
-    perlin_reader* r = &rb_;
-    perlin_read_FormReopenResponse(r, &(*out), a);
-    return rb_.failed ? -6 : 0;
 }
 static inline int32_t perlin_gamepad_list(PerlinGamepadListResponse* out, perlin_arena* a) {
     perlin_reader rb_;

@@ -24,7 +24,7 @@ Revision 26 fills the gaps that ports of existing Bedrock and Java mods ran into
 | Read and build packets by field name | `PacketDecode`, `PacketEncode`, `PacketFieldsSet`, `PacketTypes` |
 | Submit several packets at once | `PacketSendMany` |
 
-Everything that changes traffic needs `Packets` and `Control`; reading and encoding need `Packets`. Unlike `PacketCapture`, tokens need not be resolved from the head, and rules run inside the client. Queues keep the limits of [packet control](PACKETS.md): 2,048 packets and 8 MiB per plugin. A full queue passes packets through. Disconnecting discards every queue. Servers may reject changed or late traffic.
+Everything that changes traffic needs `Packets` and `Control`; reading and encoding need `Packets`. Unlike `PacketCapture`, tokens need not be resolved from the head, and rules run inside the client. Queues keep the limits of [packet control](PACKETS.md): 2,048 packets and 8 MiB per plugin. A full queue passes packets through. Disconnecting discards every queue. When a rule or its plugin ends, what it still holds is delivered. Servers may reject changed or late traffic.
 
 ## Forms
 
