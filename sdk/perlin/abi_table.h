@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 23
+#define PERLIN_ABI_VERSION 24
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -165,6 +165,7 @@
     X(HudElementTransform, 0x10B8, HudTransform, Nothing, None, Client) \
     X(HotbarSelectionOverride, 0x10B9, HotbarSelectionData, Nothing, None, Client) \
     X(DiscordPresenceSet, 0x10BA, DiscordPresenceData, Nothing, None, Client) \
+    X(GlintOverride, 0x10BB, GlintOverrideData, Nothing, Control, Client) \
     X(SocketOpen, 0x1100, SocketOpenRequest, Nothing, Sockets, Both) \
     X(SocketSend, 0x1101, SocketSendRequest, Nothing, Sockets, Both) \
     X(SocketClose, 0x1102, SocketCloseRequest, Nothing, Sockets, Both) \

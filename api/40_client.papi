@@ -219,6 +219,19 @@ struct DiscordPresenceData @since(15) {
     ticks: i32 = 2 @doc("Ticks before the override expires; refresh each frame to hold it");
 }
 op DiscordPresenceSet = 0x10BA @since(15) @hosts(client) @category(ui) DiscordPresenceData @doc("Custom Discord Rich Presence override via the host IPC client. Clears when disabled or expired.");
+
+struct GlintOverrideData @since(24) {
+    enabled: bool = false;
+    color: u32 = 0 @doc("0xAARRGGBB glint tint; 0 uses default texture color");
+    opacity: f32 = 1.0 @doc("Glint opacity multiplier, 0.0..1.0");
+    speed: f32 = 1.0 @doc("UV scroll speed multiplier, 0.0..10.0");
+    scale: f32 = 1.0 @doc("UV tiling scale multiplier, 0.1..10.0");
+    applyItems: bool = true @doc("Apply override to item enchantment glints");
+    applyArmor: bool = true @doc("Apply override to armor enchantment glints");
+    texture: string @doc("Optional resource-pack texture path for custom glint pattern; empty uses default glint");
+    ticks: i32 = 0 @doc("Ticks before the override expires (1..200); 0 clears/releases immediately. Also released on plugin unload");
+}
+op GlintOverride = 0x10BB @since(24) @hosts(client) @permission(Control) @category(render) GlintOverrideData @doc("Override item and armor enchantment glint tint, opacity, scroll speed, UV scale, and optional custom texture. Released when ticks is 0, expired, or on plugin unload.");
 op ApiInfo = 0x0004 @hosts(client, server) @category(core) -> (major: u32, revision: u32, oldest: u32, plugin: u32 @doc("the revision this plugin was built for"));
 
 op Capabilities = 0x0005 @hosts(client, server) @category(core) -> CapabilityList;

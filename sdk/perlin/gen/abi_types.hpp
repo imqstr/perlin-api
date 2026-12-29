@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 23;
+    inline constexpr uint32_t kSchemaVersion = 24;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 23;
+    inline constexpr uint32_t kApiRevision = 24;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -2392,6 +2392,18 @@ namespace perlin::abi {
         std::string button2Label;
         std::string button2Url;
         int32_t ticks = 2;
+    };
+
+    struct GlintOverrideData {
+        bool enabled = false;
+        uint32_t color = 0;
+        float opacity = 1.0f;
+        float speed = 1.0f;
+        float scale = 1.0f;
+        bool applyItems = true;
+        bool applyArmor = true;
+        std::string texture;
+        int32_t ticks = 0;
     };
 
     struct ApiInfoResponse {

@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 23,
+ "version": 24,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 23,
-    "text": "23"
+    "value": 24,
+    "text": "24"
    },
    "tags": [
     {
@@ -14657,6 +14657,162 @@
        "name": "doc",
        "args": [
         "Ticks before the override expires; refresh each frame to hold it"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GlintOverrideData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      24
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "color",
+     "type": "u32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "0xAARRGGBB glint tint; 0 uses default texture color"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "opacity",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Glint opacity multiplier, 0.0..1.0"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "speed",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "UV scroll speed multiplier, 0.0..10.0"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "UV tiling scale multiplier, 0.1..10.0"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "applyItems",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Apply override to item enchantment glints"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "applyArmor",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Apply override to armor enchantment glints"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "texture",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Optional resource-pack texture path for custom glint pattern; empty uses default glint"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Ticks before the override expires (1..200); 0 clears/releases immediately. Also released on plugin unload"
        ]
       }
      ]
@@ -37796,6 +37952,50 @@
      "name": "doc",
      "args": [
       "Custom Discord Rich Presence override via the host IPC client. Clears when disabled or expired."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GlintOverride",
+   "id": 4283,
+   "request": "GlintOverrideData",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      24
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Override item and armor enchantment glint tint, opacity, scroll speed, UV scale, and optional custom texture. Released when ticks is 0, expired, or on plugin unload."
      ]
     }
    ]
