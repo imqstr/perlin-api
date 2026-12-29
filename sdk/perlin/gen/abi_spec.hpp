@@ -658,6 +658,15 @@ namespace perlin::abi {
         ItemPhysicsTune = 0x9BCF,
         ActorCapeSet = 0x9BD0,
         ActorArmorSet = 0x9BD1,
+        CullViewGet = 0x9BD2,
+        CullActorsGet = 0x9BD3,
+        CullBoxesTest = 0x9BD4,
+        CullActorsSet = 0x9BD5,
+        CullBlockEntitiesGet = 0x9BD6,
+        CullBlockEntitiesSet = 0x9BD7,
+        CullSectionsGet = 0x9BD8,
+        CullSectionsSet = 0x9BD9,
+        CullStatsGet = 0x9BDA,
         ActorDetailsGet = 0x9BE0,
         ActorHistoryGet = 0x9BE1,
         ActorHurtShow = 0x9BE2,
@@ -7331,6 +7340,96 @@ namespace perlin::abi {
         static constexpr std::string_view kName = "ActorArmorSet";
         static constexpr std::string_view kCategory = "render";
     };
+    template <> struct OpSpec<Op::CullViewGet> {
+        using Request = Nothing;
+        using Response = CullView;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "CullViewGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::CullActorsGet> {
+        using Request = CullActorsGetRequest;
+        using Response = CullActorsGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "CullActorsGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::CullBoxesTest> {
+        using Request = CullBoxesTestRequest;
+        using Response = CullBoxesTestResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "CullBoxesTest";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::CullActorsSet> {
+        using Request = CullActorsSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "CullActorsSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::CullBlockEntitiesGet> {
+        using Request = CullBlockEntitiesGetRequest;
+        using Response = CullBlockEntitiesGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "CullBlockEntitiesGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::CullBlockEntitiesSet> {
+        using Request = CullBlockEntitiesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "CullBlockEntitiesSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::CullSectionsGet> {
+        using Request = CullSectionsGetRequest;
+        using Response = CullSectionsGetResponse;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "CullSectionsGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::CullSectionsSet> {
+        using Request = CullSectionsSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "CullSectionsSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::CullStatsGet> {
+        using Request = Nothing;
+        using Response = CullStats;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 27;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "CullStatsGet";
+        static constexpr std::string_view kCategory = "render";
+    };
     template <> struct OpSpec<Op::ActorDetailsGet> {
         using Request = ActorDetailsGetRequest;
         using Response = ActorDetails;
@@ -9370,6 +9469,15 @@ namespace perlin::abi {
         case Op::ItemPhysicsTune: return OpSpec<Op::ItemPhysicsTune>::kPermission;
         case Op::ActorCapeSet: return OpSpec<Op::ActorCapeSet>::kPermission;
         case Op::ActorArmorSet: return OpSpec<Op::ActorArmorSet>::kPermission;
+        case Op::CullViewGet: return OpSpec<Op::CullViewGet>::kPermission;
+        case Op::CullActorsGet: return OpSpec<Op::CullActorsGet>::kPermission;
+        case Op::CullBoxesTest: return OpSpec<Op::CullBoxesTest>::kPermission;
+        case Op::CullActorsSet: return OpSpec<Op::CullActorsSet>::kPermission;
+        case Op::CullBlockEntitiesGet: return OpSpec<Op::CullBlockEntitiesGet>::kPermission;
+        case Op::CullBlockEntitiesSet: return OpSpec<Op::CullBlockEntitiesSet>::kPermission;
+        case Op::CullSectionsGet: return OpSpec<Op::CullSectionsGet>::kPermission;
+        case Op::CullSectionsSet: return OpSpec<Op::CullSectionsSet>::kPermission;
+        case Op::CullStatsGet: return OpSpec<Op::CullStatsGet>::kPermission;
         case Op::ActorDetailsGet: return OpSpec<Op::ActorDetailsGet>::kPermission;
         case Op::ActorHistoryGet: return OpSpec<Op::ActorHistoryGet>::kPermission;
         case Op::ActorHurtShow: return OpSpec<Op::ActorHurtShow>::kPermission;
@@ -10058,6 +10166,15 @@ namespace perlin::abi {
         case Op::ItemPhysicsTune: return Hosts::Client;
         case Op::ActorCapeSet: return Hosts::Client;
         case Op::ActorArmorSet: return Hosts::Client;
+        case Op::CullViewGet: return Hosts::Client;
+        case Op::CullActorsGet: return Hosts::Client;
+        case Op::CullBoxesTest: return Hosts::Client;
+        case Op::CullActorsSet: return Hosts::Client;
+        case Op::CullBlockEntitiesGet: return Hosts::Client;
+        case Op::CullBlockEntitiesSet: return Hosts::Client;
+        case Op::CullSectionsGet: return Hosts::Client;
+        case Op::CullSectionsSet: return Hosts::Client;
+        case Op::CullStatsGet: return Hosts::Client;
         case Op::ActorDetailsGet: return Hosts::Client;
         case Op::ActorHistoryGet: return Hosts::Client;
         case Op::ActorHurtShow: return Hosts::Client;
@@ -10871,6 +10988,15 @@ namespace perlin::abi {
         case Op::ItemPhysicsTune: return "ItemPhysicsTune";
         case Op::ActorCapeSet: return "ActorCapeSet";
         case Op::ActorArmorSet: return "ActorArmorSet";
+        case Op::CullViewGet: return "CullViewGet";
+        case Op::CullActorsGet: return "CullActorsGet";
+        case Op::CullBoxesTest: return "CullBoxesTest";
+        case Op::CullActorsSet: return "CullActorsSet";
+        case Op::CullBlockEntitiesGet: return "CullBlockEntitiesGet";
+        case Op::CullBlockEntitiesSet: return "CullBlockEntitiesSet";
+        case Op::CullSectionsGet: return "CullSectionsGet";
+        case Op::CullSectionsSet: return "CullSectionsSet";
+        case Op::CullStatsGet: return "CullStatsGet";
         case Op::ActorDetailsGet: return "ActorDetailsGet";
         case Op::ActorHistoryGet: return "ActorHistoryGet";
         case Op::ActorHurtShow: return "ActorHurtShow";
@@ -11809,6 +11935,15 @@ namespace perlin::abi {
         case Op::ItemPhysicsTune: return "item_physics_tune";
         case Op::ActorCapeSet: return "actor_cape_set";
         case Op::ActorArmorSet: return "actor_armor_set";
+        case Op::CullViewGet: return "cull_view_get";
+        case Op::CullActorsGet: return "cull_actors_get";
+        case Op::CullBoxesTest: return "cull_boxes_test";
+        case Op::CullActorsSet: return "cull_actors_set";
+        case Op::CullBlockEntitiesGet: return "cull_block_entities_get";
+        case Op::CullBlockEntitiesSet: return "cull_block_entities_set";
+        case Op::CullSectionsGet: return "cull_sections_get";
+        case Op::CullSectionsSet: return "cull_sections_set";
+        case Op::CullStatsGet: return "cull_stats_get";
         case Op::ActorDetailsGet: return "actor_details_get";
         case Op::ActorHistoryGet: return "actor_history_get";
         case Op::ActorHurtShow: return "actor_hurt_show";
@@ -11969,7 +12104,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 682> kAllOps = {
+    inline constexpr std::array<Op, 691> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -12621,6 +12756,15 @@ namespace perlin::abi {
         Op::ItemPhysicsTune,
         Op::ActorCapeSet,
         Op::ActorArmorSet,
+        Op::CullViewGet,
+        Op::CullActorsGet,
+        Op::CullBoxesTest,
+        Op::CullActorsSet,
+        Op::CullBlockEntitiesGet,
+        Op::CullBlockEntitiesSet,
+        Op::CullSectionsGet,
+        Op::CullSectionsSet,
+        Op::CullStatsGet,
         Op::ActorDetailsGet,
         Op::ActorHistoryGet,
         Op::ActorHurtShow,

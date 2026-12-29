@@ -1955,6 +1955,33 @@ namespace perlin::api {
     inline ::perlin::Result<void> actor_armor_set(uint64_t actor, uint32_t hidden, float alpha, int32_t ticks) {
         return ::perlin::call<::perlin::abi::Op::ActorArmorSet>(::perlin::abi::ActorArmorSetRequest{actor, hidden, alpha, ticks});
     }
+    inline ::perlin::Result<::perlin::abi::CullView> cull_view_get() {
+        return ::perlin::call<::perlin::abi::Op::CullViewGet>();
+    }
+    inline ::perlin::Result<::perlin::abi::CullActorsGetResponse> cull_actors_get(float radius, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::CullActorsGet>(::perlin::abi::CullActorsGetRequest{radius, limit});
+    }
+    inline ::perlin::Result<::perlin::abi::CullBoxesTestResponse> cull_boxes_test(std::vector<::perlin::abi::CullBox> boxes, bool frustum, bool occlusion, float maxDistance) {
+        return ::perlin::call<::perlin::abi::Op::CullBoxesTest>(::perlin::abi::CullBoxesTestRequest{std::move(boxes), frustum, occlusion, maxDistance});
+    }
+    inline ::perlin::Result<void> cull_actors_set(std::vector<uint64_t> hidden, bool nameTags, int32_t ticks) {
+        return ::perlin::call<::perlin::abi::Op::CullActorsSet>(::perlin::abi::CullActorsSetRequest{std::move(hidden), nameTags, ticks});
+    }
+    inline ::perlin::Result<::perlin::abi::CullBlockEntitiesGetResponse> cull_block_entities_get(float radius, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::CullBlockEntitiesGet>(::perlin::abi::CullBlockEntitiesGetRequest{radius, limit});
+    }
+    inline ::perlin::Result<void> cull_block_entities_set(std::vector<::perlin::abi::CullCell> hidden, int32_t ticks) {
+        return ::perlin::call<::perlin::abi::Op::CullBlockEntitiesSet>(::perlin::abi::CullBlockEntitiesSetRequest{std::move(hidden), ticks});
+    }
+    inline ::perlin::Result<::perlin::abi::CullSectionsGetResponse> cull_sections_get(int32_t radius, uint32_t limit) {
+        return ::perlin::call<::perlin::abi::Op::CullSectionsGet>(::perlin::abi::CullSectionsGetRequest{radius, limit});
+    }
+    inline ::perlin::Result<void> cull_sections_set(std::vector<::perlin::abi::CullCell> hidden, int32_t ticks) {
+        return ::perlin::call<::perlin::abi::Op::CullSectionsSet>(::perlin::abi::CullSectionsSetRequest{std::move(hidden), ticks});
+    }
+    inline ::perlin::Result<::perlin::abi::CullStats> cull_stats_get() {
+        return ::perlin::call<::perlin::abi::Op::CullStatsGet>();
+    }
     inline ::perlin::Result<::perlin::abi::ActorDetails> actor_details_get(uint64_t actor) {
         return ::perlin::call<::perlin::abi::Op::ActorDetailsGet>(::perlin::abi::ActorDetailsGetRequest{actor});
     }

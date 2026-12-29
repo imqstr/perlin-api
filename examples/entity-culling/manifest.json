@@ -1,0 +1,7 @@
+{
+  "name": "Entity Culling",
+  "description": "Leaves out actors and block entities that stand behind walls.",
+  "author": "theperlinproject",
+  "version": "1.0.0",
+  "target": ["client"]
+}

@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 26;
+    inline constexpr uint32_t kSchemaVersion = 27;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 26;
+    inline constexpr uint32_t kApiRevision = 27;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -6458,9 +6458,9 @@ namespace perlin::abi {
     };
 
     struct HotbarView {
-        float selected{};
+        float selected = -1.0f;
         float scroll{};
-        float itemScale{};
+        float itemScale = 1.0f;
         float bob{};
     };
 
@@ -7569,6 +7569,120 @@ namespace perlin::abi {
         std::string track;
         uint64_t positionMs{};
         uint64_t durationMs{};
+    };
+
+    struct CullBox {
+        double minX{};
+        double minY{};
+        double minZ{};
+        double maxX{};
+        double maxY{};
+        double maxZ{};
+    };
+
+    struct CullCell {
+        int32_t x{};
+        int32_t y{};
+        int32_t z{};
+    };
+
+    struct CullView {
+        double x{};
+        double y{};
+        double z{};
+        std::array<float, 24> planes{};
+        int32_t renderDistance{};
+    };
+
+    struct CullActor {
+        uint64_t id{};
+        std::string type;
+        CullBox box;
+        float distance{};
+        bool player{};
+        bool inView{};
+        bool drawn{};
+        bool hidden{};
+    };
+
+    struct CullBlockEntity {
+        CullCell cell;
+        std::string block;
+        CullBox box;
+        bool drawn{};
+        bool hidden{};
+    };
+
+    struct CullSection {
+        CullCell cell;
+        bool drawn{};
+        bool hidden{};
+    };
+
+    struct CullStats {
+        uint32_t actors{};
+        uint32_t actorsDrawn{};
+        uint32_t actorsHidden{};
+        uint32_t blockEntities{};
+        uint32_t blockEntitiesDrawn{};
+        uint32_t blockEntitiesHidden{};
+        uint32_t sections{};
+        uint32_t sectionsDrawn{};
+        uint32_t sectionsHidden{};
+    };
+
+    struct CullActorsGetRequest {
+        float radius{};
+        uint32_t limit{};
+    };
+
+    struct CullActorsGetResponse {
+        std::vector<CullActor> actors;
+    };
+
+    struct CullBoxesTestRequest {
+        std::vector<CullBox> boxes;
+        bool frustum{};
+        bool occlusion{};
+        float maxDistance{};
+    };
+
+    struct CullBoxesTestResponse {
+        std::vector<uint8_t> visible;
+    };
+
+    struct CullActorsSetRequest {
+        std::vector<uint64_t> hidden;
+        bool nameTags{};
+        int32_t ticks{};
+    };
+
+    struct CullBlockEntitiesGetRequest {
+        float radius{};
+        uint32_t limit{};
+    };
+
+    struct CullBlockEntitiesGetResponse {
+        std::vector<CullBlockEntity> blockEntities;
+    };
+
+    struct CullBlockEntitiesSetRequest {
+        std::vector<CullCell> hidden;
+        int32_t ticks{};
+    };
+
+    struct CullSectionsGetRequest {
+        int32_t radius{};
+        uint32_t limit{};
+    };
+
+    struct CullSectionsGetResponse {
+        std::vector<CullSection> sections;
+    };
+
+    struct CullSectionsSetRequest {
+        std::vector<CullCell> hidden;
+        int32_t ticks{};
     };
 
     struct TimerSpec {

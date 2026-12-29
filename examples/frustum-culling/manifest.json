@@ -1,0 +1,7 @@
+{
+  "name": "Frustum Culling",
+  "description": "Works out what the camera can see and leaves out the rest.",
+  "author": "theperlinproject",
+  "version": "1.0.0",
+  "target": ["client"]
+}

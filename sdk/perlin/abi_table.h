@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 26
+#define PERLIN_ABI_VERSION 27
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -655,6 +655,15 @@
     X(ItemPhysicsTune, 0x9BCF, ItemPhysicsTuneRequest, Nothing, None, Client) \
     X(ActorCapeSet, 0x9BD0, ActorCapeSetRequest, Nothing, None, Client) \
     X(ActorArmorSet, 0x9BD1, ActorArmorSetRequest, Nothing, None, Client) \
+    X(CullViewGet, 0x9BD2, Nothing, CullView, None, Client) \
+    X(CullActorsGet, 0x9BD3, CullActorsGetRequest, CullActorsGetResponse, None, Client) \
+    X(CullBoxesTest, 0x9BD4, CullBoxesTestRequest, CullBoxesTestResponse, None, Client) \
+    X(CullActorsSet, 0x9BD5, CullActorsSetRequest, Nothing, None, Client) \
+    X(CullBlockEntitiesGet, 0x9BD6, CullBlockEntitiesGetRequest, CullBlockEntitiesGetResponse, None, Client) \
+    X(CullBlockEntitiesSet, 0x9BD7, CullBlockEntitiesSetRequest, Nothing, None, Client) \
+    X(CullSectionsGet, 0x9BD8, CullSectionsGetRequest, CullSectionsGetResponse, None, Client) \
+    X(CullSectionsSet, 0x9BD9, CullSectionsSetRequest, Nothing, None, Client) \
+    X(CullStatsGet, 0x9BDA, Nothing, CullStats, None, Client) \
     X(ActorDetailsGet, 0x9BE0, ActorDetailsGetRequest, ActorDetails, None, Client) \
     X(ActorHistoryGet, 0x9BE1, ActorHistoryGetRequest, ActorHistoryGetResponse, None, Client) \
     X(ActorHurtShow, 0x9BE2, ActorHurtShowRequest, Nothing, None, Client) \
